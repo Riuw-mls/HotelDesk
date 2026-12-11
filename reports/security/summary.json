@@ -1,0 +1,521 @@
+{
+  "zap_baseline": {
+    "baseline": {
+      "target": "http://host.docker.internal:8000/api/hotels",
+      "exit_code": 0,
+      "executed_at": "2026-12-11T17:57:33",
+      "zap_version": "2.17.0",
+      "sites": [
+        "http://host.docker.internal:8000"
+      ],
+      "alerts": [
+        {
+          "name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "risk": "Low",
+          "riskcode": "1",
+          "confidence": "2",
+          "cweid": "693",
+          "count": 2,
+          "pluginid": "90004",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-comp",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/api/hotels"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-Dest Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 4,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/api",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-Mode Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 4,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/api",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-Site Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 4,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/api",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-User Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 4,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/api",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Storable and Cacheable Content",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "2",
+          "cweid": "524",
+          "count": 5,
+          "pluginid": "10049",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs bot",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/api",
+            "http://host.docker.internal:8000/api/hotels",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        }
+      ],
+      "by_risk": {
+        "Low": 1,
+        "Informational": 5
+      },
+      "high": 0
+    },
+    "baseline_docs": {
+      "target": "http://host.docker.internal:8000/docs",
+      "exit_code": 0,
+      "executed_at": "2026-12-11T17:58:20",
+      "zap_version": "2.17.0",
+      "sites": [
+        "http://host.docker.internal:8000"
+      ],
+      "alerts": [
+        {
+          "name": "CSP: Failure to Define Directive with No Fallback",
+          "risk": "Medium",
+          "riskcode": "2",
+          "confidence": "3",
+          "cweid": "693",
+          "count": 1,
+          "pluginid": "10055",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "CSP: script-src unsafe-inline",
+          "risk": "Medium",
+          "riskcode": "2",
+          "confidence": "3",
+          "cweid": "693",
+          "count": 1,
+          "pluginid": "10055",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "CSP: style-src unsafe-inline",
+          "risk": "Medium",
+          "riskcode": "2",
+          "confidence": "3",
+          "cweid": "693",
+          "count": 1,
+          "pluginid": "10055",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Sub Resource Integrity Attribute Missing",
+          "risk": "Medium",
+          "riskcode": "2",
+          "confidence": "3",
+          "cweid": "345",
+          "count": 2,
+          "pluginid": "90003",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Provide a valid integrity attribute to the tag.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Cross-Domain JavaScript Source File Inclusion",
+          "risk": "Low",
+          "riskcode": "1",
+          "confidence": "2",
+          "cweid": "829",
+          "count": 1,
+          "pluginid": "10017",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure JavaScript source files are loaded from only trusted sources, and the sources can't be controlled by end users of the application.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+          "risk": "Low",
+          "riskcode": "1",
+          "confidence": "2",
+          "cweid": "693",
+          "count": 1,
+          "pluginid": "90004",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to 'require-corp' for documents.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+          "risk": "Low",
+          "riskcode": "1",
+          "confidence": "2",
+          "cweid": "693",
+          "count": 1,
+          "pluginid": "90004",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to 'same-origin' for documents.</p><p>'same-origin-allow-popups' is considered as less secured and should be avoided.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Op",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "risk": "Low",
+          "riskcode": "1",
+          "confidence": "2",
+          "cweid": "693",
+          "count": 2,
+          "pluginid": "90004",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-comp",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Modern Web Application",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "2",
+          "cweid": "-1",
+          "count": 1,
+          "pluginid": "10109",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>This is an informational alert and so no changes are required.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/docs"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-Dest Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 3,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-Mode Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 3,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-Site Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 3,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Sec-Fetch-User Header is Missing",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "3",
+          "cweid": "352",
+          "count": 3,
+          "pluginid": "90005",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        },
+        {
+          "name": "Storable and Cacheable Content",
+          "risk": "Informational",
+          "riskcode": "0",
+          "confidence": "2",
+          "cweid": "524",
+          "count": 4,
+          "pluginid": "10049",
+          "site": "http://host.docker.internal:8000",
+          "solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs bot",
+          "urls": [
+            "http://host.docker.internal:8000/",
+            "http://host.docker.internal:8000/docs",
+            "http://host.docker.internal:8000/robots.txt",
+            "http://host.docker.internal:8000/sitemap.xml"
+          ]
+        }
+      ],
+      "by_risk": {
+        "Medium": 4,
+        "Low": 4,
+        "Informational": 6
+      },
+      "high": 0
+    }
+  },
+  "zap_api": {
+    "target": "http://host.docker.internal:8003 (separate backend on qonaqhub_test)",
+    "exit_code": 0,
+    "executed_at": "2026-12-11T18:06:25",
+    "zap_version": "2.17.0",
+    "sites": [
+      "http://host.docker.internal:8003"
+    ],
+    "alerts": [
+      {
+        "name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+        "risk": "Low",
+        "riskcode": "1",
+        "confidence": "2",
+        "cweid": "693",
+        "count": 5,
+        "pluginid": "90004",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-comp",
+        "urls": [
+          "http://host.docker.internal:8003/api/amenities",
+          "http://host.docker.internal:8003/api/cities",
+          "http://host.docker.internal:8003/api/health",
+          "http://host.docker.internal:8003/api/hotels/featured",
+          "http://host.docker.internal:8003/api/room-types"
+        ]
+      },
+      {
+        "name": "A Client Error response code was returned by the server",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "3",
+        "cweid": "388",
+        "count": 129,
+        "pluginid": "100000",
+        "site": "http://host.docker.internal:8003",
+        "solution": "",
+        "urls": [
+          "http://host.docker.internal:8003/6279987719826358867",
+          "http://host.docker.internal:8003/api",
+          "http://host.docker.internal:8003/api/",
+          "http://host.docker.internal:8003/api/2219101865797234649",
+          "http://host.docker.internal:8003/api/admin"
+        ]
+      },
+      {
+        "name": "Authentication Request Identified",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "1",
+        "cweid": "-1",
+        "count": 2,
+        "pluginid": "10111",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+        "urls": [
+          "http://host.docker.internal:8003/api/auth/login",
+          "http://host.docker.internal:8003/api/auth/token"
+        ]
+      },
+      {
+        "name": "Non-Storable Content",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "2",
+        "cweid": "524",
+        "count": 5,
+        "pluginid": "10049",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>",
+        "urls": [
+          "http://host.docker.internal:8003/api/auth/verify-email",
+          "http://host.docker.internal:8003/api/bookings/quote",
+          "http://host.docker.internal:8003/api/hotels/10/availability?check_in=check_in&check_out=check_out&guests=1",
+          "http://host.docker.internal:8003/api/hotels/10?check_in=&check_out=",
+          "http://host.docker.internal:8003/api/hotels?city=East%20Romaineburgh&q=&min_price=&max_price=&stars=&min_rating=&room_type=&breakfast=&wifi=&parking=&pool=&check_in=&check_out=&guests=1&available_only=false&sort=popularity&page=1&page_size=12"
+        ]
+      },
+      {
+        "name": "Sec-Fetch-Dest Header is Missing",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "3",
+        "cweid": "352",
+        "count": 5,
+        "pluginid": "90005",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
+        "urls": [
+          "http://host.docker.internal:8003/api/cities",
+          "http://host.docker.internal:8003/api/health",
+          "http://host.docker.internal:8003/api/hotels/10?check_in=&check_out=",
+          "http://host.docker.internal:8003/api/hotels?city=East%20Romaineburgh&q=&min_price=&max_price=&stars=&min_rating=&room_type=&breakfast=&wifi=&parking=&pool=&check_in=&check_out=&guests=1&available_only=false&sort=popularity&page=1&page_size=12",
+          "http://host.docker.internal:8003/api/room-types"
+        ]
+      },
+      {
+        "name": "Sec-Fetch-Mode Header is Missing",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "3",
+        "cweid": "352",
+        "count": 5,
+        "pluginid": "90005",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
+        "urls": [
+          "http://host.docker.internal:8003/api/amenities",
+          "http://host.docker.internal:8003/api/health",
+          "http://host.docker.internal:8003/api/hotels/10?check_in=&check_out=",
+          "http://host.docker.internal:8003/api/hotels?city=East%20Romaineburgh&q=&min_price=&max_price=&stars=&min_rating=&room_type=&breakfast=&wifi=&parking=&pool=&check_in=&check_out=&guests=1&available_only=false&sort=popularity&page=1&page_size=12",
+          "http://host.docker.internal:8003/api/room-types"
+        ]
+      },
+      {
+        "name": "Sec-Fetch-Site Header is Missing",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "3",
+        "cweid": "352",
+        "count": 5,
+        "pluginid": "90005",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
+        "urls": [
+          "http://host.docker.internal:8003/api/amenities",
+          "http://host.docker.internal:8003/api/health",
+          "http://host.docker.internal:8003/api/hotels/10?check_in=&check_out=",
+          "http://host.docker.internal:8003/api/hotels?city=East%20Romaineburgh&q=&min_price=&max_price=&stars=&min_rating=&room_type=&breakfast=&wifi=&parking=&pool=&check_in=&check_out=&guests=1&available_only=false&sort=popularity&page=1&page_size=12",
+          "http://host.docker.internal:8003/api/room-types"
+        ]
+      },
+      {
+        "name": "Sec-Fetch-User Header is Missing",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "3",
+        "cweid": "352",
+        "count": 5,
+        "pluginid": "90005",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
+        "urls": [
+          "http://host.docker.internal:8003/api/cities",
+          "http://host.docker.internal:8003/api/health",
+          "http://host.docker.internal:8003/api/hotels/10?check_in=&check_out=",
+          "http://host.docker.internal:8003/api/hotels?city=East%20Romaineburgh&q=&min_price=&max_price=&stars=&min_rating=&room_type=&breakfast=&wifi=&parking=&pool=&check_in=&check_out=&guests=1&available_only=false&sort=popularity&page=1&page_size=12",
+          "http://host.docker.internal:8003/api/room-types"
+        ]
+      },
+      {
+        "name": "Storable and Cacheable Content",
+        "risk": "Informational",
+        "riskcode": "0",
+        "confidence": "2",
+        "cweid": "524",
+        "count": 5,
+        "pluginid": "10049",
+        "site": "http://host.docker.internal:8003",
+        "solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs bot",
+        "urls": [
+          "http://host.docker.internal:8003/api/amenities",
+          "http://host.docker.internal:8003/api/cities",
+          "http://host.docker.internal:8003/api/health",
+          "http://host.docker.internal:8003/api/hotels/featured",
+          "http://host.docker.internal:8003/api/room-types"
+        ]
+      }
+    ],
+    "by_risk": {
+      "Low": 1,
+      "Informational": 8
+    },
+    "high": 0
+  }
+}

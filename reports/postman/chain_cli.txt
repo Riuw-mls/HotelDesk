@@ -1,0 +1,76 @@
+newman
+
+QonaqHub Integration Chain — Practice 15 (Lecture 9)
+
+→ 1. Register
+  POST http://127.0.0.1:8000/api/auth/register [201 Created, 802B, 115ms]
+  ✓  Status 201
+  ✓  verification token issued
+
+→ 2. Verify e-mail
+  POST http://127.0.0.1:8000/api/auth/verify-email [200 OK, 664B, 11ms]
+  ✓  Status 200
+  ✓  verified
+
+→ 3. Login → token
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 960B, 94ms]
+  ✓  Status 200
+  ✓  JWT has 3 parts
+
+→ 4. Search hotel (Burabay, available)
+  GET http://127.0.0.1:8000/api/hotels?city=burabay&check_in=2027-06-17&check_out=2027-06-19&guests=2&available_only=true [200 OK, 6.97kB, 12ms]
+  ✓  Status 200
+  ✓  found
+
+→ 5. Availability → roomId
+  GET http://127.0.0.1:8000/api/hotels/29/availability?check_in=2027-06-17&check_out=2027-06-19&guests=2 [200 OK, 1.76kB, 8ms]
+  ✓  Status 200
+
+→ 6. Create booking
+  POST http://127.0.0.1:8000/api/bookings [201 Created, 928B, 19ms]
+  ✓  Status 201
+  ✓  total = price × nights
+  ✓  owner = registered user
+
+→ 7. Get booking
+  GET http://127.0.0.1:8000/api/bookings/416 [200 OK, 922B, 9ms]
+  ✓  Status 200
+  ✓  same reference
+
+→ 8. Modify booking (PUT)
+  PUT http://127.0.0.1:8000/api/bookings/416 [200 OK, 923B, 24ms]
+  ✓  Status 200
+  ✓  4 nights
+  ✓  recalculated
+
+→ 9. Cancel booking
+  POST http://127.0.0.1:8000/api/bookings/416/cancel [200 OK, 925B, 20ms]
+  ✓  Status 200
+  ✓  cancelled
+
+→ 10. Verify history contains cancelled booking
+  GET http://127.0.0.1:8000/api/bookings?scope=history [200 OK, 926B, 10ms]
+  ✓  Status 200
+  ✓  in history
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                10 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                21 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 461ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 11.33kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 32ms [min: 8ms, max: 115ms, s.d.: 36ms] │
+└────────────────────────────────────────────────────────────────┘
+(node:57246) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

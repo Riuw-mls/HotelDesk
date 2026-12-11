@@ -1,0 +1,9 @@
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_ids_are_422_not_500[get-/api/hotels/8344676290098970843]
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_ids_are_422_not_500[get-/api/hotels/8344676290098970843/availability?check_in=2027-06-01&check_out=2027-06-03]
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_ids_are_422_not_500[get-/api/bookings/8344676290098970843]
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_ids_are_422_not_500[post-/api/bookings/8344676290098970843/cancel]
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_ids_are_422_not_500[post-/api/favorites/8344676290098970843]
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_ids_are_422_not_500[get-/api/hotels/0]
+FAILED tests/api/test_rest_api.py::test_bug006_out_of_range_room_id_in_body
+7 failed, 58 deselected in 2.18s
+7 passed, 58 deselected in 2.09s

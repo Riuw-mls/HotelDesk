@@ -1,0 +1,86 @@
+{
+  "tag": "1_failing",
+  "branch": "ci/failing-demo",
+  "commit": "c027570",
+  "commit_message": "CI demo: wrong long-stay discount (10% -> 15%)",
+  "started_at": "2026-12-11T17:53:30",
+  "stages": [
+    {
+      "stage": "Build",
+      "status": "passed",
+      "seconds": 3.8,
+      "steps": [
+        {
+          "name": "compileall",
+          "exit_code": 0,
+          "log_tail": ""
+        },
+        {
+          "name": "frontend tsc + vite build",
+          "exit_code": 0,
+          "log_tail": "\n> qonaqhub-frontend@1.0.0 build\n> tsc -b && vite build\n\nvite v7.3.8 building client environment for production...\ntransforming...\n✓ 669 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.64 kB │ gzip:   0.41 kB\ndist/assets/index-BhcVgmAz.css   13.33 kB │ gzip:   3.70 kB\ndist/assets/index-CV_2UQWx.js   806.47 kB │ gzip: 239.36 kB\n✓ built in 1.77s\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+        }
+      ]
+    },
+    {
+      "stage": "Static Analysis",
+      "status": "passed",
+      "seconds": 16.2,
+      "steps": [
+        {
+          "name": "ruff check",
+          "exit_code": 0,
+          "log_tail": "All checks passed!\n"
+        },
+        {
+          "name": "mypy --strict",
+          "exit_code": 0,
+          "log_tail": "Success: no issues found in 23 source files\n"
+        },
+        {
+          "name": "pylint --fail-under=9.0",
+          "exit_code": 0,
+          "log_tail": "\n--------------------------------------------------------------------\nYour code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)\n\n"
+        }
+      ]
+    },
+    {
+      "stage": "Testing",
+      "status": "failed",
+      "seconds": 3.6,
+      "steps": [
+        {
+          "name": "pytest unit",
+          "exit_code": 1,
+          "log_tail": "____________\n\nnights = 30, expected = 10\n\n    @pytest.mark.parametrize((\"nights\", \"expected\"), [(1, 0), (6, 0), (7, 5), (13, 5), (14, 10), (30, 10)])\n    def test_long_stay_discount_boundaries(nights: int, expected: int) -> None:\n>       assert long_stay_discount(nights) == expected\nE       assert 15 == 10\nE        +  where 15 = long_stay_discount(30)\n\ntests/unit/test_pricing.py:72: AssertionError\n__________________ test_branch_coverage_long_stay[14-B1 >=14] __________________\n\nnights = 14, branch = 'B1 >=14'\n\n    @pytest.mark.parametrize((\"nights\", \"branch\"), [(14, \"B1 >=14\"), (7, \"B2 >=7\"), (3, \"B3 else\")])\n    def test_branch_coverage_long_stay(nights: int, branch: str) -> None:\n>       assert long_stay_discount(nights) in (0, 5, 10), branch\nE       AssertionError: B1 >=14\nE       assert 15 in (0, 5, 10)\nE        +  where 15 = long_stay_discount(14)\n\ntests/unit/test_whitebox.py:46: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_blackbox.py::test_decision_table[R6 14+ nights, no promo]\nFAILED tests/unit/test_blackbox.py::test_decision_table[R7 14+ nights, promo ok]\nFAILED tests/unit/test_pricing.py::test_long_stay_and_promo_are_summed - asse...\nFAILED tests/unit/test_pricing.py::test_long_stay_discount_boundaries[14-10]\nFAILED tests/unit/test_pricing.py::test_long_stay_discount_boundaries[30-10]\nFAILED tests/unit/test_whitebox.py::test_branch_coverage_long_stay[14-B1 >=14]\n6 failed, 123 passed in 1.99s\n"
+        }
+      ]
+    },
+    {
+      "stage": "Security",
+      "status": "skipped",
+      "seconds": 0,
+      "steps": []
+    },
+    {
+      "stage": "Quality Gate",
+      "status": "skipped",
+      "seconds": 0,
+      "steps": []
+    },
+    {
+      "stage": "Docker Build",
+      "status": "skipped",
+      "seconds": 0,
+      "steps": []
+    },
+    {
+      "stage": "Deploy (test env)",
+      "status": "skipped",
+      "seconds": 0,
+      "steps": []
+    }
+  ],
+  "result": "failed",
+  "duration_seconds": 23.6
+}

@@ -75,67 +75,111 @@ def er() -> None:
     from app import models  # noqa: F401  # registers tables on Base.metadata
     from app.db import Base
 
-    tables = Base.metadata.sorted_tables
-    pos = {
-        "roles": (2, 74),
-        "users": (2, 46),
-        "audit_logs": (2, 10),
-        "cities": (40, 80),
-        "hotels": (40, 46),
-        "amenities": (78, 80),
-        "hotel_amenities": (78, 56),
-        "room_types": (116, 80),
-        "rooms": (116, 46),
-        "promo_codes": (154, 80),
-        "bookings": (78, 14),
-        "payments": (154, 40),
-        "reviews": (40, 6),
-        "favorites": (116, 6),
-    }
-    W = 34
-    fig, ax = canvas(19, 10.5)
-    anchors = {}
-    for t in tables:
-        x, y = pos.get(t.name, (154, 6))
-        cols = list(t.columns)
-        h = 3.2 * (len(cols) + 1.3)
-        ax.add_patch(
-            FancyBboxPatch((x, y), W, h, boxstyle="round,pad=0.3,rounding_size=0.8", fc="white", ec=NAVY, lw=1.3)
-        )
-        ax.add_patch(
-            FancyBboxPatch((x, y + h - 3.6), W, 3.6, boxstyle="round,pad=0.3,rounding_size=0.8", fc=NAVY, ec=NAVY)
-        )
-        ax.text(
-            x + W / 2, y + h - 1.8, t.name, ha="center", va="center", color="white", fontsize=8.5, fontweight="bold"
-        )
-        for i, c in enumerate(cols):
-            mark = "PK " if c.primary_key else "FK " if c.foreign_keys else "   "
-            ax.text(
-                x + 1,
-                y + h - 6 - i * 3.2,
-                f"{mark}{c.name}",
-                fontsize=6.4,
-                family="monospace",
-                color=RED if c.primary_key else TEAL if c.foreign_keys else "#333",
+    tables = {t.name: t for t in Base.metadata.sorted_tables}
+    layout = [
+        ["roles", "users", "audit_logs"],
+        ["cities", "hotels"],
+        ["amenities", "hotel_amenities", "reviews", "favorites"],
+        ["room_types", "rooms", "bookings"],
+        ["promo_codes", "payments"],
+    ]
+    placed = {n for col in layout for n in col}
+    layout[-1] += [n for n in tables if n not in placed]  # never drop a table
+    row, head, gap, width, colgap = 2.5, 4.0, 4.0, 33.0, 6.0
+    col_h = [sum(head + row * len(tables[n].columns) + gap for n in col) for col in layout]
+    total_h = max(col_h) + 12
+    total_w = len(layout) * (width + colgap) + 10
+    fig, ax = plt.subplots(figsize=(total_w / 10, total_h / 10))
+    ax.set_xlim(0, total_w)
+    ax.set_ylim(0, total_h)
+    ax.axis("off")
+    geo: dict[str, tuple[float, float, float, list[str]]] = {}  # name -> x, top, height, column names
+    for ci, col in enumerate(layout):
+        x = 9 + ci * (width + colgap)
+        top = total_h - 9
+        for name in col:
+            t = tables[name]
+            cols = list(t.columns)
+            h = head + row * len(cols)
+            y = top - h
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x, y), width, h, boxstyle="round,pad=0.2,rounding_size=0.6", fc="white", ec=NAVY, lw=1.2, zorder=3
+                )
+            )
+            ax.add_patch(
+                FancyBboxPatch(
+                    (x, top - head), width, head, boxstyle="round,pad=0.2,rounding_size=0.6", fc=NAVY, ec=NAVY, zorder=4
+                )
             )
             ax.text(
-                x + W - 1,
-                y + h - 6 - i * 3.2,
-                str(c.type).split("(")[0][:10].lower(),
-                fontsize=5.6,
-                ha="right",
-                color=GREY,
+                x + width / 2,
+                top - head / 2,
+                name,
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=8.5,
+                fontweight="bold",
+                zorder=5,
             )
-        anchors[t.name] = (x + W / 2, y + h / 2, x, y, h)
-    for t in tables:
+            for i, c in enumerate(cols):
+                yy = top - head - row * (i + 0.5)
+                mark = "PK " if c.primary_key else "FK " if c.foreign_keys else "   "
+                ax.text(
+                    x + 1,
+                    yy,
+                    f"{mark}{c.name}",
+                    fontsize=6.6,
+                    family="monospace",
+                    va="center",
+                    zorder=5,
+                    color=RED if c.primary_key else TEAL if c.foreign_keys else "#333",
+                )
+                ax.text(
+                    x + width - 1,
+                    yy,
+                    str(c.type).split("(")[0][:10].lower(),
+                    fontsize=5.8,
+                    ha="right",
+                    va="center",
+                    color=GREY,
+                    zorder=5,
+                )
+            geo[name] = (x, top, h, [c.name for c in cols])
+            top = y - gap
+    for name, t in tables.items():
+        x, top, _h, names = geo[name]
         for fk in t.foreign_keys:
-            a, b = anchors[t.name], anchors[fk.column.table.name]
-            arrow(ax, (a[0], a[1]), (b[0], b[1]), color=GREY, style="-|>", rad=0.08)
-    ax.set_title(
-        f"QonaqHub — ER диаграммасы ({len(tables)} кесте, SQLAlchemy метадеректерінен автоматты түрде)",
+            px, ptop, _ph, _pn = geo[fk.column.table.name]
+            y1 = top - head - row * (names.index(fk.parent.name) + 0.5)
+            y2 = ptop - head / 2
+            if abs(px - x) < 1:  # same column: loop on the left side
+                p1, p2, rad = (x, y1), (px, y2), -0.5
+            elif px > x:
+                p1, p2, rad = (x + width, y1), (px, y2), 0.15
+            else:
+                p1, p2, rad = (x, y1), (px + width, y2), 0.15
+            ax.add_patch(
+                FancyArrowPatch(
+                    p1,
+                    p2,
+                    arrowstyle="-|>",
+                    mutation_scale=10,
+                    color=GREY,
+                    lw=1.0,
+                    connectionstyle=f"arc3,rad={rad}",
+                    zorder=1,
+                    alpha=0.85,
+                )
+            )
+    ax.text(
+        2,
+        total_h - 3,
+        f"QonaqHub — ER диаграммасы ({len(tables)} кесте, SQLAlchemy метадеректерінен автоматты түрде)."
+        " Көрсеткі: FK → сілтеме жасалатын кесте",
         color=NAVY,
         fontsize=12,
-        loc="left",
     )
     save(fig, "er_diagram.png")
 

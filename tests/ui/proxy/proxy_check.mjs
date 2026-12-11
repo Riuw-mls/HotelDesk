@@ -68,7 +68,9 @@ const which = process.argv[2] || "both";
 if (which !== "docker") {
   await run("chromium", chromium, 8080, ["http://localhost:5173/", "http://localhost:5173/hotels?city=almaty", "http://localhost:8000/docs"], ["--proxy-bypass-list=<-loopback>"]);
 }
-if (which !== "local") {
+if (which === "docker-chromium") {
+  await run("chromium-docker", chromium, 8090, ["http://host.docker.internal:8000/docs", "http://host.docker.internal:8000/api/hotels?city=almaty&sort=rating"], []);
+} else if (which !== "local") {
   await run("webkit", webkit, 8090, ["http://host.docker.internal:8000/docs", "http://host.docker.internal:8000/api/hotels?city=almaty&sort=rating"], []);
 }
 const out = path.join(ROOT, "reports", "security", "proxy_browser_check.json");

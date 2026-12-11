@@ -21,9 +21,19 @@ from app.db import engine
 
 
 def main() -> int:
-    coll = json.loads((ROOT / "reports/postman/chain_final_collection.json").read_text())
-    v = {x["key"]: x.get("value") for x in coll.get("variable", [])}
-    booking_id, user_id, room_id = int(v["bookingId"]), int(v["userId"]), int(v["roomId"])
+    # IDs are taken from the REAL responses recorded by Newman's JSON reporter (reports/postman/chain.json).
+    # (newman --export-collection does not persist runtime collectionVariables, so the export has empty values.)
+    run = json.loads((ROOT / "reports/postman/chain.json").read_text())["run"]
+    bodies = {}
+    for e in run["executions"]:
+        raw = bytes(e["response"]["stream"]["data"]).decode()
+        try:
+            bodies[e["item"]["name"]] = json.loads(raw)
+        except ValueError:
+            bodies[e["item"]["name"]] = raw
+    created = next(b for n, b in bodies.items() if n.startswith("6."))
+    booking_id, user_id, room_id = int(created["id"]), int(created["user_id"]), int(created["room_id"])
+    v = {"reference": created["reference"]}
     checks: list[dict] = []
 
     def check(name: str, ok: bool, detail: object) -> None:

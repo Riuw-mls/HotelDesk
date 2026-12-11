@@ -78,9 +78,10 @@ def test_a03_xss_in_name_rejected(client):
     assert r.status_code == 422
 
 
-def test_a03_xss_review_stored_as_text_and_json_escaped(client, user, free_slot):
+def test_a03_xss_review_stored_as_text_and_json_escaped(client, user, admin, free_slot):
     b = client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot)).json()
     client.post(f"/api/bookings/{b['id']}/pay", headers=user["headers"], json={"scenario": "success"})
+    client.patch(f"/api/admin/bookings/{b['id']}/status", headers=admin["headers"], json={"status": "checked_in"})
     r = client.post(
         f"/api/hotels/{b['hotel_id']}/reviews",
         headers=user["headers"],

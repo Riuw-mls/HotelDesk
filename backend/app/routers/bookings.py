@@ -10,6 +10,7 @@ from sqlalchemy import select
 from app.audit import audit
 from app.models import Booking, Payment, User
 from app.pdf import booking_confirmation_pdf
+from app.routers.params import DbId
 from app.schemas import BookingCreate, BookingOut, BookingUpdate, PaymentIn, PaymentOut
 from app.security import CurrentUser, DbSession
 from app.serializers import booking_out
@@ -86,12 +87,12 @@ def my_bookings(user: CurrentUser, db: DbSession, scope: str = "all") -> list[Bo
 
 
 @router.get("/{booking_id}", response_model=BookingOut)
-def get_booking(booking_id: int, user: CurrentUser, db: DbSession) -> BookingOut:
+def get_booking(booking_id: DbId, user: CurrentUser, db: DbSession) -> BookingOut:
     return booking_out(get_owned_booking(db, booking_id, user))
 
 
 @router.put("/{booking_id}", response_model=BookingOut)
-def modify(booking_id: int, payload: BookingUpdate, user: CurrentUser, db: DbSession, request: Request) -> BookingOut:
+def modify(booking_id: DbId, payload: BookingUpdate, user: CurrentUser, db: DbSession, request: Request) -> BookingOut:
     booking = get_owned_booking(db, booking_id, user)
     old = {"check_in": str(booking.check_in), "check_out": str(booking.check_out), "guests": booking.guests}
     try:
@@ -125,7 +126,7 @@ def modify(booking_id: int, payload: BookingUpdate, user: CurrentUser, db: DbSes
 
 
 @router.post("/{booking_id}/cancel", response_model=BookingOut)
-def cancel(booking_id: int, user: CurrentUser, db: DbSession, request: Request) -> BookingOut:
+def cancel(booking_id: DbId, user: CurrentUser, db: DbSession, request: Request) -> BookingOut:
     booking = get_owned_booking(db, booking_id, user)
     try:
         was_confirmed = booking.status == BookingStatus.CONFIRMED.value
@@ -152,7 +153,7 @@ def cancel(booking_id: int, user: CurrentUser, db: DbSession, request: Request) 
 
 
 @router.post("/{booking_id}/pay", response_model=PaymentOut)
-def pay(booking_id: int, payload: PaymentIn, user: CurrentUser, db: DbSession, request: Request) -> Payment:
+def pay(booking_id: DbId, payload: PaymentIn, user: CurrentUser, db: DbSession, request: Request) -> Payment:
     booking = get_owned_booking(db, booking_id, user)
     try:
         payment = booking_service.pay_booking(db, booking, payload.scenario)
@@ -175,12 +176,12 @@ def pay(booking_id: int, payload: PaymentIn, user: CurrentUser, db: DbSession, r
 
 
 @router.get("/{booking_id}/payments", response_model=list[PaymentOut])
-def payments(booking_id: int, user: CurrentUser, db: DbSession) -> list[Payment]:
+def payments(booking_id: DbId, user: CurrentUser, db: DbSession) -> list[Payment]:
     return list(get_owned_booking(db, booking_id, user).payments)
 
 
 @router.get("/{booking_id}/confirmation.pdf", response_class=Response)
-def confirmation_pdf(booking_id: int, user: CurrentUser, db: DbSession) -> Response:
+def confirmation_pdf(booking_id: DbId, user: CurrentUser, db: DbSession) -> Response:
     booking = get_owned_booking(db, booking_id, user)
     if booking.status not in ("confirmed", "checked_in", "completed"):
         raise HTTPException(status.HTTP_409_CONFLICT, "Confirmation is available after payment")

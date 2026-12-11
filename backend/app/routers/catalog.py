@@ -11,6 +11,7 @@ from sqlalchemy import exists, func, select
 from sqlalchemy.orm import selectinload
 
 from app.models import Amenity, City, Hotel, HotelAmenity, PromoCode, Room, RoomType
+from app.routers.params import DbId
 from app.schemas import (
     AmenityOut,
     CityOut,
@@ -175,7 +176,7 @@ def featured(db: DbSession) -> list[HotelCard]:
 
 @router.get("/hotels/{hotel_id}", response_model=HotelDetail)
 def hotel_page(
-    hotel_id: int,
+    hotel_id: DbId,
     db: DbSession,
     check_in: date | None = None,
     check_out: date | None = None,
@@ -191,7 +192,7 @@ def hotel_page(
 
 @router.get("/hotels/{hotel_id}/availability", response_model=list[RoomOut])
 def availability(
-    hotel_id: int,
+    hotel_id: DbId,
     check_in: date,
     check_out: date,
     db: DbSession,

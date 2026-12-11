@@ -163,3 +163,15 @@ def test_declined_payment_keeps_pending(client, user, free_slot) -> None:
     r = client.post(f"/api/bookings/{b['id']}/pay", headers=user["headers"], json={"scenario": "declined"})
     assert r.status_code == 402
     assert client.get(f"/api/bookings/{b['id']}", headers=user["headers"]).json()["status"] == "pending"
+
+
+def test_bug004_review_requires_actual_stay(client, user, admin, free_slot):
+    """BUG-004 regression (FR-14): a future confirmed booking is NOT enough to review the hotel."""
+    from tests.conftest import booking_payload
+
+    b = client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot)).json()
+    client.post(f"/api/bookings/{b['id']}/pay", headers=user["headers"], json={"scenario": "success"})
+    body = {"rating": 8, "comment": "before arrival"}
+    assert client.post(f"/api/hotels/{b['hotel_id']}/reviews", headers=user["headers"], json=body).status_code == 403
+    client.patch(f"/api/admin/bookings/{b['id']}/status", headers=admin["headers"], json={"status": "checked_in"})
+    assert client.post(f"/api/hotels/{b['hotel_id']}/reviews", headers=user["headers"], json=body).status_code == 201

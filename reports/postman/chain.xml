@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="QonaqHub Integration Chain — Practice 15 (Lecture 9)" tests="10" time="0.322">
+  <testsuite name="1. Register" id="9c6fbd9e-5924-4df5-9943-d5d222b1ee4c" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.115">
+    <testcase name="Status 201" time="0.115" classname="1Register"/>
+    <testcase name="verification token issued" time="0.115" classname="1Register"/>
+  </testsuite>
+  <testsuite name="2. Verify e-mail" id="ddba5e2f-daae-421e-82cf-990d2dcd276f" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="2VerifyEMail"/>
+    <testcase name="verified" time="0.011" classname="2VerifyEMail"/>
+  </testsuite>
+  <testsuite name="3. Login → token" id="53f0b721-69c4-479b-a817-72485668eae4" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.094">
+    <testcase name="Status 200" time="0.094" classname="3LoginToken"/>
+    <testcase name="JWT has 3 parts" time="0.094" classname="3LoginToken"/>
+  </testsuite>
+  <testsuite name="4. Search hotel (Burabay, available)" id="7616a95d-614c-4265-b62f-beff99ee84cd" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status 200" time="0.012" classname="4SearchHotelBurabayAvailable"/>
+    <testcase name="found" time="0.012" classname="4SearchHotelBurabayAvailable"/>
+  </testsuite>
+  <testsuite name="5. Availability → roomId" id="ff4da879-752a-414e-a4e6-3b05d96f8b4c" timestamp="2026-12-11T12:54:52.024Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="5AvailabilityRoomId"/>
+  </testsuite>
+  <testsuite name="6. Create booking" id="9078fbb5-1706-415b-8c4a-e7f761219106" timestamp="2026-12-11T12:54:52.024Z" tests="3" failures="0" errors="0" time="0.019">
+    <testcase name="Status 201" time="0.019" classname="6CreateBooking"/>
+    <testcase name="total = price × nights" time="0.019" classname="6CreateBooking"/>
+    <testcase name="owner = registered user" time="0.019" classname="6CreateBooking"/>
+  </testsuite>
+  <testsuite name="7. Get booking" id="d3737f92-ab9d-4fab-813b-526b87fe5275" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Status 200" time="0.009" classname="7GetBooking"/>
+    <testcase name="same reference" time="0.009" classname="7GetBooking"/>
+  </testsuite>
+  <testsuite name="8. Modify booking (PUT)" id="952068b0-15e4-4dba-9051-2a03669faff5" timestamp="2026-12-11T12:54:52.024Z" tests="3" failures="0" errors="0" time="0.024">
+    <testcase name="Status 200" time="0.024" classname="8ModifyBookingPut"/>
+    <testcase name="4 nights" time="0.024" classname="8ModifyBookingPut"/>
+    <testcase name="recalculated" time="0.024" classname="8ModifyBookingPut"/>
+  </testsuite>
+  <testsuite name="9. Cancel booking" id="f254ba10-d904-4d24-85d9-d2ddc0f362c8" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="Status 200" time="0.020" classname="9CancelBooking"/>
+    <testcase name="cancelled" time="0.020" classname="9CancelBooking"/>
+  </testsuite>
+  <testsuite name="10. Verify history contains cancelled booking" id="824ea5ab-c49b-47e7-a29f-0c6ab04a051b" timestamp="2026-12-11T12:54:52.024Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="10VerifyHistoryContainsCancelledBooking"/>
+    <testcase name="in history" time="0.010" classname="10VerifyHistoryContainsCancelledBooking"/>
+  </testsuite>
+</testsuites>

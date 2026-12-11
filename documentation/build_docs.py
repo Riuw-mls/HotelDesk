@@ -186,7 +186,11 @@ def res_static(rep: Report) -> list[str]:
         ["Құрал / көрсеткіш", "Дейін", "Кейін"],
         [
             ["Ruff — ескертулер", g(b, lambda d: d["ruff"]["issues"]), g(a, lambda d: d["ruff"]["issues"])],
-            ["Pylint — баға (/10)", g(b, lambda d: d["pylint"]["score"]), g(a, lambda d: d["pylint"]["score"])],
+            [
+                "Pylint — баға (/10)",
+                g(b, lambda d: round(d["pylint"]["score"], 2)),
+                g(a, lambda d: round(d["pylint"]["score"], 2)),
+            ],
             ["Pylint — хабарламалар", g(b, lambda d: d["pylint"]["issues"]), g(a, lambda d: d["pylint"]["issues"])],
             ["mypy --strict — қателер", g(b, lambda d: d["mypy"]["errors"]), g(a, lambda d: d["mypy"]["errors"])],
             ["Bandit — ескертулер", g(b, lambda d: d["bandit"]["issues"]), g(a, lambda d: d["bandit"]["issues"])],
@@ -220,7 +224,7 @@ def res_static(rep: Report) -> list[str]:
         )
     return [
         f"Ruff: {g(b, lambda d: d['ruff']['issues'])} → {g(a, lambda d: d['ruff']['issues'])}; mypy: {g(b, lambda d: d['mypy']['errors'])} → {g(a, lambda d: d['mypy']['errors'])}; "
-        f"Pylint бағасы: {g(b, lambda d: d['pylint']['score'])} → {g(a, lambda d: d['pylint']['score'])}; Bandit: {g(b, lambda d: d['bandit']['issues'])} → {g(a, lambda d: d['bandit']['issues'])}."
+        f"Pylint бағасы: {g(b, lambda d: round(d['pylint']['score'], 2))} → {g(a, lambda d: round(d['pylint']['score'], 2))}; Bandit: {g(b, lambda d: d['bandit']['issues'])} → {g(a, lambda d: d['bandit']['issues'])}."
     ]
 
 

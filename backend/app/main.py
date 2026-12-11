@@ -11,6 +11,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from sqlalchemy.exc import DataError
 from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
 from app import __version__
@@ -109,6 +110,13 @@ async def observe(request: Request, call_next: Callable[[Request], Awaitable[Res
         response.headers["Cache-Control"] = "no-store"
     response.headers["X-Response-Time-ms"] = f"{elapsed * 1000:.1f}"
     return response
+
+
+@app.exception_handler(DataError)
+async def invalid_db_value(request: Request, _exc: DataError) -> JSONResponse:
+    """BUG-006 safety net: a value the database cannot store is a client error (422), not a crash (500)."""
+    logger.warning("Rejected value out of database range on %s %s", request.method, request.url.path)
+    return JSONResponse({"detail": "Value out of allowed range"}, status_code=422)
 
 
 @app.exception_handler(PoolTimeoutError)

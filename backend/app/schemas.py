@@ -194,7 +194,7 @@ class OfferOut(ORM):
 
 # -------------------------------------------------------------- bookings ----
 class QuoteIn(BaseModel):
-    room_id: int = Field(gt=0)
+    room_id: int = Field(gt=0, le=2_147_483_647)
     check_in: date
     check_out: date
     guests: int = Field(ge=1, le=8, default=1)
@@ -276,7 +276,7 @@ class ReviewIn(BaseModel):
 
 # --------------------------------------------------------------- admin ------
 class HotelIn(BaseModel):
-    city_id: int = Field(gt=0)
+    city_id: int = Field(gt=0, le=2_147_483_647)
     name: str = Field(min_length=2, max_length=120)
     stars: int = Field(ge=1, le=5)
     address: str = Field(min_length=3, max_length=200)
@@ -300,7 +300,7 @@ class HotelPatch(BaseModel):
 
 
 class RoomIn(BaseModel):
-    hotel_id: int = Field(gt=0)
+    hotel_id: int = Field(gt=0, le=2_147_483_647)
     room_type_code: str
     number: str = Field(min_length=1, max_length=10)
     capacity: int = Field(ge=1, le=8)

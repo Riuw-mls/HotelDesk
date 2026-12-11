@@ -1,0 +1,4 @@
+>       assert client.post(f"/api/hotels/{b['hotel_id']}/reviews", headers=user["headers"], json=body).status_code == 403
+E       AssertionError: assert 201 == 403
+1 failed in 1.99s
+1 passed in 2.00s

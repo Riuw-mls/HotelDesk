@@ -1,0 +1,17 @@
+[1/3] [chromium] › specs/03_responsive.spec.ts:14:3 › WEB-23 signed-in admin header fits at 375px (BUG-005)
+  1) [chromium] › specs/03_responsive.spec.ts:14:3 › WEB-23 signed-in admin header fits at 375px (BUG-005) 
+    Error: /admin at 375px
+    Expected: <= 375
+    Received:    377
+    ../../../../../../private/tmp/claude-501/s/073978881812/scratchpad/pw-out/03_responsive-WEB-23-signe-38a34-ader-fits-at-375px-BUG-005--chromium/test-failed-1.png
+[2/3] [chromium] › specs/03_responsive.spec.ts:14:3 › WEB-23 signed-in admin header fits at 768px (BUG-005)
+  2) [chromium] › specs/03_responsive.spec.ts:14:3 › WEB-23 signed-in admin header fits at 768px (BUG-005) 
+    Error: / at 768px
+    Expected: <= 768
+    Received:    839
+    ../../../../../../private/tmp/claude-501/s/073978881812/scratchpad/pw-out/03_responsive-WEB-23-signe-9acbf-ader-fits-at-768px-BUG-005--chromium/test-failed-1.png
+  1 failed
+    [chromium] › specs/03_responsive.spec.ts:14:3 › WEB-23 signed-in admin header fits at 375px (BUG-005) 
+  2 passed (13.6s)
+after fix:
+WEB-23 375/768/1024 chromium: 3 passed (see reports/playwright after full run)

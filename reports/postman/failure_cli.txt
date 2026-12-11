@@ -1,0 +1,56 @@
+newman
+
+QonaqHub L9 — Failure analysis (expected to FAIL)
+
+→ F-1 Wrong URL /api/hotel (typo)
+  GET http://127.0.0.1:8000/api/hotel [404 Not Found, 451B, 23ms]
+  1. Status 200
+
+→ F-2 Wrong expectation: 9 cities
+  GET http://127.0.0.1:8000/api/cities [200 OK, 1.91kB, 7ms]
+  ✓  Status 200
+  2. 9 cities (wrong expectation)
+
+→ F-3 Wrong type: rating as number
+  GET http://127.0.0.1:8000/api/hotels/1 [200 OK, 5.13kB, 11ms]
+  ✓  Status 200
+  3. rating is number (wrong, API returns string decimal)
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │                3 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │                3 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │                5 │               3 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 96ms                                     │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 6.21kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 13ms [min: 7ms, max: 23ms, s.d.: 6ms] │
+└──────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                [39m
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 1.  AssertionError  Status 200                                            
+                     expected response to have status code 200 but got 404 
+                     at assertion:0 in test-script                         
+                     inside "F-1 Wrong URL /api/hotel (typo)"              
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 2.  AssertionError  9 cities (wrong expectation)                          
+                     expected [ …(8) ] to have a length of 9 but got 8     
+                     at assertion:1 in test-script                         
+                     inside "F-2 Wrong expectation: 9 cities"              
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 3.  AssertionError  rating is number (wrong, API returns string decimal)  
+                     expected '8.1' to be a number                         
+                     at assertion:1 in test-script                         
+                     inside "F-3 Wrong type: rating as number"             
+(node:57249) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

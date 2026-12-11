@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from fastapi import APIRouter, HTTPException, Request, status
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 
 from app.audit import audit
 from app.models import Booking, Favorite, Hotel, Review
+from app.routers.params import DbId
 from app.schemas import HotelCard, ReviewIn, ReviewOut
 from app.security import CurrentUser, DbSession
 from app.serializers import hotel_card, review_out
@@ -23,7 +25,7 @@ def list_favorites(user: CurrentUser, db: DbSession) -> list[HotelCard]:
 
 
 @router.post("/favorites/{hotel_id}", status_code=status.HTTP_201_CREATED)
-def add_favorite(hotel_id: int, user: CurrentUser, db: DbSession) -> dict[str, int]:
+def add_favorite(hotel_id: DbId, user: CurrentUser, db: DbSession) -> dict[str, int]:
     if db.get(Hotel, hotel_id) is None:
         raise HTTPException(404, "Hotel not found")
     if db.get(Favorite, (user.id, hotel_id)) is None:
@@ -33,7 +35,7 @@ def add_favorite(hotel_id: int, user: CurrentUser, db: DbSession) -> dict[str, i
 
 
 @router.delete("/favorites/{hotel_id}", status_code=status.HTTP_204_NO_CONTENT)
-def remove_favorite(hotel_id: int, user: CurrentUser, db: DbSession) -> None:
+def remove_favorite(hotel_id: DbId, user: CurrentUser, db: DbSession) -> None:
     fav = db.get(Favorite, (user.id, hotel_id))
     if fav is None:
         raise HTTPException(404, "Not in favorites")
@@ -52,7 +54,7 @@ def recalc_rating(db: DbSession, hotel: Hotel) -> None:
 
 
 @router.post("/hotels/{hotel_id}/reviews", response_model=ReviewOut, status_code=201)
-def add_review(hotel_id: int, payload: ReviewIn, user: CurrentUser, db: DbSession, request: Request) -> ReviewOut:
+def add_review(hotel_id: DbId, payload: ReviewIn, user: CurrentUser, db: DbSession, request: Request) -> ReviewOut:
     hotel = db.get(Hotel, hotel_id)
     if hotel is None:
         raise HTTPException(404, "Hotel not found")
@@ -60,11 +62,16 @@ def add_review(hotel_id: int, payload: ReviewIn, user: CurrentUser, db: DbSessio
         select(func.count(Booking.id)).where(
             Booking.user_id == user.id,
             Booking.hotel_id == hotel_id,
-            Booking.status.in_(["confirmed", "checked_in", "completed"]),
+            # BUG-004 (found in exploratory testing): a future confirmed booking used to be enough.
+            # FR-14: only guests who have actually stayed (checked in / completed, or confirmed and arrived).
+            or_(
+                Booking.status.in_(["checked_in", "completed"]),
+                and_(Booking.status == "confirmed", Booking.check_in <= date.today()),
+            ),
         )
     )
     if not stayed:
-        raise HTTPException(403, "Only guests with a confirmed booking can review this hotel")
+        raise HTTPException(403, "Only guests who have stayed at this hotel can review it")
     if db.scalar(select(Review).where(Review.hotel_id == hotel_id, Review.user_id == user.id)):
         raise HTTPException(409, "You have already reviewed this hotel")
     review = Review(hotel_id=hotel_id, user_id=user.id, rating=payload.rating, comment=payload.comment.strip())

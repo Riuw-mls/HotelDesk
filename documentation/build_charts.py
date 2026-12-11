@@ -128,7 +128,7 @@ def main() -> None:
         ax.set_xticks(list(x), names)
         style(
             ax,
-            f"Статикалық талдау: дейін / кейін (Pylint {st['before']['pylint']['score']} → {a.get('pylint', {}).get('score', '—')})",
+            f"Статикалық талдау: дейін / кейін (Pylint {st['before']['pylint']['score']:.2f} → {a.get('pylint', {}).get('score', 0):.2f})",
             "",
             "мәселелер саны",
         )

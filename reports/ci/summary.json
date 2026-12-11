@@ -1,0 +1,101 @@
+{
+  "runs": [
+    {
+      "tag": "1_failing",
+      "branch": "ci/failing-demo",
+      "commit": "c027570",
+      "commit_message": "CI demo: wrong long-stay discount (10% -> 15%)",
+      "started_at": "2026-12-11T17:53:30",
+      "result": "failed",
+      "duration_seconds": 23.6,
+      "stages": [
+        {
+          "stage": "Build",
+          "status": "passed",
+          "seconds": 3.8
+        },
+        {
+          "stage": "Static Analysis",
+          "status": "passed",
+          "seconds": 16.2
+        },
+        {
+          "stage": "Testing",
+          "status": "failed",
+          "seconds": 3.6
+        },
+        {
+          "stage": "Security",
+          "status": "skipped",
+          "seconds": 0
+        },
+        {
+          "stage": "Quality Gate",
+          "status": "skipped",
+          "seconds": 0
+        },
+        {
+          "stage": "Docker Build",
+          "status": "skipped",
+          "seconds": 0
+        },
+        {
+          "stage": "Deploy (test env)",
+          "status": "skipped",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "tag": "2_fixed",
+      "branch": "ci/failing-demo",
+      "commit": "0b94a4b",
+      "commit_message": "CI demo: fix long-stay discount back to 10%",
+      "started_at": "2026-12-11T17:53:54",
+      "result": "success",
+      "duration_seconds": 91.5,
+      "stages": [
+        {
+          "stage": "Build",
+          "status": "passed",
+          "seconds": 3.4
+        },
+        {
+          "stage": "Static Analysis",
+          "status": "passed",
+          "seconds": 16.1
+        },
+        {
+          "stage": "Testing",
+          "status": "passed",
+          "seconds": 27.0
+        },
+        {
+          "stage": "Security",
+          "status": "passed",
+          "seconds": 6.4
+        },
+        {
+          "stage": "Quality Gate",
+          "status": "passed",
+          "seconds": 0.0
+        },
+        {
+          "stage": "Docker Build",
+          "status": "passed",
+          "seconds": 29.7
+        },
+        {
+          "stage": "Deploy (test env)",
+          "status": "passed",
+          "seconds": 8.8
+        }
+      ]
+    }
+  ],
+  "github_actions": {
+    "status": "Requires Manual Action",
+    "reason": "Pushing to GitHub needs the user's GitHub authorisation (no gh CLI / credentials on this machine).",
+    "instructions": "documentation/GITHUB_SETUP_KK.md"
+  }
+}

@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-11T16:46:28",
-  "duration_s": 38.8,
+  "generated_at": "2026-12-11T18:07:13",
+  "duration_s": 40.5,
   "python": "3.15.2",
   "suites": {
     "unit": {
-      "total": 124,
-      "passed": 124,
+      "total": 129,
+      "passed": 129,
       "failed": 0,
       "skipped": 0,
-      "time_s": 1.9,
+      "time_s": 1.81,
       "exit_code": 0
     },
     "integration": {
-      "total": 17,
-      "passed": 17,
+      "total": 22,
+      "passed": 22,
       "failed": 0,
       "skipped": 0,
-      "time_s": 2.86,
+      "time_s": 4.21,
       "exit_code": 0
     },
     "system": {
@@ -24,7 +24,7 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "time_s": 1.99,
+      "time_s": 2.22,
       "exit_code": 0
     },
     "acceptance": {
@@ -32,15 +32,15 @@
       "passed": 11,
       "failed": 0,
       "skipped": 0,
-      "time_s": 2.21,
+      "time_s": 2.15,
       "exit_code": 0
     },
     "api": {
-      "total": 58,
-      "passed": 58,
+      "total": 74,
+      "passed": 74,
       "failed": 0,
       "skipped": 0,
-      "time_s": 3.14,
+      "time_s": 3.69,
       "exit_code": 0
     },
     "security": {
@@ -48,7 +48,7 @@
       "passed": 32,
       "failed": 0,
       "skipped": 0,
-      "time_s": 2.74,
+      "time_s": 2.72,
       "exit_code": 0
     },
     "regression": {
@@ -60,34 +60,35 @@
       "exit_code": 0
     },
     "all_with_coverage": {
-      "total": 257,
-      "passed": 257,
+      "total": 283,
+      "passed": 283,
       "failed": 0,
       "skipped": 0,
-      "time_s": 7.24,
+      "time_s": 8.69,
       "exit_code": 0
     }
   },
-  "coverage_percent": 92.83,
+  "coverage_percent": 92.77,
   "coverage_by_file": {
     "app/__init__.py": 100.0,
     "app/audit.py": 100.0,
-    "app/config.py": 94.3,
+    "app/config.py": 94.6,
     "app/db.py": 100.0,
-    "app/main.py": 92.9,
+    "app/main.py": 93.8,
     "app/models.py": 100.0,
     "app/pdf.py": 100.0,
     "app/routers/__init__.py": 100.0,
-    "app/routers/admin.py": 76.8,
+    "app/routers/admin.py": 75.9,
     "app/routers/auth.py": 94.7,
-    "app/routers/bookings.py": 90.2,
+    "app/routers/bookings.py": 90.3,
     "app/routers/catalog.py": 93.0,
-    "app/routers/me.py": 84.8,
+    "app/routers/me.py": 88.2,
+    "app/routers/params.py": 100.0,
     "app/schemas.py": 99.2,
-    "app/security.py": 96.2,
+    "app/security.py": 96.3,
     "app/serializers.py": 94.9,
     "app/services/__init__.py": 100.0,
-    "app/services/booking_service.py": 84.8,
+    "app/services/booking_service.py": 83.6,
     "app/services/booking_state.py": 100.0,
     "app/services/pricing.py": 100.0,
     "app/services/validation.py": 100.0

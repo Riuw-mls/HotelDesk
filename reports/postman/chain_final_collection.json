@@ -1,0 +1,564 @@
+{
+  "item": [
+    {
+      "id": "9c6fbd9e-5924-4df5-9943-d5d222b1ee4c",
+      "name": "1. Register",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{chainEmail}}\",\n  \"password\": \"Qonaq2026\",\n  \"full_name\": \"Chain User\"\n}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "741d326e-f221-4ad3-b40e-84c3bf8cd393",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "const b = pm.response.json();",
+              "pm.collectionVariables.set(\"verifyToken\", b.verification_token);",
+              "pm.collectionVariables.set(\"userId\", b.user.id);",
+              "pm.test(\"verification token issued\", () => pm.expect(b.verification_token).to.be.a(\"string\"));"
+            ],
+            "_lastExecutionId": "779a3c8d-810a-429e-88fa-016849d9d024"
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "d62affa0-256b-4202-904b-0a569ba45759",
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"chainEmail\", `chain.${Date.now()}@test.qonaqhub.kz`);",
+              "const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };",
+              "const off = 150 + Math.floor(Math.random() * 180);",
+              "pm.collectionVariables.set('checkIn', d(off)); pm.collectionVariables.set('checkOut', d(off + 2));",
+              "pm.collectionVariables.set('checkOut2', d(off + 4)); pm.collectionVariables.set('checkOut31', d(off + 31));",
+              "pm.collectionVariables.set('roomId', String(1 + Math.floor(Math.random() * 170)));"
+            ],
+            "_lastExecutionId": "8a0e8111-9200-48f6-8266-266721e095d3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ddba5e2f-daae-421e-82cf-990d2dcd276f",
+      "name": "2. Verify e-mail",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "auth",
+            "verify-email"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{verifyToken}}\"\n}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "471792d2-1353-4a92-aa45-4815a62ffaf6",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"verified\", () => pm.expect(pm.response.json().email_verified).to.be.true);"
+            ],
+            "_lastExecutionId": "25756a0b-d4fb-455c-bcd9-b1f28472bb52"
+          }
+        }
+      ]
+    },
+    {
+      "id": "53f0b721-69c4-479b-a817-72485668eae4",
+      "name": "3. Login → token",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{chainEmail}}\",\n  \"password\": \"Qonaq2026\"\n}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "f58b8a1f-dcbd-4811-b241-45c847209b31",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token\", pm.response.json().access_token);",
+              "pm.test(\"JWT has 3 parts\", () => pm.expect(pm.response.json().access_token.split(\".\")).to.have.length(3));"
+            ],
+            "_lastExecutionId": "73004858-3c36-4a3b-bfda-2e225c398d17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7616a95d-614c-4265-b62f-beff99ee84cd",
+      "name": "4. Search hotel (Burabay, available)",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "hotels"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "burabay"
+            },
+            {
+              "key": "check_in",
+              "value": "{{checkIn}}"
+            },
+            {
+              "key": "check_out",
+              "value": "{{checkOut}}"
+            },
+            {
+              "key": "guests",
+              "value": "2"
+            },
+            {
+              "key": "available_only",
+              "value": "true"
+            }
+          ],
+          "variable": []
+        },
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "d75616b1-5053-4f2d-8755-9680c46a4ce9",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const h = pm.response.json().items[0];",
+              "pm.collectionVariables.set(\"hotelId\", h.id);",
+              "pm.test(\"found\", () => pm.expect(h).to.be.an(\"object\"));"
+            ],
+            "_lastExecutionId": "ef628f1d-77f0-4bc9-9b63-f7700185d49f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff4da879-752a-414e-a4e6-3b05d96f8b4c",
+      "name": "5. Availability → roomId",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "hotels",
+            "{{hotelId}}",
+            "availability"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "check_in",
+              "value": "{{checkIn}}"
+            },
+            {
+              "key": "check_out",
+              "value": "{{checkOut}}"
+            },
+            {
+              "key": "guests",
+              "value": "2"
+            }
+          ],
+          "variable": []
+        },
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "027dcee1-83d7-40ab-82da-0f02f57ad4f2",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const r = pm.response.json().find(x => x.available && x.capacity >= 2);",
+              "pm.collectionVariables.set(\"roomId\", r.id);",
+              "pm.collectionVariables.set(\"pricePerNight\", r.price_per_night);"
+            ],
+            "_lastExecutionId": "bcc37976-f098-4b7c-9dad-38d4ba81fd30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9078fbb5-1706-415b-8c4a-e7f761219106",
+      "name": "6. Create booking",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "bookings"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room_id\": \"{{roomId}}\",\n  \"check_in\": \"{{checkIn}}\",\n  \"check_out\": \"{{checkOut}}\",\n  \"guests\": 2\n}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "012a66df-8918-4a3d-95f7-78ead1005fb0",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "const b = pm.response.json();",
+              "pm.collectionVariables.set(\"bookingId\", b.id);",
+              "pm.collectionVariables.set(\"reference\", b.reference);",
+              "pm.test(\"total = price × nights\", () => pm.expect(Number(b.total_amount)).to.eql(Number(pm.collectionVariables.get(\"pricePerNight\")) * 2));",
+              "pm.test(\"owner = registered user\", () => pm.expect(b.user_id).to.eql(Number(pm.collectionVariables.get(\"userId\"))));"
+            ],
+            "_lastExecutionId": "c1a4d7ce-ea30-468a-993f-248dc9d4a74b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d3737f92-ab9d-4fab-813b-526b87fe5275",
+      "name": "7. Get booking",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "bookings",
+            "{{bookingId}}"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "43ca8731-cabd-4b62-b9bf-3019db52b87d",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"same reference\", () => pm.expect(pm.response.json().reference).to.eql(pm.collectionVariables.get(\"reference\")));"
+            ],
+            "_lastExecutionId": "007529c7-304b-4adf-afd4-9f797431ce69"
+          }
+        }
+      ]
+    },
+    {
+      "id": "952068b0-15e4-4dba-9051-2a03669faff5",
+      "name": "8. Modify booking (PUT)",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "bookings",
+            "{{bookingId}}"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "method": "PUT",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"check_in\": \"{{checkIn}}\",\n  \"check_out\": \"{{checkOut2}}\",\n  \"guests\": 2\n}"
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "80259d2c-59ac-4b6f-ab8a-33e171abf19f",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"4 nights\", () => pm.expect(pm.response.json().nights).to.eql(4));",
+              "pm.test(\"recalculated\", () => pm.expect(Number(pm.response.json().total_amount)).to.eql(Number(pm.collectionVariables.get(\"pricePerNight\")) * 4));"
+            ],
+            "_lastExecutionId": "0f0bc3cc-19ab-471e-80a8-f000f31f7405"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f254ba10-d904-4d24-85d9-d2ddc0f362c8",
+      "name": "9. Cancel booking",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "bookings",
+            "{{bookingId}}",
+            "cancel"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "method": "POST"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "fa4b1c87-5256-4186-8735-7faee3b284a1",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"cancelled\", () => pm.expect(pm.response.json().status).to.eql(\"cancelled\"));"
+            ],
+            "_lastExecutionId": "c435d33e-db41-4808-b103-f912c0772731"
+          }
+        }
+      ]
+    },
+    {
+      "id": "824ea5ab-c49b-47e7-a29f-0c6ab04a051b",
+      "name": "10. Verify history contains cancelled booking",
+      "request": {
+        "url": {
+          "path": [
+            "api",
+            "bookings"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "scope",
+              "value": "history"
+            }
+          ],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "7110a0bd-073e-49b4-91d6-83aa2ab3ef3e",
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"in history\", () => pm.expect(pm.response.json().find(b => b.id == pm.collectionVariables.get(\"bookingId\")).status).to.eql(\"cancelled\"));"
+            ],
+            "_lastExecutionId": "3b5d6482-1312-40a0-98b1-08510f59e45a"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "type": "any",
+      "value": "",
+      "key": "chainEmail"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "verifyToken"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "userId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "token"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "hotelId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "roomId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "pricePerNight"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "bookingId"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "reference"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "checkIn"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "checkOut"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "checkOut2"
+    },
+    {
+      "type": "any",
+      "value": "",
+      "key": "checkOut31"
+    }
+  ],
+  "info": {
+    "_postman_id": "948102f5-5272-4e52-82d2-823a4c459818",
+    "name": "QonaqHub Integration Chain — Practice 15 (Lecture 9)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "name": "collection",
+  "_postman_variable_scope": "collection",
+  "_postman_exported_at": "2026-12-11T12:54:52.544Z",
+  "_postman_exported_using": "Newman/6.2.3"
+}

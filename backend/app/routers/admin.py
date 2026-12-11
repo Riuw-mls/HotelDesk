@@ -15,6 +15,7 @@ from app.audit import audit
 from app.models import Amenity, AuditLog, Booking, City, Hotel, Review, Role, Room, RoomType, User
 from app.routers.auth import user_out
 from app.routers.me import recalc_rating
+from app.routers.params import DbId
 from app.schemas import (
     AuditOut,
     BookingOut,
@@ -136,7 +137,7 @@ def create_hotel(payload: HotelIn, admin: AdminUser, db: DbSession, request: Req
 
 
 @router.patch("/hotels/{hotel_id}", response_model=HotelCard)
-def patch_hotel(hotel_id: int, payload: HotelPatch, admin: AdminUser, db: DbSession, request: Request) -> HotelCard:
+def patch_hotel(hotel_id: DbId, payload: HotelPatch, admin: AdminUser, db: DbSession, request: Request) -> HotelCard:
     hotel = db.get(Hotel, hotel_id)
     if hotel is None:
         raise HTTPException(404, "Hotel not found")
@@ -158,7 +159,7 @@ def patch_hotel(hotel_id: int, payload: HotelPatch, admin: AdminUser, db: DbSess
 
 
 @router.delete("/hotels/{hotel_id}", status_code=204)
-def delete_hotel(hotel_id: int, admin: AdminUser, db: DbSession, request: Request) -> None:
+def delete_hotel(hotel_id: DbId, admin: AdminUser, db: DbSession, request: Request) -> None:
     """Soft delete: hotels with bookings keep history, so they are deactivated."""
     hotel = db.get(Hotel, hotel_id)
     if hotel is None:
@@ -188,7 +189,7 @@ def create_room(payload: RoomIn, admin: AdminUser, db: DbSession, request: Reque
 
 
 @router.patch("/rooms/{room_id}", response_model=RoomOut)
-def patch_room(room_id: int, payload: RoomPatch, admin: AdminUser, db: DbSession, request: Request) -> Room:
+def patch_room(room_id: DbId, payload: RoomPatch, admin: AdminUser, db: DbSession, request: Request) -> Room:
     room = db.get(Room, room_id)
     if room is None:
         raise HTTPException(404, "Room not found")
@@ -201,7 +202,7 @@ def patch_room(room_id: int, payload: RoomPatch, admin: AdminUser, db: DbSession
 
 
 @router.delete("/rooms/{room_id}", status_code=204)
-def delete_room(room_id: int, admin: AdminUser, db: DbSession, request: Request) -> None:
+def delete_room(room_id: DbId, admin: AdminUser, db: DbSession, request: Request) -> None:
     room = db.get(Room, room_id)
     if room is None:
         raise HTTPException(404, "Room not found")
@@ -221,7 +222,7 @@ def list_users(_admin: AdminUser, db: DbSession) -> list[UserOut]:
 
 
 @router.patch("/users/{user_id}", response_model=UserOut)
-def patch_user(user_id: int, payload: UserAdminPatch, admin: AdminUser, db: DbSession, request: Request) -> UserOut:
+def patch_user(user_id: DbId, payload: UserAdminPatch, admin: AdminUser, db: DbSession, request: Request) -> UserOut:
     user = db.get(User, user_id)
     if user is None:
         raise HTTPException(404, "User not found")
@@ -263,7 +264,9 @@ def list_bookings(
 
 
 @router.patch("/bookings/{booking_id}/status", response_model=BookingOut)
-def set_status(booking_id: int, payload: StatusUpdate, admin: AdminUser, db: DbSession, request: Request) -> BookingOut:
+def set_status(
+    booking_id: DbId, payload: StatusUpdate, admin: AdminUser, db: DbSession, request: Request
+) -> BookingOut:
     booking = db.get(Booking, booking_id)
     if booking is None:
         raise HTTPException(404, "Booking not found")
@@ -294,7 +297,7 @@ def list_reviews(_admin: AdminUser, db: DbSession) -> list[ReviewOut]:
 
 
 @router.delete("/reviews/{review_id}", status_code=204)
-def delete_review(review_id: int, admin: AdminUser, db: DbSession, request: Request) -> None:
+def delete_review(review_id: DbId, admin: AdminUser, db: DbSession, request: Request) -> None:
     review = db.get(Review, review_id)
     if review is None:
         raise HTTPException(404, "Review not found")

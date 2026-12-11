@@ -1,0 +1,97 @@
+{
+  "executed_at": "2026-12-11T17:55:23",
+  "proxy": "http://127.0.0.1:8090",
+  "zap_version": "2.17.0",
+  "requests_sent_via_proxy": [
+    {
+      "url": "http://host.docker.internal:8000/api/health",
+      "status": 200
+    },
+    {
+      "url": "http://host.docker.internal:8000/api/cities",
+      "status": 200
+    },
+    {
+      "url": "http://host.docker.internal:8000/api/hotels?city=almaty&sort=rating",
+      "status": 200
+    },
+    {
+      "url": "http://host.docker.internal:8000/api/hotels/1",
+      "status": 200
+    },
+    {
+      "url": "http://host.docker.internal:8000/api/offers",
+      "status": 200
+    },
+    {
+      "url": "http://host.docker.internal:8000/api/admin/stats",
+      "status": 401
+    }
+  ],
+  "zap_history": [
+    {
+      "id": "1",
+      "request_line": "GET http://host.docker.internal:8000/api/health HTTP/1.1",
+      "status_line": "HTTP/1.1 200 OK",
+      "rtt_ms": "17"
+    },
+    {
+      "id": "2",
+      "request_line": "GET http://host.docker.internal:8000 HTTP/1.1",
+      "status_line": "HTTP/1.0 0",
+      "rtt_ms": "0"
+    },
+    {
+      "id": "3",
+      "request_line": "GET http://host.docker.internal:8000/api HTTP/1.1",
+      "status_line": "HTTP/1.0 0",
+      "rtt_ms": "0"
+    },
+    {
+      "id": "4",
+      "request_line": "GET http://host.docker.internal:8000/api/cities HTTP/1.1",
+      "status_line": "HTTP/1.1 200 OK",
+      "rtt_ms": "13"
+    },
+    {
+      "id": "5",
+      "request_line": "GET http://host.docker.internal:8000/api/hotels?city=almaty&sort=rating HTTP/1.1",
+      "status_line": "HTTP/1.1 200 OK",
+      "rtt_ms": "15"
+    },
+    {
+      "id": "6",
+      "request_line": "GET http://host.docker.internal:8000/api/hotels/1 HTTP/1.1",
+      "status_line": "HTTP/1.1 200 OK",
+      "rtt_ms": "18"
+    },
+    {
+      "id": "7",
+      "request_line": "GET http://host.docker.internal:8000/api/hotels HTTP/1.1",
+      "status_line": "HTTP/1.0 0",
+      "rtt_ms": "0"
+    },
+    {
+      "id": "8",
+      "request_line": "GET http://host.docker.internal:8000/api/offers HTTP/1.1",
+      "status_line": "HTTP/1.1 200 OK",
+      "rtt_ms": "12"
+    },
+    {
+      "id": "9",
+      "request_line": "GET http://host.docker.internal:8000/api/admin/stats HTTP/1.1",
+      "status_line": "HTTP/1.1 401 Unauthorized",
+      "rtt_ms": "8"
+    },
+    {
+      "id": "10",
+      "request_line": "GET http://host.docker.internal:8000/api/admin HTTP/1.1",
+      "status_line": "HTTP/1.0 0",
+      "rtt_ms": "0"
+    }
+  ],
+  "zap_sites": [
+    "http://host.docker.internal:8000"
+  ],
+  "zap_passive_alerts": []
+}

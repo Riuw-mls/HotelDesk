@@ -341,3 +341,29 @@ def test_api43_method_not_allowed(client):
 
 def test_api44_metrics_exposed(client):
     assert "qonaqhub_http_requests_total" in client.get("/metrics").text
+
+
+# BUG-006 regression (found by OWASP ZAP API scan): ids beyond PostgreSQL INTEGER returned 500 -----
+HUGE_ID = 8344676290098970843
+
+
+@pytest.mark.parametrize(
+    "method,path",
+    [
+        ("get", f"/api/hotels/{HUGE_ID}"),
+        ("get", f"/api/hotels/{HUGE_ID}/availability?check_in=2027-06-01&check_out=2027-06-03"),
+        ("get", f"/api/bookings/{HUGE_ID}"),
+        ("post", f"/api/bookings/{HUGE_ID}/cancel"),
+        ("post", f"/api/favorites/{HUGE_ID}"),
+        ("get", "/api/hotels/0"),
+    ],
+)
+def test_bug006_out_of_range_ids_are_422_not_500(client, user, method, path):
+    r = getattr(client, method)(path, headers=user["headers"])
+    assert r.status_code == 422, (path, r.status_code, r.text[:200])
+
+
+def test_bug006_out_of_range_room_id_in_body(client, user):
+    body = {"room_id": HUGE_ID, "check_in": "2027-06-01", "check_out": "2027-06-03", "guests": 1}
+    assert client.post("/api/bookings", headers=user["headers"], json=body).status_code == 422
+    assert client.post("/api/bookings/quote", json=body).status_code == 422

@@ -1,0 +1,26 @@
+{
+  "executed_at": "2026-12-11T12:56:37.979Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "proxy": "127.0.0.1:8080",
+      "pages": 3,
+      "history_entries": 121,
+      "urls": [
+        "http://localhost:5173/",
+        "http://localhost:5173/hotels?city=almaty",
+        "http://localhost:8000/docs"
+      ]
+    },
+    {
+      "browser": "chromium-docker",
+      "proxy": "127.0.0.1:8090",
+      "pages": 2,
+      "history_entries": 12,
+      "urls": [
+        "http://host.docker.internal:8000/docs",
+        "http://host.docker.internal:8000/api/hotels?city=almaty&sort=rating"
+      ]
+    }
+  ]
+}

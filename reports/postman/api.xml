@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="QonaqHub API — Practice 9 (47 scenarios)" tests="47" time="0.907">
+  <testsuite name="01 Auth / API-01 Login demo user" id="8b790142-dbd6-4c0a-8608-125a91399ddd" timestamp="2026-12-11T12:54:49.908Z" tests="3" failures="0" errors="0" time="0.119">
+    <testcase name="Status 200" time="0.119" classname="01AuthApi01LoginDemoUser"/>
+    <testcase name="Response time &lt; 800 ms" time="0.119" classname="01AuthApi01LoginDemoUser"/>
+    <testcase name="Token type bearer" time="0.119" classname="01AuthApi01LoginDemoUser"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-02 Login admin" id="5930981d-0db7-4312-9eb5-7d34242f31a4" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.093">
+    <testcase name="Status 200" time="0.093" classname="01AuthApi02LoginAdmin"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-03 Login wrong password → 401" id="96281fa3-c783-4b87-8b76-2c71e20db255" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.093">
+    <testcase name="Status 401" time="0.093" classname="01AuthApi03LoginWrongPassword401"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-04 Register invalid email → 422" id="a387be9b-db7d-4dcf-a5c8-0d1efd1f24d1" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status 422" time="0.003" classname="01AuthApi04RegisterInvalidEmail422"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-05 Register weak password → 422" id="bf95f58e-5b7d-434e-a8cd-cf0d95502259" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Status 422" time="0.002" classname="01AuthApi05RegisterWeakPassword422"/>
+    <testcase name="Mentions password" time="0.002" classname="01AuthApi05RegisterWeakPassword422"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-06 Register new user → 201" id="82d371d4-9475-45fd-9a77-babd3077b44e" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.102">
+    <testcase name="Status 201" time="0.102" classname="01AuthApi06RegisterNewUser201"/>
+    <testcase name="No password in body" time="0.102" classname="01AuthApi06RegisterNewUser201"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-07 Me with token" id="79c04f92-5621-432a-8dfb-0660d8b202bc" timestamp="2026-12-11T12:54:49.908Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="01AuthApi07MeWithToken"/>
+    <testcase name="Content-Type is JSON" time="0.008" classname="01AuthApi07MeWithToken"/>
+    <testcase name="Role user" time="0.008" classname="01AuthApi07MeWithToken"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-08 Me without token → 401" id="5b160a9b-c1d0-4c7e-93f9-da45bc36c2bb" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status 401" time="0.003" classname="01AuthApi08MeWithoutToken401"/>
+    <testcase name="WWW-Authenticate" time="0.003" classname="01AuthApi08MeWithoutToken401"/>
+  </testsuite>
+  <testsuite name="01 Auth / API-09 PATCH profile" id="076e7111-c65d-4991-b33e-8f3764d3f1af" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="Status 200" time="0.013" classname="01AuthApi09PatchProfile"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-10 Health" id="51fe9eb3-0d3d-41b9-b58f-8faf75a38364" timestamp="2026-12-11T12:54:49.908Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Status 200" time="0.004" classname="02CatalogGetApi10Health"/>
+    <testcase name="Response time &lt; 800 ms" time="0.004" classname="02CatalogGetApi10Health"/>
+    <testcase name="Security headers" time="0.004" classname="02CatalogGetApi10Health"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-11 Cities = 8" id="ac06b330-5b26-436b-a8c5-7134e6db4451" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="02CatalogGetApi11Cities8"/>
+    <testcase name="8 cities" time="0.008" classname="02CatalogGetApi11Cities8"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-12 Hotels schema" id="eae400d0-3e8b-48a8-a1c2-c916fc1532cb" timestamp="2026-12-11T12:54:49.908Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="Status 200" time="0.015" classname="02CatalogGetApi12HotelsSchema"/>
+    <testcase name="Content-Type is JSON" time="0.015" classname="02CatalogGetApi12HotelsSchema"/>
+    <testcase name="Response time &lt; 800 ms" time="0.015" classname="02CatalogGetApi12HotelsSchema"/>
+    <testcase name="JSON Schema valid" time="0.015" classname="02CatalogGetApi12HotelsSchema"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-13 Filter city=almaty" id="44d1bf11-6d23-4d4a-9dd7-42d11dbac29a" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status 200" time="0.013" classname="02CatalogGetApi13FilterCityAlmaty"/>
+    <testcase name="All Almaty" time="0.013" classname="02CatalogGetApi13FilterCityAlmaty"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-14 Filter price 20000–30000" id="1b54e714-8b8f-485f-b46a-c09ef670d7d0" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Status 200" time="0.014" classname="02CatalogGetApi14FilterPrice2000030000"/>
+    <testcase name="In range" time="0.014" classname="02CatalogGetApi14FilterPrice2000030000"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-15 Filter stars 5" id="49757ef6-3fc1-48a8-ac6e-c68c0fbd3111" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="02CatalogGetApi15FilterStars5"/>
+    <testcase name="5 stars" time="0.008" classname="02CatalogGetApi15FilterStars5"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-16 Filter pool+wifi" id="2df320ce-1397-47ef-9d9d-8edd28ba068a" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Status 200" time="0.009" classname="02CatalogGetApi16FilterPoolWifi"/>
+    <testcase name="Has pool" time="0.009" classname="02CatalogGetApi16FilterPoolWifi"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-17 Sort price asc" id="383bd070-661e-40e9-a2b9-09abffc976cc" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Status 200" time="0.015" classname="02CatalogGetApi17SortPriceAsc"/>
+    <testcase name="Sorted" time="0.015" classname="02CatalogGetApi17SortPriceAsc"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-18 Sort rating" id="96f6e73b-27a2-47a3-a3d4-08086932cee4" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Status 200" time="0.014" classname="02CatalogGetApi18SortRating"/>
+    <testcase name="Sorted desc" time="0.014" classname="02CatalogGetApi18SortRating"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-19 Invalid sort → 422" id="84089cfa-1683-4965-b7d4-0f867e9da012" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="Status 422" time="0.002" classname="02CatalogGetApi19InvalidSort422"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-20 Page size 1000 → 422" id="5a65da66-9d2a-44ab-8ab7-09371c081598" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="Status 422" time="0.001" classname="02CatalogGetApi20PageSize1000422"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-21 Hotel detail" id="2a94d971-aaa5-409d-97c3-3531fcb53f96" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status 200" time="0.013" classname="02CatalogGetApi21HotelDetail"/>
+    <testcase name="Has rooms" time="0.013" classname="02CatalogGetApi21HotelDetail"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-22 Hotel 404" id="1e6ecc17-93e5-4857-a616-9d3137e87b98" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Status 404" time="0.008" classname="02CatalogGetApi22Hotel404"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-23 Hotel id wrong type → 422" id="2dcb17c3-1dee-4b97-966a-71e25274256f" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.001">
+    <testcase name="Status 422" time="0.001" classname="02CatalogGetApi23HotelIdWrongType422"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-24 Offers" id="c10d9c10-6db9-4aa5-80f6-f163424b84ba" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 200" time="0.005" classname="02CatalogGetApi24Offers"/>
+    <testcase name="QONAQ10 present" time="0.005" classname="02CatalogGetApi24Offers"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-25 Featured" id="ce8f2d11-0ee2-48da-a771-7832dd8ad41d" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="Status 200" time="0.009" classname="02CatalogGetApi25Featured"/>
+  </testsuite>
+  <testsuite name="02 Catalog (GET) / API-26 SQL injection in q" id="8538810d-84c4-481b-86a4-12b99c6ccea0" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status 200" time="0.005" classname="02CatalogGetApi26SqlInjectionInQ"/>
+    <testcase name="No data leak" time="0.005" classname="02CatalogGetApi26SqlInjectionInQ"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-27 Quote" id="37539a43-43b5-45bf-bb02-91eca5e80856" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="03BookingsPostPutDeleteApi27Quote"/>
+    <testcase name="nights=2" time="0.008" classname="03BookingsPostPutDeleteApi27Quote"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-28 Quote with promo" id="a8857db6-81e2-4c87-93be-4220c7f8ef52" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="Status 200" time="0.009" classname="03BookingsPostPutDeleteApi28QuoteWithPromo"/>
+    <testcase name="10%" time="0.009" classname="03BookingsPostPutDeleteApi28QuoteWithPromo"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-29 Quote 31 nights → 422" id="e9deeb01-7293-43a8-b1e2-2decb1de4f62" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Status 422" time="0.006" classname="03BookingsPostPutDeleteApi29Quote31Nights422"/>
+    <testcase name="STAY_TOO_LONG" time="0.006" classname="03BookingsPostPutDeleteApi29Quote31Nights422"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-30 Create booking without token → 401" id="e174f098-aaeb-411c-956e-50ab27c62f24" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="Status 401" time="0.002" classname="03BookingsPostPutDeleteApi30CreateBookingWithoutToken401"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-31 Create booking" id="483b9941-813e-4610-9d66-dca91b864369" timestamp="2026-12-11T12:54:49.908Z" tests="3" failures="0" errors="0" time="0.024">
+    <testcase name="Status 201" time="0.024" classname="03BookingsPostPutDeleteApi31CreateBooking"/>
+    <testcase name="JSON Schema valid" time="0.024" classname="03BookingsPostPutDeleteApi31CreateBooking"/>
+    <testcase name="Cache-Control no-store" time="0.024" classname="03BookingsPostPutDeleteApi31CreateBooking"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-32 Same room again → 409" id="9be541d7-4ecf-49bf-9f16-61296a0c6c79" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 409" time="0.011" classname="03BookingsPostPutDeleteApi32SameRoomAgain409"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-33 Get booking" id="dc806855-4f98-4147-bb46-a82c031b03d9" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Status 200" time="0.010" classname="03BookingsPostPutDeleteApi33GetBooking"/>
+    <testcase name="Pending" time="0.010" classname="03BookingsPostPutDeleteApi33GetBooking"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-34 PUT change dates" id="c46e63c0-e5dd-4044-9fed-6f65bf70a371" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.022">
+    <testcase name="Status 200" time="0.022" classname="03BookingsPostPutDeleteApi34PutChangeDates"/>
+    <testcase name="4 nights" time="0.022" classname="03BookingsPostPutDeleteApi34PutChangeDates"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-35 Pay (test mode)" id="2bff63cb-6e86-4159-bcff-ce14b643605d" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Status 200" time="0.017" classname="03BookingsPostPutDeleteApi35PayTestMode"/>
+    <testcase name="succeeded" time="0.017" classname="03BookingsPostPutDeleteApi35PayTestMode"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-36 Pay twice → 409" id="0dbda697-ebe5-44a0-9644-8ff8926d298b" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 409" time="0.011" classname="03BookingsPostPutDeleteApi36PayTwice409"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-37 PDF confirmation" id="a5a53e0b-2bc8-4e26-8ea5-106a01f01cb4" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.082">
+    <testcase name="Status 200" time="0.082" classname="03BookingsPostPutDeleteApi37PdfConfirmation"/>
+    <testcase name="PDF" time="0.082" classname="03BookingsPostPutDeleteApi37PdfConfirmation"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-38 Favorites add" id="143253e4-92c8-45a1-9b32-96764a93bf3a" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="Status 201" time="0.014" classname="03BookingsPostPutDeleteApi38FavoritesAdd"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-39 Favorites delete" id="c6b3e64d-c10b-4632-a9c1-5bbee304ed20" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 204" time="0.011" classname="03BookingsPostPutDeleteApi39FavoritesDelete"/>
+  </testsuite>
+  <testsuite name="03 Bookings (POST/PUT/DELETE) / API-40 Cancel booking" id="f206b4d0-172f-4b16-91a7-460af41859d7" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="Status 200" time="0.018" classname="03BookingsPostPutDeleteApi40CancelBooking"/>
+    <testcase name="cancelled" time="0.018" classname="03BookingsPostPutDeleteApi40CancelBooking"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-41 User → admin stats 403" id="e4a533da-419c-41a3-8e20-0f0af0fca9d2" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Status 403" time="0.005" classname="04AdminAmpRbacApi41UserAdminStats403"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-42 Admin stats" id="954e2621-672c-482c-bce7-2a32cb6643c9" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Status 200" time="0.014" classname="04AdminAmpRbacApi42AdminStats"/>
+    <testcase name="30+ hotels" time="0.014" classname="04AdminAmpRbacApi42AdminStats"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-43 Admin PATCH booking status (cancelled → confirmed) 409" id="7f0277dd-d69f-4a34-809f-075407f9522e" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 409" time="0.011" classname="04AdminAmpRbacApi43AdminPatchBookingStatusCancelledConfirmed409"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-44 Admin create hotel" id="cc31da41-4583-46ed-b5ca-8c6fd01dc578" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="Status 201" time="0.016" classname="04AdminAmpRbacApi44AdminCreateHotel"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-45 Admin PATCH hotel" id="7bc4530c-8a4f-4a5a-a89f-b368d5b526c8" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Status 200" time="0.017" classname="04AdminAmpRbacApi45AdminPatchHotel"/>
+    <testcase name="stars=4" time="0.017" classname="04AdminAmpRbacApi45AdminPatchHotel"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-46 Admin DELETE hotel" id="c74c6b63-d8ea-477b-81c3-5e718e4cca5a" timestamp="2026-12-11T12:54:49.908Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Status 204" time="0.011" classname="04AdminAmpRbacApi46AdminDeleteHotel"/>
+  </testsuite>
+  <testsuite name="04 Admin &amp; RBAC / API-47 Audit log" id="6809b56f-1cea-45dd-8990-aa4c7e6148a0" timestamp="2026-12-11T12:54:49.908Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status 200" time="0.008" classname="04AdminAmpRbacApi47AuditLog"/>
+    <testcase name="Has entries" time="0.008" classname="04AdminAmpRbacApi47AuditLog"/>
+  </testsuite>
+</testsuites>

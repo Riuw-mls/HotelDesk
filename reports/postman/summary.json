@@ -1,0 +1,57 @@
+{
+  "executed_at": "2026-12-11T17:54:49",
+  "base_url": "http://127.0.0.1:8000",
+  "runs": {
+    "api": {
+      "collection": "QonaqHub_API.postman_collection.json",
+      "exit_code": 0,
+      "requests": 47,
+      "requests_failed": 0,
+      "assertions": 82,
+      "assertions_failed": 0,
+      "avg_response_ms": 19.3,
+      "duration_ms": 1487,
+      "failures": []
+    },
+    "chain": {
+      "collection": "QonaqHub_Integration_Chain.postman_collection.json",
+      "exit_code": 0,
+      "requests": 10,
+      "requests_failed": 0,
+      "assertions": 21,
+      "assertions_failed": 0,
+      "avg_response_ms": 32.2,
+      "duration_ms": 461,
+      "failures": []
+    },
+    "failure": {
+      "collection": "QonaqHub_L9_Failure_Analysis.postman_collection.json",
+      "exit_code": 1,
+      "requests": 3,
+      "requests_failed": 0,
+      "assertions": 5,
+      "assertions_failed": 3,
+      "avg_response_ms": 13.7,
+      "duration_ms": 96,
+      "failures": [
+        {
+          "request": "F-1 Wrong URL /api/hotel (typo)",
+          "test": "Status 200",
+          "message": "expected response to have status code 200 but got 404"
+        },
+        {
+          "request": "F-2 Wrong expectation: 9 cities",
+          "test": "9 cities (wrong expectation)",
+          "message": "expected [ …(8) ] to have a length of 9 but got 8"
+        },
+        {
+          "request": "F-3 Wrong type: rating as number",
+          "test": "rating is number (wrong, API returns string decimal)",
+          "message": "expected '8.1' to be a number"
+        }
+      ]
+    }
+  },
+  "failure_analysis_note": "Collection 'failure' is EXPECTED to fail (lecture 9, task 4): wrong URL, wrong expectation, wrong type.",
+  "db_integrity_exit_code": 0
+}

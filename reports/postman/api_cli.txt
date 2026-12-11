@@ -1,0 +1,252 @@
+newman
+
+QonaqHub API — Practice 9 (47 scenarios)
+
+❏ 01 Auth
+↳ API-01 Login demo user
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 978B, 119ms]
+  ✓  Status 200
+  ✓  Response time < 800 ms
+  ✓  Token type bearer
+
+↳ API-02 Login admin
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 945B, 93ms]
+  ✓  Status 200
+
+↳ API-03 Login wrong password → 401
+  POST http://127.0.0.1:8000/api/auth/login [401 Unauthorized, 496B, 93ms]
+  ✓  Status 401
+
+↳ API-04 Register invalid email → 422
+  POST http://127.0.0.1:8000/api/auth/register [422 Unprocessable Content, 600B, 3ms]
+  ✓  Status 422
+
+↳ API-05 Register weak password → 422
+  POST http://127.0.0.1:8000/api/auth/register [422 Unprocessable Content, 635B, 2ms]
+  ✓  Status 422
+  ✓  Mentions password
+
+↳ API-06 Register new user → 201
+  POST http://127.0.0.1:8000/api/auth/register [201 Created, 803B, 102ms]
+  ✓  Status 201
+  ✓  No password in body
+
+↳ API-07 Me with token
+  GET http://127.0.0.1:8000/api/auth/me [200 OK, 683B, 8ms]
+  ✓  Status 200
+  ✓  Content-Type is JSON
+  ✓  Role user
+
+↳ API-08 Me without token → 401
+  GET http://127.0.0.1:8000/api/auth/me [401 Unauthorized, 526B, 3ms]
+  ✓  Status 401
+  ✓  WWW-Authenticate
+
+↳ API-09 PATCH profile
+  PATCH http://127.0.0.1:8000/api/users/me [200 OK, 659B, 13ms]
+  ✓  Status 200
+
+❏ 02 Catalog (GET)
+↳ API-10 Health
+  GET http://127.0.0.1:8000/api/health [200 OK, 453B, 4ms]
+  ✓  Status 200
+  ✓  Response time < 800 ms
+  ✓  Security headers
+
+↳ API-11 Cities = 8
+  GET http://127.0.0.1:8000/api/cities [200 OK, 1.91kB, 8ms]
+  ✓  Status 200
+  ✓  8 cities
+
+↳ API-12 Hotels schema
+  GET http://127.0.0.1:8000/api/hotels [200 OK, 18.16kB, 15ms]
+  ✓  Status 200
+  ✓  Content-Type is JSON
+  ✓  Response time < 800 ms
+  ✓  JSON Schema valid
+
+↳ API-13 Filter city=almaty
+  GET http://127.0.0.1:8000/api/hotels?city=almaty [200 OK, 6.74kB, 13ms]
+  ✓  Status 200
+  ✓  All Almaty
+
+↳ API-14 Filter price 20000–30000
+  GET http://127.0.0.1:8000/api/hotels?min_price=20000&max_price=30000&page_size=50 [200 OK, 26.39kB, 14ms]
+  ✓  Status 200
+  ✓  In range
+
+↳ API-15 Filter stars 5
+  GET http://127.0.0.1:8000/api/hotels?stars=5&page_size=50 [200 OK, 11kB, 8ms]
+  ✓  Status 200
+  ✓  5 stars
+
+↳ API-16 Filter pool+wifi
+  GET http://127.0.0.1:8000/api/hotels?pool=true&wifi=true&page_size=50 [200 OK, 15.5kB, 9ms]
+  ✓  Status 200
+  ✓  Has pool
+
+↳ API-17 Sort price asc
+  GET http://127.0.0.1:8000/api/hotels?sort=price_asc&page_size=50 [200 OK, 49.25kB, 15ms]
+  ✓  Status 200
+  ✓  Sorted
+
+↳ API-18 Sort rating
+  GET http://127.0.0.1:8000/api/hotels?sort=rating&page_size=50 [200 OK, 49.25kB, 14ms]
+  ✓  Status 200
+  ✓  Sorted desc
+
+↳ API-19 Invalid sort → 422
+  GET http://127.0.0.1:8000/api/hotels?sort=random [422 Unprocessable Content, 686B, 2ms]
+  ✓  Status 422
+
+↳ API-20 Page size 1000 → 422
+  GET http://127.0.0.1:8000/api/hotels?page_size=1000 [422 Unprocessable Content, 589B, 1ms]
+  ✓  Status 422
+
+↳ API-21 Hotel detail
+  GET http://127.0.0.1:8000/api/hotels/1 [200 OK, 5.13kB, 13ms]
+  ✓  Status 200
+  ✓  Has rooms
+
+↳ API-22 Hotel 404
+  GET http://127.0.0.1:8000/api/hotels/99999 [404 Not Found, 457B, 8ms]
+  ✓  Status 404
+
+↳ API-23 Hotel id wrong type → 422
+  GET http://127.0.0.1:8000/api/hotels/abc [422 Unprocessable Content, 595B, 1ms]
+  ✓  Status 422
+
+↳ API-24 Offers
+  GET http://127.0.0.1:8000/api/offers [200 OK, 1.12kB, 5ms]
+  ✓  Status 200
+  ✓  QONAQ10 present
+
+↳ API-25 Featured
+  GET http://127.0.0.1:8000/api/hotels/featured [200 OK, 13.74kB, 9ms]
+  ✓  Status 200
+
+↳ API-26 SQL injection in q
+  GET http://127.0.0.1:8000/api/hotels?q=' OR 1=1 -- [200 OK, 468B, 5ms]
+  ✓  Status 200
+  ✓  No data leak
+
+❏ 03 Bookings (POST/PUT/DELETE)
+↳ API-27 Quote
+  POST http://127.0.0.1:8000/api/bookings/quote [200 OK, 643B, 8ms]
+  ✓  Status 200
+  ✓  nights=2
+
+↳ API-28 Quote with promo
+  POST http://127.0.0.1:8000/api/bookings/quote [200 OK, 648B, 9ms]
+  ✓  Status 200
+  ✓  10%
+
+↳ API-29 Quote 31 nights → 422
+  POST http://127.0.0.1:8000/api/bookings/quote [422 Unprocessable Content, 539B, 6ms]
+  ✓  Status 422
+  ✓  STAY_TOO_LONG
+
+↳ API-30 Create booking without token → 401
+  POST http://127.0.0.1:8000/api/bookings [401 Unauthorized, 526B, 2ms]
+  ✓  Status 401
+
+↳ API-31 Create booking
+  POST http://127.0.0.1:8000/api/bookings [201 Created, 921B, 24ms]
+  ✓  Status 201
+  ✓  JSON Schema valid
+  ✓  Cache-Control no-store
+
+↳ API-32 Same room again → 409
+  POST http://127.0.0.1:8000/api/bookings [409 Conflict, 512B, 11ms]
+  ✓  Status 409
+
+↳ API-33 Get booking
+  GET http://127.0.0.1:8000/api/bookings/415 [200 OK, 915B, 10ms]
+  ✓  Status 200
+  ✓  Pending
+
+↳ API-34 PUT change dates
+  PUT http://127.0.0.1:8000/api/bookings/415 [200 OK, 918B, 22ms]
+  ✓  Status 200
+  ✓  4 nights
+
+↳ API-35 Pay (test mode)
+  POST http://127.0.0.1:8000/api/bookings/415/pay [200 OK, 624B, 17ms]
+  ✓  Status 200
+  ✓  succeeded
+
+↳ API-36 Pay twice → 409
+  POST http://127.0.0.1:8000/api/bookings/415/pay [409 Conflict, 533B, 11ms]
+  ✓  Status 409
+
+↳ API-37 PDF confirmation
+  GET http://127.0.0.1:8000/api/bookings/415/confirmation.pdf [200 OK, 35.87kB, 82ms]
+  ✓  Status 200
+  ✓  PDF
+
+↳ API-38 Favorites add
+  POST http://127.0.0.1:8000/api/favorites/2 [201 Created, 442B, 14ms]
+  ✓  Status 201
+
+↳ API-39 Favorites delete
+  DELETE http://127.0.0.1:8000/api/favorites/2 [204 No Content, 410B, 11ms]
+  ✓  Status 204
+
+↳ API-40 Cancel booking
+  POST http://127.0.0.1:8000/api/bookings/415/cancel [200 OK, 920B, 18ms]
+  ✓  Status 200
+  ✓  cancelled
+
+❏ 04 Admin & RBAC
+↳ API-41 User → admin stats 403
+  GET http://127.0.0.1:8000/api/admin/stats [403 Forbidden, 461B, 5ms]
+  ✓  Status 403
+
+↳ API-42 Admin stats
+  GET http://127.0.0.1:8000/api/admin/stats [200 OK, 696B, 14ms]
+  ✓  Status 200
+  ✓  30+ hotels
+
+↳ API-43 Admin PATCH booking status (cancelled → confirmed) 409
+  PATCH http://127.0.0.1:8000/api/admin/bookings/415/status [409 Conflict, 490B, 11ms]
+  ✓  Status 409
+
+↳ API-44 Admin create hotel
+  POST http://127.0.0.1:8000/api/admin/hotels [201 Created, 1.02kB, 16ms]
+  ✓  Status 201
+
+↳ API-45 Admin PATCH hotel
+  PATCH http://127.0.0.1:8000/api/admin/hotels/34 [200 OK, 1.02kB, 17ms]
+  ✓  Status 200
+  ✓  stars=4
+
+↳ API-46 Admin DELETE hotel
+  DELETE http://127.0.0.1:8000/api/admin/hotels/34 [204 No Content, 410B, 11ms]
+  ✓  Status 204
+
+↳ API-47 Audit log
+  GET http://127.0.0.1:8000/api/admin/audit-logs [200 OK, 11.9kB, 8ms]
+  ✓  Status 200
+  ✓  Has entries
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                47 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                47 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                82 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1487ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 247.49kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 19ms [min: 1ms, max: 119ms, s.d.: 27ms] │
+└────────────────────────────────────────────────────────────────┘
+(node:57245) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

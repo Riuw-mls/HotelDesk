@@ -1,0 +1,89 @@
+{
+  "booking_id": 416,
+  "user_id": 96,
+  "checks": [
+    {
+      "check": "user row exists",
+      "result": "PASS",
+      "detail": {
+        "id": 96,
+        "email": "chain.1796993692032@test.qonaqhub.kz",
+        "email_verified": true
+      }
+    },
+    {
+      "check": "email verified after /verify-email",
+      "result": "PASS",
+      "detail": true
+    },
+    {
+      "check": "booking row exists",
+      "result": "PASS",
+      "detail": 416
+    },
+    {
+      "check": "booking belongs to chain user (FK users)",
+      "result": "PASS",
+      "detail": {
+        "user_id": 96
+      }
+    },
+    {
+      "check": "booking room = room chosen from availability",
+      "result": "PASS",
+      "detail": {
+        "room_id": 157
+      }
+    },
+    {
+      "check": "status after cancel = cancelled",
+      "result": "PASS",
+      "detail": "cancelled"
+    },
+    {
+      "check": "nights column = check_out - check_in (after PUT)",
+      "result": "PASS",
+      "detail": {
+        "nights": 4,
+        "dates": [
+          "2027-06-17",
+          "2027-06-21"
+        ]
+      }
+    },
+    {
+      "check": "reference matches API response",
+      "result": "PASS",
+      "detail": "QH-67D91CC0"
+    },
+    {
+      "check": "base_amount = price_per_night × nights",
+      "result": "PASS",
+      "detail": {
+        "base_amount": 288000.0,
+        "price": 72000.0
+      }
+    },
+    {
+      "check": "no other active booking overlaps",
+      "result": "PASS",
+      "detail": 0
+    },
+    {
+      "check": "check_in in the future",
+      "result": "PASS",
+      "detail": "2027-06-17"
+    },
+    {
+      "check": "audit log has create → modify → cancel",
+      "result": "PASS",
+      "detail": [
+        "booking.create",
+        "booking.modify",
+        "booking.cancel"
+      ]
+    }
+  ],
+  "passed": 12,
+  "failed": 0
+}

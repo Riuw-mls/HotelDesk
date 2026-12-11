@@ -57,13 +57,22 @@ def test_full_journey_register_to_cancel(client) -> None:
     # 9. favorites + history
     assert client.post(f"/api/favorites/{hotel['id']}", headers=h).status_code == 201
     assert any(x["id"] == bid for x in client.get("/api/bookings?scope=active", headers=h).json())
-    # 10. review after confirmed stay
-    assert (
-        client.post(
-            f"/api/hotels/{hotel['id']}/reviews", headers=h, json={"rating": 9, "comment": "Керемет!"}
-        ).status_code
-        == 201
-    )
+    # 10. review is refused before the stay (BUG-004 / FR-14)
+    early = client.post(f"/api/hotels/{hotel['id']}/reviews", headers=h, json={"rating": 9, "comment": "Ерте"})
+    assert early.status_code == 403
     # 11. cancel
     assert client.post(f"/api/bookings/{bid}/cancel", headers=h).json()["status"] == "cancelled"
     assert any(x["id"] == bid for x in client.get("/api/bookings?scope=history", headers=h).json())
+    # 12. second stay: book → pay → hotel checks the guest in (admin) → review is accepted
+    b2 = client.post(
+        "/api/bookings",
+        headers=h,
+        json={"room_id": room["id"], "check_in": str(ci), "check_out": str(co), "guests": 2},
+    ).json()
+    client.post(f"/api/bookings/{b2['id']}/pay", headers=h, json={"scenario": "success"})
+    adm = client.post("/api/auth/login", json={"email": "admin@qonaqhub.kz", "password": "QonaqAdmin2026!"}).json()
+    ah = {"Authorization": f"Bearer {adm['access_token']}"}
+    r = client.patch(f"/api/admin/bookings/{b2['id']}/status", headers=ah, json={"status": "checked_in"})
+    assert r.status_code == 200
+    review = client.post(f"/api/hotels/{hotel['id']}/reviews", headers=h, json={"rating": 9, "comment": "Керемет!"})
+    assert review.status_code == 201

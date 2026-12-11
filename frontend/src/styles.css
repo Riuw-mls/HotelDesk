@@ -126,10 +126,23 @@ label { display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); margi
   .dest-grid { grid-template-columns: repeat(2, 1fr); } .catalog-layout, .hotel-grid, .booking-grid { grid-template-columns: 1fr; }
   .filters, .sticky { position: static; } .kpis { grid-template-columns: repeat(3, 1fr); } .why-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 720px) {
+/* BUG-005: with a signed-in admin the header holds 5 links + language + logout and overflowed at 721–1000 px
+   (scrollWidth 849 at 768 px). The burger menu now starts below 1000 px instead of 720 px. */
+@media (max-width: 1000px) {
   .burger { display: block; margin-left: auto; } .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--beige); flex-direction: column; padding: 1rem 4vw; border-bottom: 1px solid var(--line); }
-  .nav.open { display: flex; } .header-inner { gap: .6rem; } .header-actions .btn-primary { display: none; }
+  .nav.open { display: flex; } .header-inner { gap: .6rem; }
+}
+@media (max-width: 720px) {
+  .header-actions .btn-primary { display: none; }
   .gallery { height: 240px; grid-template-columns: 1fr; } .g-side { display: none; } .g-main { grid-row: auto; }
   .date-row { grid-template-columns: 1fr; } .rooms-table td { display: block; border: 0; padding: .3rem 0; } .rooms-table tr { display: block; border-top: 1px solid var(--line); padding: .6rem 0; }
   .table { display: block; overflow-x: auto; } .booking-row .right { text-align: left; }
+}
+/* BUG-005 (part 2): at 375 px the signed-in header was 6 px wider than the viewport. */
+@media (max-width: 420px) {
+  .header-inner { gap: .4rem; } .header-actions { gap: .3rem; }
+  .header-actions .btn { padding: .4rem .65rem; font-size: .85rem; } .lang { padding: .3rem; }
+}
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi { min-width: 0; } .kpi b { font-size: 1.2rem; overflow-wrap: anywhere; }
 }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="QonaqHub L9 — Failure analysis (expected to FAIL)" tests="3" time="0.041">
+  <testsuite name="F-1 Wrong URL /api/hotel (typo)" id="31e5a3b8-f873-41c9-9774-74c86b52ec9a" timestamp="2026-12-11T12:54:53.033Z" tests="1" failures="1" errors="0" time="0.023">
+    <testcase name="Status 200" time="0.023" classname="F1WrongUrlApiHotelTypo">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 404">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 9afcbf4b-18d3-443b-aa15-72f48b051c4b.]]>
+        <![CDATA[Collection name: QonaqHub L9 — Failure analysis (expected to FAIL).]]>
+        <![CDATA[Request name: F-1 Wrong URL /api/hotel (typo).]]>
+        <![CDATA[Test description: Status 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 404.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 404
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="F-2 Wrong expectation: 9 cities" id="8772d31a-9bd8-4be1-a541-790f6313a770" timestamp="2026-12-11T12:54:53.033Z" tests="2" failures="1" errors="0" time="0.007">
+    <testcase name="Status 200" time="0.007" classname="F2WrongExpectation9Cities"/>
+    <testcase name="9 cities (wrong expectation)" time="0.007" classname="F2WrongExpectation9Cities">
+      <failure type="AssertionFailure" message="expected [ …(8) ] to have a length of 9 but got 8">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 9afcbf4b-18d3-443b-aa15-72f48b051c4b.]]>
+        <![CDATA[Collection name: QonaqHub L9 — Failure analysis (expected to FAIL).]]>
+        <![CDATA[Request name: F-2 Wrong expectation: 9 cities.]]>
+        <![CDATA[Test description: 9 cities (wrong expectation).]]>
+        <![CDATA[Error message: expected [ …(8) ] to have a length of 9 but got 8.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ …(8) ] to have a length of 9 but got 8
+   at Object.eval sandbox-script.js:2:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="F-3 Wrong type: rating as number" id="793f33ce-c7ba-4fce-910f-95a6d8920e33" timestamp="2026-12-11T12:54:53.033Z" tests="2" failures="1" errors="0" time="0.011">
+    <testcase name="Status 200" time="0.011" classname="F3WrongTypeRatingAsNumber"/>
+    <testcase name="rating is number (wrong, API returns string decimal)" time="0.011" classname="F3WrongTypeRatingAsNumber">
+      <failure type="AssertionFailure" message="expected '8.1' to be a number">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 9afcbf4b-18d3-443b-aa15-72f48b051c4b.]]>
+        <![CDATA[Collection name: QonaqHub L9 — Failure analysis (expected to FAIL).]]>
+        <![CDATA[Request name: F-3 Wrong type: rating as number.]]>
+        <![CDATA[Test description: rating is number (wrong, API returns string decimal).]]>
+        <![CDATA[Error message: expected '8.1' to be a number.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '8.1' to be a number
+   at Object.eval sandbox-script.js:2:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>
