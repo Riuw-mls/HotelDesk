@@ -131,9 +131,7 @@ def login(payload: LoginIn, db: DbSession, request: Request) -> TokenOut:
 
 
 @router.post("/auth/token", response_model=TokenOut, include_in_schema=True)
-def token_form(
-    form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbSession, request: Request
-) -> TokenOut:
+def token_form(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbSession, request: Request) -> TokenOut:
     """OAuth2 password flow used by the Swagger 'Authorize' button."""
     return _authenticate(db, form.username, form.password, request)
 

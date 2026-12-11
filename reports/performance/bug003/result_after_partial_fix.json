@@ -1,0 +1,7 @@
+{
+  "label": "after_partial_fix",
+  "note": "Intermediate retest (17:21:18) after the async get_db + early commit + pool_timeout=5 change, BEFORE the admission-control limit was added. Values copied from the console output of `python performance/repro_bug003.py after` (the JSON file of that run was overwritten by the next retest).",
+  "k6_100vu_20s": {"requests": 1875, "rps": 89.5, "p95_ms": 5224.6, "error_pct": 3.47},
+  "after_load": {"health": {"status": 200, "seconds": 0.013}},
+  "pool_timeouts_in_log": 0
+}

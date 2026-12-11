@@ -104,9 +104,7 @@ def promo_discount(promo: PromoRule | None, nights: int, on_date: date) -> int:
     if promo.used_count >= promo.max_uses:
         raise BookingRuleError("PROMO_EXHAUSTED", "Promo code usage limit reached")
     if nights < promo.min_nights:
-        raise BookingRuleError(
-            "PROMO_MIN_NIGHTS", f"Promo code requires at least {promo.min_nights} nights"
-        )
+        raise BookingRuleError("PROMO_MIN_NIGHTS", f"Promo code requires at least {promo.min_nights} nights")
     return promo.discount_percent
 
 

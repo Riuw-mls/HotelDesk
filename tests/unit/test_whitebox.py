@@ -12,11 +12,14 @@ from datetime import date, timedelta
 
 import pytest
 
-from app.services.pricing import BookingRuleError, long_stay_discount, promo_discount, PromoRule, validate_stay
+from app.services.pricing import BookingRuleError, PromoRule, long_stay_discount, promo_discount, validate_stay
 
 pytestmark = [pytest.mark.unit, pytest.mark.whitebox]
 T = date(2027, 1, 10)
-d = lambda n: T + timedelta(days=n)  # noqa: E731
+
+
+def d(n: int) -> date:
+    return T + timedelta(days=n)
 
 
 @pytest.mark.parametrize(

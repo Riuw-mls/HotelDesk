@@ -23,14 +23,14 @@ os.environ.setdefault("JWT_SECRET", "test-secret-" + "x" * 40)
 os.environ["PASSWORD_HASH_ITERATIONS"] = "1000"  # fast hashing in tests only
 os.environ["DEMO_RETURN_VERIFICATION_TOKEN"] = "true"
 
-from alembic import command  # noqa: E402
-from alembic.config import Config  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy import text  # noqa: E402
+from alembic import command
+from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy import text
 
-from app.db import SessionLocal, engine  # noqa: E402
-from app.main import app  # noqa: E402
-from app.security import reset_security_state  # noqa: E402
+from app.db import SessionLocal, engine
+from app.main import app
+from app.security import reset_security_state
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STRONG_PASSWORD = "Qonaq2026Test"

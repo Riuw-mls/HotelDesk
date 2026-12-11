@@ -1,0 +1,482 @@
+{
+ "requirements": [
+  {
+   "id": "FR-01",
+   "title": "Тіркелу: email, күшті құпиясөз, email растау",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-001",
+    "TC-002",
+    "TC-003",
+    "TC-004",
+    "TC-005",
+    "TC-006"
+   ],
+   "tests": [
+    "tests/integration/test_auth_integration.py::test_register_persists_hashed_password",
+    "tests/integration/test_auth_integration.py::test_duplicate_email_conflict",
+    "tests/unit/test_validation.py::test_password_rules",
+    "tests/unit/test_validation.py::test_invalid_emails",
+    "tests/unit/test_validation.py::test_register_schema_rejects_html_in_name",
+    "tests/integration/test_auth_integration.py::test_unverified_user_cannot_book"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-02",
+   "title": "Кіру/шығу, JWT, сессияны кері қайтару",
+   "iso": "Security",
+   "risk": "High",
+   "cases": [
+    "TC-007",
+    "TC-008",
+    "TC-009",
+    "TC-010"
+   ],
+   "tests": [
+    "tests/integration/test_auth_integration.py::test_login_and_me",
+    "tests/integration/test_auth_integration.py::test_wrong_password_is_logged_in_audit",
+    "tests/integration/test_auth_integration.py::test_logout_revokes_token",
+    "tests/security/test_security.py::test_a07_bruteforce_lockout"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-03",
+   "title": "Рөлдер: Guest / User / Admin (RBAC)",
+   "iso": "Security",
+   "risk": "High",
+   "cases": [
+    "TC-011",
+    "TC-012",
+    "TC-013",
+    "TC-014",
+    "TC-069"
+   ],
+   "tests": [
+    "tests/security/test_security.py::test_a01_user_cannot_access_admin",
+    "tests/security/test_security.py::test_a01_anonymous_gets_401",
+    "tests/security/test_security.py::test_a01_idor_foreign_booking",
+    "tests/security/test_security.py::test_a01_mass_assignment_role_ignored",
+    "WEB-20"
+   ],
+   "status": "Partially Run"
+  },
+  {
+   "id": "FR-04",
+   "title": "Қала мен күндер бойынша іздеу",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-015",
+    "TC-016",
+    "TC-066"
+   ],
+   "tests": [
+    "tests/api/test_rest_api.py::test_api06_filter_by_city",
+    "tests/acceptance/test_acceptance.py::test_ac02_guest_can_search_without_account",
+    "WEB-05"
+   ],
+   "status": "Partially Run"
+  },
+  {
+   "id": "FR-05",
+   "title": "Сүзгілер: баға, жұлдыз, рейтинг, нөмір түрі, таңғы ас, Wi-Fi, тұрақ, бассейн, қолжетімділік",
+   "iso": "Functional suitability",
+   "risk": "Medium",
+   "cases": [
+    "TC-017",
+    "TC-018",
+    "TC-019",
+    "TC-020",
+    "TC-021",
+    "TC-022"
+   ],
+   "tests": [
+    "tests/api/test_rest_api.py::test_api07_filter_price_range",
+    "tests/api/test_rest_api.py::test_api08_filter_stars_multi",
+    "tests/api/test_rest_api.py::test_api09_filter_min_rating",
+    "tests/api/test_rest_api.py::test_api10_filter_amenities",
+    "tests/api/test_rest_api.py::test_api11_filter_breakfast",
+    "tests/api/test_rest_api.py::test_api12_filter_room_type_suite"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-06",
+   "title": "Сұрыптау: баға, рейтинг, танымалдық; бет бойынша бөлу",
+   "iso": "Functional suitability",
+   "risk": "Medium",
+   "cases": [
+    "TC-023",
+    "TC-024",
+    "TC-025",
+    "TC-026"
+   ],
+   "tests": [
+    "tests/api/test_rest_api.py::test_api13_sorting",
+    "tests/api/test_rest_api.py::test_api14_pagination",
+    "tests/api/test_rest_api.py::test_api15_invalid_sort_422",
+    "tests/api/test_rest_api.py::test_api16_page_size_too_big_422"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-07",
+   "title": "Брондау ұзақтығы 1–30 түн, өткен күн мен 365 күннен әрі тыйым",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-027",
+    "TC-028",
+    "TC-029",
+    "TC-030",
+    "TC-031",
+    "TC-032",
+    "TC-033",
+    "TC-034",
+    "TC-067"
+   ],
+   "tests": [
+    "tests/unit/test_blackbox.py::test_bva_valid_durations",
+    "tests/unit/test_blackbox.py::test_bva_invalid_durations",
+    "tests/api/test_lecture9_tasks.py::test_tc_l9_05_boundary_30_nights_accepted",
+    "tests/api/test_lecture9_tasks.py::test_tc_l9_06_boundary_31_nights_rejected",
+    "tests/acceptance/test_acceptance.py::test_ac09_past_dates_rejected",
+    "tests/unit/test_pricing.py::test_check_in_today_is_allowed",
+    "tests/api/test_lecture9_tasks.py::test_tc_l9_03_negative_check_out_before_check_in",
+    "tests/api/test_rest_api.py::test_api33_booking_capacity_exceeded",
+    "WEB-12"
+   ],
+   "status": "Partially Run"
+  },
+  {
+   "id": "FR-08",
+   "title": "Бағаны автоматты есептеу, ұзақ тұру және промокод жеңілдіктері (≤30 %)",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-035",
+    "TC-036",
+    "TC-037",
+    "TC-038",
+    "TC-039",
+    "TC-040",
+    "TC-041"
+   ],
+   "tests": [
+    "tests/unit/test_pricing.py::test_price_without_discount_positive",
+    "tests/unit/test_pricing.py::test_price_with_promo",
+    "tests/unit/test_pricing.py::test_long_stay_discount_boundaries",
+    "tests/unit/test_pricing.py::test_total_discount_is_capped_at_30_percent",
+    "tests/unit/test_blackbox.py::test_decision_table",
+    "tests/api/test_rest_api.py::test_api30_quote_expired_promo",
+    "tests/api/test_rest_api.py::test_api29_quote_unknown_promo"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-09",
+   "title": "Қос брондаудан қорғау (бір мезгілдегі сұраулар да)",
+   "iso": "Reliability",
+   "risk": "Critical",
+   "cases": [
+    "TC-042",
+    "TC-043",
+    "TC-044",
+    "TC-045"
+   ],
+   "tests": [
+    "tests/integration/test_booking_integration.py::test_double_booking_rejected_by_api",
+    "tests/integration/test_booking_integration.py::test_concurrent_requests_only_one_wins",
+    "tests/integration/test_booking_integration.py::test_database_exclusion_constraint_blocks_overlap",
+    "tests/integration/test_booking_integration.py::test_back_to_back_booking_allowed"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-10",
+   "title": "Брондау күйлері Pending→Confirmed→Checked-in→Completed / Cancelled",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-046",
+    "TC-047"
+   ],
+   "tests": [
+    "tests/unit/test_blackbox.py::test_state_transition_matrix",
+    "tests/unit/test_booking_state.py::test_invalid_transition_raises_exception"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-11",
+   "title": "Брондауды өзгерту және бас тарту, қайтарым",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-048",
+    "TC-049",
+    "TC-050",
+    "TC-068"
+   ],
+   "tests": [
+    "tests/integration/test_booking_integration.py::test_modify_booking_recalculates_price",
+    "tests/integration/test_booking_integration.py::test_cancelled_room_becomes_available_again",
+    "tests/integration/test_booking_integration.py::test_cancel_confirmed_booking_creates_refund",
+    "WEB-19"
+   ],
+   "status": "Partially Run"
+  },
+  {
+   "id": "FR-12",
+   "title": "Төлем имитациясы (тест режимі, нақты карта жоқ)",
+   "iso": "Security",
+   "risk": "High",
+   "cases": [
+    "TC-051",
+    "TC-052",
+    "TC-053"
+   ],
+   "tests": [
+    "tests/integration/test_booking_integration.py::test_declined_payment_keeps_pending",
+    "tests/security/test_security.py::test_a04_cannot_pay_twice",
+    "tests/unit/test_mock_stub.py::test_pay_booking_success_with_mock_session"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-13",
+   "title": "Жеке кабинет: белсенді/тарих, таңдаулылар, пікірлер, PDF растау",
+   "iso": "Functional suitability",
+   "risk": "Medium",
+   "cases": [
+    "TC-054",
+    "TC-055",
+    "TC-056"
+   ],
+   "tests": [
+    "tests/regression/test_regression_suite.py::test_reg012_pdf_confirmation",
+    "tests/api/test_rest_api.py::test_api38_favorites_crud",
+    "tests/acceptance/test_acceptance.py::test_ac07_user_sees_only_own_bookings"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-14",
+   "title": "Пікір қалдыру тек тұрған қонақтарға, рейтингті қайта есептеу",
+   "iso": "Functional suitability",
+   "risk": "Medium",
+   "cases": [
+    "TC-057"
+   ],
+   "tests": [
+    "tests/security/test_security.py::test_a03_xss_review_stored_as_text_and_json_escaped"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-15",
+   "title": "Әкімші: қонақүйлер, нөмірлер, пайдаланушылар, брондаулар CRUD",
+   "iso": "Functional suitability",
+   "risk": "High",
+   "cases": [
+    "TC-058",
+    "TC-059"
+   ],
+   "tests": [
+    "tests/api/test_rest_api.py::test_api40_admin_hotel_crud",
+    "tests/api/test_rest_api.py::test_api39_admin_patch_booking_status"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-16",
+   "title": "Әкімші статистикасы, табыс және толымдылық графиктері",
+   "iso": "Functional suitability",
+   "risk": "Medium",
+   "cases": [
+    "TC-060"
+   ],
+   "tests": [
+    "tests/api/test_rest_api.py::test_api41_admin_reports"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-17",
+   "title": "Әрекеттер журналы (audit log)",
+   "iso": "Security",
+   "risk": "Medium",
+   "cases": [
+    "TC-061"
+   ],
+   "tests": [
+    "tests/security/test_security.py::test_a09_failed_logins_visible_to_admin"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-18",
+   "title": "Үш тіл: қазақ, орыс, ағылшын",
+   "iso": "Usability",
+   "risk": "Medium",
+   "cases": [
+    "TC-062"
+   ],
+   "tests": [
+    "WEB-16"
+   ],
+   "status": "Not Run"
+  },
+  {
+   "id": "FR-19",
+   "title": "REST API келісімшарты (OpenAPI), дұрыс статус кодтар",
+   "iso": "Compatibility",
+   "risk": "High",
+   "cases": [
+    "TC-063",
+    "TC-064"
+   ],
+   "tests": [
+    "tests/api/test_rest_api.py::test_api42_openapi_contract",
+    "tests/api/test_rest_api.py::test_api43_method_not_allowed"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "FR-20",
+   "title": "Басты бет: іздеу, бағыттар, ұсынылатын қонақүйлер, арнайы ұсыныстар",
+   "iso": "Usability",
+   "risk": "Low",
+   "cases": [
+    "TC-065"
+   ],
+   "tests": [
+    "WEB-01"
+   ],
+   "status": "Not Run"
+  },
+  {
+   "id": "NFR-01",
+   "title": "Өнімділік: 50 VU кезінде p95 < 800 мс, қате < 1 %",
+   "iso": "Performance efficiency",
+   "risk": "High",
+   "cases": [
+    "TC-071"
+   ],
+   "tests": [
+    "perf:k6_load2min_50"
+   ],
+   "status": "Not Run"
+  },
+  {
+   "id": "NFR-02",
+   "title": "Шамадан тыс жүктемеде сервис ілініп қалмауы (503, қалпына келу)",
+   "iso": "Reliability",
+   "risk": "High",
+   "cases": [
+    "TC-072",
+    "TC-073"
+   ],
+   "tests": [
+    "perf:k6_stress",
+    "tests/integration/test_resilience.py::test_pool_exhaustion_is_reported_as_503"
+   ],
+   "status": "Not Run"
+  },
+  {
+   "id": "NFR-03",
+   "title": "Құпиясөздер PBKDF2-SHA256 + тұз; құпиялар кодта жоқ",
+   "iso": "Security",
+   "risk": "Critical",
+   "cases": [
+    "TC-074"
+   ],
+   "tests": [
+    "tests/security/test_security.py::test_a02_password_never_returned"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "NFR-04",
+   "title": "OWASP Top 10: инъекция, XSS, IDOR, JWT шабуылдары",
+   "iso": "Security",
+   "risk": "Critical",
+   "cases": [
+    "TC-075",
+    "TC-076"
+   ],
+   "tests": [
+    "tests/security/test_security.py::test_a03_sql_injection_in_search",
+    "tests/security/test_security.py::test_a07_jwt_alg_none_rejected"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "NFR-05",
+   "title": "Қауіпсіздік тақырыптары, CORS тек белгілі origin",
+   "iso": "Security",
+   "risk": "High",
+   "cases": [
+    "TC-077",
+    "TC-078"
+   ],
+   "tests": [
+    "tests/security/test_security.py::test_a05_security_headers",
+    "tests/security/test_security.py::test_a05_cors_does_not_allow_foreign_origin"
+   ],
+   "status": "Passed"
+  },
+  {
+   "id": "NFR-06",
+   "title": "Бейімделгіш интерфейс (мобильді/планшет), пернетақта",
+   "iso": "Usability",
+   "risk": "Medium",
+   "cases": [
+    "TC-070"
+   ],
+   "tests": [
+    "WEB-07"
+   ],
+   "status": "Not Run"
+  },
+  {
+   "id": "NFR-07",
+   "title": "Кросс-браузерлік: Chromium, Firefox, WebKit",
+   "iso": "Compatibility",
+   "risk": "Medium",
+   "cases": [],
+   "tests": [],
+   "status": "Not Covered"
+  },
+  {
+   "id": "NFR-08",
+   "title": "Код сапасы: Ruff, mypy strict, Pylint ≥ 9, Bandit",
+   "iso": "Maintainability",
+   "risk": "Medium",
+   "cases": [],
+   "tests": [],
+   "status": "Not Covered"
+  },
+  {
+   "id": "NFR-09",
+   "title": "Coverage ≥ 80 % (CI Quality Gate)",
+   "iso": "Maintainability",
+   "risk": "High",
+   "cases": [],
+   "tests": [],
+   "status": "Not Covered"
+  },
+  {
+   "id": "NFR-10",
+   "title": "Docker арқылы тасымалдау, CI/CD pipeline",
+   "iso": "Portability",
+   "risk": "Medium",
+   "cases": [],
+   "tests": [],
+   "status": "Not Covered"
+  }
+ ]
+}

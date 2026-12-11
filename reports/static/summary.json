@@ -1,0 +1,611 @@
+{
+  "before": {
+    "executed_at": "2026-12-11T17:47:42",
+    "ruff": {
+      "issues": 302,
+      "by_rule": {
+        "E501": 222,
+        "RUF100": 25,
+        "S603": 10,
+        "PLW1510": 7,
+        "S101": 5,
+        "PLR0913": 5,
+        "S607": 5,
+        "S314": 3,
+        "PLR0917": 3,
+        "PLC0415": 3,
+        "RUF059": 3,
+        "PLR0912": 2,
+        "PLR0915": 2,
+        "I001": 2,
+        "S105": 1,
+        "S110": 1,
+        "E714": 1,
+        "RUF021": 1,
+        "S103": 1
+      },
+      "fixable": 39,
+      "seconds": 0.06,
+      "top": [
+        {
+          "rule": "S314",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 35,
+          "message": "Using `xml` to parse untrusted data is known to be vulnerable to XML attacks; use `defusedxml` equivalents"
+        },
+        {
+          "rule": "S101",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 37,
+          "message": "Use of `assert` detected"
+        },
+        {
+          "rule": "E501",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 51,
+          "message": "Line too long (139 > 120)"
+        },
+        {
+          "rule": "S603",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 54,
+          "message": "`subprocess` call: check for execution of untrusted input"
+        },
+        {
+          "rule": "E501",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 73,
+          "message": "Line too long (123 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 79,
+          "message": "Line too long (141 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "RUN_ALL_TESTS.py",
+          "line": 80,
+          "message": "Line too long (125 > 120)"
+        },
+        {
+          "rule": "PLR0913",
+          "file": "backend/app/audit.py",
+          "line": 15,
+          "message": "Too many arguments in function definition (7 > 5)"
+        },
+        {
+          "rule": "E501",
+          "file": "backend/app/main.py",
+          "line": 82,
+          "message": "Line too long (136 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "backend/app/main.py",
+          "line": 116,
+          "message": "Line too long (132 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "backend/app/routers/admin.py",
+          "line": 78,
+          "message": "Line too long (121 > 120)"
+        },
+        {
+          "rule": "S101",
+          "file": "backend/app/routers/admin.py",
+          "line": 215,
+          "message": "Use of `assert` detected"
+        },
+        {
+          "rule": "PLR0917",
+          "file": "backend/app/routers/catalog.py",
+          "line": 79,
+          "message": "Too many positional arguments (19 > 5)"
+        },
+        {
+          "rule": "RUF100",
+          "file": "backend/app/routers/catalog.py",
+          "line": 79,
+          "message": "Unused `noqa` directive (non-enabled: `PLR0913`)"
+        },
+        {
+          "rule": "S101",
+          "file": "backend/app/routers/catalog.py",
+          "line": 124,
+          "message": "Use of `assert` detected"
+        },
+        {
+          "rule": "S105",
+          "file": "backend/app/schemas.py",
+          "line": 59,
+          "message": "Possible hardcoded password assigned to: \"token_type\""
+        },
+        {
+          "rule": "PLR0913",
+          "file": "backend/app/services/booking_service.py",
+          "line": 97,
+          "message": "Too many arguments in function definition (7 > 5)"
+        },
+        {
+          "rule": "PLR0917",
+          "file": "backend/app/services/booking_service.py",
+          "line": 97,
+          "message": "Too many positional arguments (7 > 5)"
+        },
+        {
+          "rule": "PLR0913",
+          "file": "backend/app/services/booking_service.py",
+          "line": 118,
+          "message": "Too many arguments in function definition (9 > 5)"
+        },
+        {
+          "rule": "PLR0913",
+          "file": "backend/app/services/booking_service.py",
+          "line": 167,
+          "message": "Too many arguments in function definition (7 > 5)"
+        },
+        {
+          "rule": "S101",
+          "file": "backend/app/services/booking_service.py",
+          "line": 180,
+          "message": "Use of `assert` detected"
+        },
+        {
+          "rule": "RUF100",
+          "file": "performance/analyze_performance.py",
+          "line": 19,
+          "message": "Unused `noqa` directive (unused: `E402`)"
+        },
+        {
+          "rule": "RUF100",
+          "file": "performance/analyze_performance.py",
+          "line": 20,
+          "message": "Unused `noqa` directive (unused: `E402`)"
+        },
+        {
+          "rule": "RUF100",
+          "file": "performance/analyze_performance.py",
+          "line": 21,
+          "message": "Unused `noqa` directive (unused: `E402`)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 42,
+          "message": "Line too long (127 > 120)"
+        },
+        {
+          "rule": "PLR0912",
+          "file": "performance/analyze_performance.py",
+          "line": 65,
+          "message": "Too many branches (31 > 12)"
+        },
+        {
+          "rule": "PLR0915",
+          "file": "performance/analyze_performance.py",
+          "line": 65,
+          "message": "Too many statements (139 > 50)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 68,
+          "message": "Line too long (164 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 83,
+          "message": "Line too long (124 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 133,
+          "message": "Line too long (122 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 135,
+          "message": "Line too long (139 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 158,
+          "message": "Line too long (150 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 164,
+          "message": "Line too long (127 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 180,
+          "message": "Line too long (145 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 182,
+          "message": "Line too long (121 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 186,
+          "message": "Line too long (131 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 187,
+          "message": "Line too long (149 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 188,
+          "message": "Line too long (205 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 189,
+          "message": "Line too long (152 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 194,
+          "message": "Line too long (165 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 195,
+          "message": "Line too long (142 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 200,
+          "message": "Line too long (144 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 201,
+          "message": "Line too long (137 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 206,
+          "message": "Line too long (130 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 209,
+          "message": "Line too long (144 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 213,
+          "message": "Line too long (154 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 216,
+          "message": "Line too long (126 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 217,
+          "message": "Line too long (125 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 218,
+          "message": "Line too long (131 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 220,
+          "message": "Line too long (166 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 221,
+          "message": "Line too long (140 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 231,
+          "message": "Line too long (134 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 239,
+          "message": "Line too long (142 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 243,
+          "message": "Line too long (143 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/analyze_performance.py",
+          "line": 246,
+          "message": "Line too long (154 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/locust/locustfile.py",
+          "line": 35,
+          "message": "Line too long (137 > 120)"
+        },
+        {
+          "rule": "E501",
+          "file": "performance/locust/locustfile.py",
+          "line": 46,
+          "message": "Line too long (124 > 120)"
+        },
+        {
+          "rule": "RUF100",
+          "file": "performance/repro_bug003.py",
+          "line": 30,
+          "message": "Unused `noqa` directive (unused: `S310`)"
+        },
+        {
+          "rule": "RUF100",
+          "file": "performance/repro_bug003.py",
+          "line": 31,
+          "message": "Unused `noqa` directive (non-enabled: `BLE001`)"
+        },
+        {
+          "rule": "S603",
+          "file": "performance/repro_bug003.py",
+          "line": 39,
+          "message": "`subprocess` call: check for execution of untrusted input"
+        }
+      ]
+    },
+    "pylint": {
+      "issues": 18,
+      "score": 9.87473903966597,
+      "by_type": {
+        "convention": 4,
+        "refactor": 3,
+        "warning": 11
+      },
+      "by_symbol": {
+        "unused-argument": 10,
+        "too-many-instance-attributes": 3,
+        "line-too-long": 3,
+        "invalid-name": 1,
+        "broad-exception-caught": 1
+      },
+      "seconds": 16.66,
+      "top": [
+        {
+          "rule": "invalid-name",
+          "file": "backend/app/db.py",
+          "line": 25,
+          "message": "Constant name \"SessionLocal\" doesn't conform to UPPER_CASE naming style"
+        },
+        {
+          "rule": "too-many-instance-attributes",
+          "file": "backend/app/config.py",
+          "line": 31,
+          "message": "Too many instance attributes (11/7)"
+        },
+        {
+          "rule": "line-too-long",
+          "file": "backend/app/main.py",
+          "line": 82,
+          "message": "Line too long (136/120)"
+        },
+        {
+          "rule": "line-too-long",
+          "file": "backend/app/main.py",
+          "line": 116,
+          "message": "Line too long (132/120)"
+        },
+        {
+          "rule": "broad-exception-caught",
+          "file": "backend/app/main.py",
+          "line": 94,
+          "message": "Catching too general exception Exception"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/main.py",
+          "line": 113,
+          "message": "Unused argument 'exc'"
+        },
+        {
+          "rule": "line-too-long",
+          "file": "backend/app/routers/admin.py",
+          "line": 78,
+          "message": "Line too long (121/120)"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 46,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 66,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 78,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 105,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 202,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 229,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 259,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 278,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "unused-argument",
+          "file": "backend/app/routers/admin.py",
+          "line": 289,
+          "message": "Unused argument 'admin'"
+        },
+        {
+          "rule": "too-many-instance-attributes",
+          "file": "backend/app/services/pricing.py",
+          "line": 31,
+          "message": "Too many instance attributes (8/7)"
+        },
+        {
+          "rule": "too-many-instance-attributes",
+          "file": "backend/app/services/pricing.py",
+          "line": 45,
+          "message": "Too many instance attributes (8/7)"
+        }
+      ]
+    },
+    "mypy": {
+      "errors": 0,
+      "by_code": {},
+      "exit_code": 0,
+      "seconds": 8.55,
+      "top": []
+    },
+    "bandit": {
+      "issues": 4,
+      "by_severity": {
+        "LOW": 4
+      },
+      "loc": 2399,
+      "nosec": 0,
+      "seconds": 0.81,
+      "top": [
+        {
+          "rule": "B101",
+          "severity": "LOW",
+          "file": "backend/app/routers/admin.py",
+          "line": 215,
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+        },
+        {
+          "rule": "B101",
+          "severity": "LOW",
+          "file": "backend/app/routers/catalog.py",
+          "line": 124,
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+        },
+        {
+          "rule": "B101",
+          "severity": "LOW",
+          "file": "backend/app/services/booking_service.py",
+          "line": 180,
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+        },
+        {
+          "rule": "B311",
+          "severity": "LOW",
+          "file": "seed_data/seed.py",
+          "line": 43,
+          "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+        }
+      ]
+    },
+    "pip_audit": {
+      "status": "Not Run",
+      "reason": "ols\", \"version\": \"4.69.1\", \"vulns\": []}, {\"name\": \"h11\", \"version\": \"0.16.0\", \"vulns\": []}, {\"name\": \"idna\", \"version\": \"3.22\", \"vulns\": []}, {\"name\": \"opentelemetry-api\", \"version\": \"1.46.1\", \"vulns\": []}, {\"name\": \"pillow\", \"version\": \"13.0.0\", \"vulns\": []}, {\"name\": \"starlette\", \"version\": \"1.10.0\", \"vulns\": []}, {\"name\": \"typing-extensions\", \"version\": \"4.16.0\", \"vulns\": []}, {\"name\": \"typing-inspection\", \"version\": \"0.4.5\", \"vulns\": []}, {\"name\": \"mako\", \"version\": \"1.4.3\", \"vulns\": []}, {\"name\": \"markupsafe\", \"version\": \"3.0.4\", \"vulns\": []}], \"fixes\": []}\nNo known vulnerabilities found\n",
+      "seconds": 14.9
+    }
+  },
+  "after": {
+    "executed_at": "2026-12-11T17:50:26",
+    "ruff": {
+      "issues": 0,
+      "by_rule": {},
+      "fixable": 0,
+      "seconds": 0.01,
+      "top": []
+    },
+    "pylint": {
+      "issues": 0,
+      "score": 10.0,
+      "by_type": {},
+      "by_symbol": {},
+      "seconds": 15.56,
+      "top": []
+    },
+    "mypy": {
+      "errors": 0,
+      "by_code": {},
+      "exit_code": 0,
+      "seconds": 0.4,
+      "top": []
+    },
+    "bandit": {
+      "issues": 0,
+      "by_severity": {},
+      "loc": 2585,
+      "nosec": 0,
+      "seconds": 0.36,
+      "top": []
+    },
+    "pip_audit": {
+      "packages": 28,
+      "vulnerabilities": 0,
+      "items": [],
+      "exit_code": 0,
+      "seconds": 5.98
+    }
+  }
+}

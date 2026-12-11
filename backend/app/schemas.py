@@ -56,7 +56,7 @@ class LoginIn(BaseModel):
 
 class TokenOut(BaseModel):
     access_token: str
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105  # OAuth2 token type name, not a password
     expires_in: int
     user: UserOut
 

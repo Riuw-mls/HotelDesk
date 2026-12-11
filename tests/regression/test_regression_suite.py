@@ -36,7 +36,9 @@ def test_reg004_max_stay_30_nights_accepted(client, user, free_slot, nights):
     """Guards the business rule MAX_NIGHTS = 30 (target of the controlled regression defect)."""
     room = (free_slot["room_id"] + nights) % 170 + 1
     co = free_slot["check_in"] + timedelta(days=nights)
-    r = client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot, room_id=room, check_out=str(co)))
+    r = client.post(
+        "/api/bookings", headers=user["headers"], json=booking_payload(free_slot, room_id=room, check_out=str(co))
+    )
     assert r.status_code == 201, r.text
 
 
@@ -45,14 +47,21 @@ def test_reg004_max_stay_30_nights_accepted(client, user, free_slot, nights):
 @pytest.mark.p1
 def test_reg005_31_nights_rejected(client, user, free_slot):
     co = free_slot["check_in"] + timedelta(days=31)
-    assert client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot, check_out=str(co))).status_code == 422
+    assert (
+        client.post(
+            "/api/bookings", headers=user["headers"], json=booking_payload(free_slot, check_out=str(co))
+        ).status_code
+        == 422
+    )
 
 
 @pytest.mark.regression
 @pytest.mark.p1
 def test_reg006_double_booking_blocked(client, user, other_user, free_slot):
     client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot))
-    assert client.post("/api/bookings", headers=other_user["headers"], json=booking_payload(free_slot)).status_code == 409
+    assert (
+        client.post("/api/bookings", headers=other_user["headers"], json=booking_payload(free_slot)).status_code == 409
+    )
 
 
 @pytest.mark.regression
@@ -65,7 +74,12 @@ def test_reg007_price_calculation(client, free_slot):
 @pytest.mark.regression
 @pytest.mark.p2
 def test_reg008_promo_discount(client, free_slot):
-    assert client.post("/api/bookings/quote", json=booking_payload(free_slot, promo_code="QONAQ10")).json()["discount_percent"] == 10
+    assert (
+        client.post("/api/bookings/quote", json=booking_payload(free_slot, promo_code="QONAQ10")).json()[
+            "discount_percent"
+        ]
+        == 10
+    )
 
 
 @pytest.mark.regression

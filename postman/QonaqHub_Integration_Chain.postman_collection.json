@@ -1,0 +1,357 @@
+{
+  "info": {
+    "name": "QonaqHub Integration Chain — Practice 15 (Lecture 9)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{chainEmail}}\",\n  \"password\": \"Qonaq2026\",\n  \"full_name\": \"Chain User\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "const b = pm.response.json();",
+              "pm.collectionVariables.set(\"verifyToken\", b.verification_token);",
+              "pm.collectionVariables.set(\"userId\", b.user.id);",
+              "pm.test(\"verification token issued\", () => pm.expect(b.verification_token).to.be.a(\"string\"));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"chainEmail\", `chain.${Date.now()}@test.qonaqhub.kz`);",
+              "const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };",
+              "const off = 150 + Math.floor(Math.random() * 180);",
+              "pm.collectionVariables.set('checkIn', d(off)); pm.collectionVariables.set('checkOut', d(off + 2));",
+              "pm.collectionVariables.set('checkOut2', d(off + 4)); pm.collectionVariables.set('checkOut31', d(off + 31));",
+              "pm.collectionVariables.set('roomId', String(1 + Math.floor(Math.random() * 170)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Verify e-mail",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/verify-email",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{verifyToken}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"verified\", () => pm.expect(pm.response.json().email_verified).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Login → token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{chainEmail}}\",\n  \"password\": \"Qonaq2026\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token\", pm.response.json().access_token);",
+              "pm.test(\"JWT has 3 parts\", () => pm.expect(pm.response.json().access_token.split(\".\")).to.have.length(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Search hotel (Burabay, available)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/hotels?city=burabay&check_in={{checkIn}}&check_out={{checkOut}}&guests=2&available_only=true"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const h = pm.response.json().items[0];",
+              "pm.collectionVariables.set(\"hotelId\", h.id);",
+              "pm.test(\"found\", () => pm.expect(h).to.be.an(\"object\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Availability → roomId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/hotels/{{hotelId}}/availability?check_in={{checkIn}}&check_out={{checkOut}}&guests=2"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const r = pm.response.json().find(x => x.available && x.capacity >= 2);",
+              "pm.collectionVariables.set(\"roomId\", r.id);",
+              "pm.collectionVariables.set(\"pricePerNight\", r.price_per_night);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room_id\": \"{{roomId}}\",\n  \"check_in\": \"{{checkIn}}\",\n  \"check_out\": \"{{checkOut}}\",\n  \"guests\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "const b = pm.response.json();",
+              "pm.collectionVariables.set(\"bookingId\", b.id);",
+              "pm.collectionVariables.set(\"reference\", b.reference);",
+              "pm.test(\"total = price × nights\", () => pm.expect(Number(b.total_amount)).to.eql(Number(pm.collectionVariables.get(\"pricePerNight\")) * 2));",
+              "pm.test(\"owner = registered user\", () => pm.expect(b.user_id).to.eql(Number(pm.collectionVariables.get(\"userId\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Get booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"same reference\", () => pm.expect(pm.response.json().reference).to.eql(pm.collectionVariables.get(\"reference\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Modify booking (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"check_in\": \"{{checkIn}}\",\n  \"check_out\": \"{{checkOut2}}\",\n  \"guests\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"4 nights\", () => pm.expect(pm.response.json().nights).to.eql(4));",
+              "pm.test(\"recalculated\", () => pm.expect(Number(pm.response.json().total_amount)).to.eql(Number(pm.collectionVariables.get(\"pricePerNight\")) * 4));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Cancel booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"cancelled\", () => pm.expect(pm.response.json().status).to.eql(\"cancelled\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Verify history contains cancelled booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bookings?scope=history"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"in history\", () => pm.expect(pm.response.json().find(b => b.id == pm.collectionVariables.get(\"bookingId\")).status).to.eql(\"cancelled\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "chainEmail",
+      "value": ""
+    },
+    {
+      "key": "verifyToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "hotelId",
+      "value": ""
+    },
+    {
+      "key": "roomId",
+      "value": ""
+    },
+    {
+      "key": "pricePerNight",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "reference",
+      "value": ""
+    },
+    {
+      "key": "checkIn",
+      "value": ""
+    },
+    {
+      "key": "checkOut",
+      "value": ""
+    },
+    {
+      "key": "checkOut2",
+      "value": ""
+    },
+    {
+      "key": "checkOut31",
+      "value": ""
+    }
+  ]
+}

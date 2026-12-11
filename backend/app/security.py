@@ -39,9 +39,7 @@ def hash_password(password: str, iterations: int | None = None) -> str:
     rounds = iterations or settings.password_hash_iterations
     salt = secrets.token_bytes(16)
     digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, rounds)
-    return "$".join(
-        [_ALGO, str(rounds), base64.b64encode(salt).decode(), base64.b64encode(digest).decode()]
-    )
+    return "$".join([_ALGO, str(rounds), base64.b64encode(salt).decode(), base64.b64encode(digest).decode()])
 
 
 def verify_password(password: str, stored: str) -> bool:
@@ -52,9 +50,7 @@ def verify_password(password: str, stored: str) -> bool:
         return False
     if algo != _ALGO:
         return False
-    digest = hashlib.pbkdf2_hmac(
-        "sha256", password.encode(), base64.b64decode(salt_b64), int(rounds)
-    )
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), base64.b64decode(salt_b64), int(rounds))
     return hmac.compare_digest(digest, base64.b64decode(digest_b64))
 
 
@@ -138,6 +134,9 @@ def get_optional_user(
     user = db.get(User, int(str(data["sub"])))
     if user is None or not user.is_active:
         raise _CREDENTIALS_ERROR
+    _ = user.role.name  # load the role now ...
+    db.commit()  # ... and end the read transaction: the connection goes back to the pool before the endpoint
+    # waits for a worker thread (BUG-003). expire_on_commit=False keeps ``user`` usable afterwards.
     return user
 
 

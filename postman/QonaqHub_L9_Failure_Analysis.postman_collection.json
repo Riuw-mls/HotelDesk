@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "QonaqHub L9 — Failure analysis (expected to FAIL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "F-1 Wrong URL /api/hotel (typo)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/hotel"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "F-2 Wrong expectation: 9 cities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/cities"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"9 cities (wrong expectation)\", () => pm.expect(pm.response.json()).to.have.length(9));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "F-3 Wrong type: rating as number",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/hotels/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"rating is number (wrong, API returns string decimal)\", () => pm.expect(pm.response.json().rating).to.be.a(\"number\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

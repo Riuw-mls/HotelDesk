@@ -51,9 +51,7 @@ class User(Base):
     role: Mapped[Role] = relationship(lazy="joined")
     bookings: Mapped[list[Booking]] = relationship(back_populates="user")
 
-    __table_args__ = (
-        CheckConstraint("preferred_language in ('kk','ru','en')", name="ck_users_language"),
-    )
+    __table_args__ = (CheckConstraint("preferred_language in ('kk','ru','en')", name="ck_users_language"),)
 
 
 class City(Base):
@@ -83,12 +81,8 @@ class Amenity(Base):
 class HotelAmenity(Base):
     __tablename__ = "hotel_amenities"
 
-    hotel_id: Mapped[int] = mapped_column(
-        ForeignKey("hotels.id", ondelete="CASCADE"), primary_key=True
-    )
-    amenity_id: Mapped[int] = mapped_column(
-        ForeignKey("amenities.id", ondelete="CASCADE"), primary_key=True
-    )
+    hotel_id: Mapped[int] = mapped_column(ForeignKey("hotels.id", ondelete="CASCADE"), primary_key=True)
+    amenity_id: Mapped[int] = mapped_column(ForeignKey("amenities.id", ondelete="CASCADE"), primary_key=True)
 
 
 class Hotel(Base):
@@ -237,9 +231,7 @@ class Payment(Base):
 
     booking: Mapped[Booking] = relationship(back_populates="payments")
 
-    __table_args__ = (
-        CheckConstraint("status in ('succeeded','failed','refunded')", name="ck_payments_status"),
-    )
+    __table_args__ = (CheckConstraint("status in ('succeeded','failed','refunded')", name="ck_payments_status"),)
 
 
 class Review(Base):
@@ -282,6 +274,4 @@ class AuditLog(Base):
     entity_id: Mapped[str] = mapped_column(String(40), default="")
     details: Mapped[dict[str, object]] = mapped_column(JSONB, default=dict)
     ip_address: Mapped[str] = mapped_column(String(64), default="")
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), index=True
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)

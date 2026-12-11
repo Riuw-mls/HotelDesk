@@ -97,6 +97,7 @@ def booked_room_ids(db: Session, check_in: date, check_out: date) -> set[int]:
 def quote(
     db: Session,
     room: Room,
+    *,
     check_in: date,
     check_out: date,
     guests: int,
@@ -106,9 +107,7 @@ def quote(
     nights = validate_stay(check_in, check_out, today)
     validate_guests(guests, room.capacity)
     promo = find_promo(db, promo_code)
-    return calculate_price(
-        Decimal(room.price_per_night), nights, _promo_rule(promo) if promo else None, today
-    )
+    return calculate_price(Decimal(room.price_per_night), nights, _promo_rule(promo) if promo else None, today)
 
 
 def _new_reference() -> str:
@@ -128,12 +127,10 @@ def create_booking(
     today: date,
 ) -> Booking:
     """Create a pending booking atomically. Caller handles commit/rollback."""
-    room = db.scalar(
-        select(Room).where(Room.id == room_id, Room.is_active.is_(True)).with_for_update(of=Room)
-    )
+    room = db.scalar(select(Room).where(Room.id == room_id, Room.is_active.is_(True)).with_for_update(of=Room))
     if room is None:
         raise NotFoundError("Room not found")
-    price = quote(db, room, check_in, check_out, guests, promo_code, today)
+    price = quote(db, room, check_in=check_in, check_out=check_out, guests=guests, promo_code=promo_code, today=today)
     if not is_room_available(db, room.id, check_in, check_out):
         raise ConflictError("Room is already booked for the selected dates")
     promo = find_promo(db, promo_code)
@@ -177,7 +174,8 @@ def modify_booking(
     if BookingStatus(booking.status) not in MODIFIABLE_STATUSES:
         raise BookingRuleError("NOT_MODIFIABLE", f"Booking in status {booking.status} cannot be changed")
     room = db.scalar(select(Room).where(Room.id == booking.room_id).with_for_update(of=Room))
-    assert room is not None
+    if room is None:  # FK guarantees the room exists; explicit guard instead of assert (Bandit B101)
+        raise BookingRuleError("ROOM_NOT_FOUND", "Room not found")
     nights = validate_stay(check_in, check_out, today)
     validate_guests(guests, room.capacity)
     if not is_room_available(db, room.id, check_in, check_out, exclude_booking=booking.id):
@@ -187,9 +185,7 @@ def modify_booking(
         promo = db.get(PromoCode, booking.promo_code_id)
         if promo is not None:
             try:
-                price = calculate_price(
-                    Decimal(room.price_per_night), nights, _promo_rule(promo), today
-                )
+                price = calculate_price(Decimal(room.price_per_night), nights, _promo_rule(promo), today)
             except BookingRuleError:
                 booking.promo_code_id = None
     booking.check_in, booking.check_out, booking.guests = check_in, check_out, guests

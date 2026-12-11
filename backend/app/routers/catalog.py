@@ -76,7 +76,7 @@ def _has_amenity(code: str):  # type: ignore[no-untyped-def]
 
 
 @router.get("/hotels", response_model=HotelPage)
-def search_hotels(  # noqa: PLR0913 — query parameters are the public filter contract
+def search_hotels(
     db: DbSession,
     city: Annotated[str | None, Query(max_length=40, description="City slug")] = None,
     q: Annotated[str | None, Query(max_length=80, description="Text search by name")] = None,
@@ -120,8 +120,7 @@ def search_hotels(  # noqa: PLR0913 — query parameters are the public filter c
     hotels = list(db.scalars(query).unique())
     booked: set[int] = set()
     dates_given = check_in is not None and check_out is not None
-    if dates_given:
-        assert check_in is not None and check_out is not None
+    if check_in is not None and check_out is not None:
         if check_out <= check_in:
             raise HTTPException(422, "check_out must be after check_in")
         booked = booking_service.booked_room_ids(db, check_in, check_out)
@@ -159,9 +158,7 @@ def search_hotels(  # noqa: PLR0913 — query parameters are the public filter c
     }
     cards.sort(key=sorters[sort])
     start = (page - 1) * page_size
-    return HotelPage(
-        items=cards[start : start + page_size], total=len(cards), page=page, page_size=page_size
-    )
+    return HotelPage(items=cards[start : start + page_size], total=len(cards), page=page, page_size=page_size)
 
 
 @router.get("/hotels/featured", response_model=list[HotelCard])
@@ -240,7 +237,13 @@ def price_quote(payload: QuoteIn, db: DbSession) -> QuoteOut:
         raise HTTPException(404, "Room not found")
     try:
         price = booking_service.quote(
-            db, room, payload.check_in, payload.check_out, payload.guests, payload.promo_code, date.today()
+            db,
+            room,
+            check_in=payload.check_in,
+            check_out=payload.check_out,
+            guests=payload.guests,
+            promo_code=payload.promo_code,
+            today=date.today(),
         )
     except BookingRuleError as err:
         raise HTTPException(422, {"code": err.code, "message": err.message}) from err

@@ -1,0 +1,172 @@
+# QonaqHub CI/CD pipeline (Practice 14)
+# Git Commit -> Build -> Testing -> Static Analysis -> Security -> Quality Gate -> Artifacts -> Deployment
+name: CI
+
+on:
+  push:
+    branches: [main, "feature/**", "regression/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  DATABASE_URL: postgresql+psycopg://qonaq:qonaq_ci@localhost:5432/qonaqhub_test
+  TEST_DATABASE_URL: postgresql+psycopg://qonaq:qonaq_ci@localhost:5432/qonaqhub_test
+  JWT_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+  COVERAGE_MIN: "80"
+
+jobs:
+  build:
+    name: 1 · Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m compileall -q backend seed_data
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Build frontend (tsc + vite)
+        working-directory: frontend
+        run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: frontend-dist, path: frontend/dist, retention-days: 7 }
+
+  static-analysis:
+    name: 2 · Static Analysis (Ruff, Pylint, mypy)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt }
+      - run: pip install -r requirements-dev.txt
+      - run: mkdir -p reports/static
+      - name: Ruff (PEP 8 + bugbear + security rules)
+        run: ruff check backend seed_data tests performance --output-format=github
+      - name: Ruff format check
+        run: ruff check backend --statistics > reports/static/ruff.txt || true
+      - name: mypy --strict
+        run: mypy | tee reports/static/mypy.txt
+      - name: Pylint (fail under 9.0)
+        run: pylint backend/app --fail-under=9.0 | tee reports/static/pylint.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: static-analysis, path: reports/static }
+
+  tests:
+    name: 3 · Unit / Integration / API / System / Acceptance tests
+    needs: build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: qonaq, POSTGRES_PASSWORD: qonaq_ci, POSTGRES_DB: qonaqhub_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U qonaq" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt }
+      - run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: pytest tests/unit --junitxml=reports/junit-unit.xml -q
+      - name: Integration tests (API + PostgreSQL)
+        run: pytest tests/integration --junitxml=reports/junit-integration.xml -q
+      - name: API tests
+        run: pytest tests/api --junitxml=reports/junit-api.xml -q
+      - name: System + Acceptance + Regression
+        run: pytest tests/system tests/acceptance tests/regression --junitxml=reports/junit-system.xml -q
+      - name: Coverage (all suites) + Quality Gate >= 80 %
+        run: |
+          pytest tests -q --cov=backend/app --cov-branch --cov-report=xml:reports/coverage.xml \
+                 --cov-report=html:reports/coverage-html --cov-fail-under=${COVERAGE_MIN}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-reports, path: reports }
+
+  ui-tests:
+    name: 4 · UI tests (Playwright, Chromium)
+    needs: tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: qonaq, POSTGRES_PASSWORD: qonaq_ci, POSTGRES_DB: qonaqhub_test }
+        ports: ["5442:5432"]
+        options: --health-cmd "pg_isready -U qonaq" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://qonaq:qonaq_ci@localhost:5442/qonaqhub_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}" }
+      - run: pip install -r requirements-dev.txt && python -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - run: alembic upgrade head && python seed_data/seed.py --reset
+      - run: cd frontend && npm ci
+      - name: Playwright
+        working-directory: tests/ui
+        run: |
+          sed -i 's#qonaq_local_dev#qonaq_ci#' playwright.config.ts
+          npm ci && npx playwright install --with-deps chromium
+          npx playwright test --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: reports/playwright }
+
+  security:
+    name: 5 · Security (Bandit, pip-audit)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install -r requirements-dev.txt
+      - run: mkdir -p reports/security
+      - run: bandit -r backend -f json -o reports/security/bandit.json -ll
+      - run: pip-audit -r requirements.txt -f json -o reports/security/pip-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: security-reports, path: reports/security }
+
+  quality-gate:
+    name: 6 · Quality Gate
+    needs: [static-analysis, tests, ui-tests, security]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All stages passed → coverage ≥ ${COVERAGE_MIN}%, 0 failed tests, no high-severity findings."
+
+  docker:
+    name: 7 · Docker build + smoke
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t qonaqhub-backend:${{ github.sha }} .
+      - run: docker compose up -d db && docker compose --profile full up -d --build backend
+      - name: Smoke test of the container (test environment deployment)
+        run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8001/api/health && exit 0; sleep 2; done; docker compose logs backend; exit 1
+      - run: docker save qonaqhub-backend:${{ github.sha }} | gzip > qonaqhub-backend.tar.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: docker-image, path: qonaqhub-backend.tar.gz, retention-days: 3 }
+
+  deploy-test:
+    name: 8 · Deploy to test environment
+    needs: docker
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - run: echo "Deployment target is the docker-compose test environment validated in stage 7 (no external server configured)."

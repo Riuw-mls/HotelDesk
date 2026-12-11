@@ -12,7 +12,9 @@ pytestmark = pytest.mark.integration
 
 def test_register_persists_hashed_password(client) -> None:
     email = unique_email()
-    r = client.post("/api/auth/register", json={"email": email, "password": STRONG_PASSWORD, "full_name": "Integration"})
+    r = client.post(
+        "/api/auth/register", json={"email": email, "password": STRONG_PASSWORD, "full_name": "Integration"}
+    )
     assert r.status_code == 201
     with SessionLocal() as db:
         user = db.scalar(select(User).where(User.email == email))
@@ -23,7 +25,9 @@ def test_register_persists_hashed_password(client) -> None:
 
 
 def test_duplicate_email_conflict(client, user) -> None:
-    r = client.post("/api/auth/register", json={"email": user["email"], "password": STRONG_PASSWORD, "full_name": "Dup"})
+    r = client.post(
+        "/api/auth/register", json={"email": user["email"], "password": STRONG_PASSWORD, "full_name": "Dup"}
+    )
     assert r.status_code == 409
 
 
@@ -47,6 +51,14 @@ def test_logout_revokes_token(client) -> None:
 
 def test_unverified_user_cannot_book(client, free_slot) -> None:
     u = register_user(client, verify=False)
-    r = client.post("/api/bookings", headers=u["headers"], json={"room_id": free_slot["room_id"],
-                    "check_in": str(free_slot["check_in"]), "check_out": str(free_slot["check_out"]), "guests": 1})
+    r = client.post(
+        "/api/bookings",
+        headers=u["headers"],
+        json={
+            "room_id": free_slot["room_id"],
+            "check_in": str(free_slot["check_in"]),
+            "check_out": str(free_slot["check_out"]),
+            "guests": 1,
+        },
+    )
     assert r.status_code == 403

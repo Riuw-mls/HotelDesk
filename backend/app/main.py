@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from collections.abc import Awaitable, Callable
@@ -10,6 +11,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from sqlalchemy.exc import TimeoutError as PoolTimeoutError
 
 from app import __version__
 from app.config import settings
@@ -66,12 +68,32 @@ DOCS_CSP = (
 )
 
 
+API_SLOTS = asyncio.Semaphore(settings.api_concurrency)
+
+
+async def _limited(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+    """BUG-003: admission control. Excess API requests wait here, on the event loop, holding neither a worker
+    thread nor a DB connection; after ``api_queue_timeout_seconds`` they get 503 instead of hanging."""
+    if not request.url.path.startswith("/api/"):
+        return await call_next(request)
+    try:
+        await asyncio.wait_for(API_SLOTS.acquire(), settings.api_queue_timeout_seconds)
+    except TimeoutError:
+        return JSONResponse(
+            {"detail": "Service is temporarily overloaded, retry later"}, status_code=503, headers={"Retry-After": "2"}
+        )
+    try:
+        return await call_next(request)
+    finally:
+        API_SLOTS.release()
+
+
 @app.middleware("http")
 async def observe(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
     start = time.perf_counter()
     try:
-        response = await call_next(request)
-    except Exception:  # never leak stack traces to the client
+        response = await _limited(request, call_next)
+    except Exception:  # pylint: disable=broad-exception-caught  # last-resort guard: never leak stack traces to the client
         logger.exception("Unhandled error on %s %s", request.method, request.url.path)
         response = JSONResponse({"detail": "Internal server error"}, status_code=500)
     elapsed = time.perf_counter() - start
@@ -87,6 +109,15 @@ async def observe(request: Request, call_next: Callable[[Request], Awaitable[Res
         response.headers["Cache-Control"] = "no-store"
     response.headers["X-Response-Time-ms"] = f"{elapsed * 1000:.1f}"
     return response
+
+
+@app.exception_handler(PoolTimeoutError)
+async def pool_exhausted(request: Request, _exc: PoolTimeoutError) -> JSONResponse:
+    """BUG-003: an exhausted connection pool is an overload, not a crash → 503 + Retry-After."""
+    logger.warning("DB pool exhausted on %s %s", request.method, request.url.path)
+    return JSONResponse(
+        {"detail": "Service is temporarily overloaded, retry later"}, status_code=503, headers={"Retry-After": "2"}
+    )
 
 
 app.include_router(catalog.router)

@@ -21,6 +21,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -40,7 +41,13 @@ STOP_FILE = ROOT / ".run" / "perf.stop"
 def backend_process() -> psutil.Process | None:
     """Find the PID listening on PORT (lsof works on macOS without root, psutil.net_connections does not)."""
     try:
-        out = subprocess.run(["lsof", "-nP", f"-iTCP:{PORT}", "-sTCP:LISTEN", "-t"], capture_output=True, text=True, timeout=10).stdout
+        out = subprocess.run(
+            check=False,
+            args=["lsof", "-nP", f"-iTCP:{PORT}", "-sTCP:LISTEN", "-t"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).stdout
         pids = [int(x) for x in out.split()]
         return psutil.Process(pids[0]) if pids else None
     except (OSError, ValueError, psutil.Error):
@@ -48,14 +55,23 @@ def backend_process() -> psutil.Process | None:
 
 
 def pg_stats() -> dict[str, int]:
-    sql = ("select xact_commit, xact_rollback, tup_fetched, blks_hit, blks_read, "
-           "(select count(*) from pg_stat_activity where datname='qonaqhub') from pg_stat_database where datname='qonaqhub'")
+    sql = (
+        "select xact_commit, xact_rollback, tup_fetched, blks_hit, blks_read, "
+        "(select count(*) from pg_stat_activity where datname='qonaqhub') from pg_stat_database where datname='qonaqhub'"
+    )
     try:
-        out = subprocess.run(["docker", "exec", "qonaqhub-db", "psql", "-U", "qonaq", "-d", "qonaqhub", "-At", "-c", sql],
-                             capture_output=True, text=True, timeout=10).stdout.strip()
+        out = subprocess.run(
+            check=False,
+            args=["docker", "exec", "qonaqhub-db", "psql", "-U", "qonaq", "-d", "qonaqhub", "-At", "-c", sql],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).stdout.strip()
         a = [int(x) for x in out.split("|")]
-        return dict(zip(["xact_commit", "xact_rollback", "tup_fetched", "blks_hit", "blks_read", "connections"], a, strict=True))
-    except Exception:  # noqa: BLE001
+        return dict(
+            zip(["xact_commit", "xact_rollback", "tup_fetched", "blks_hit", "blks_read", "connections"], a, strict=True)
+        )
+    except Exception:
         return {}
 
 
@@ -74,8 +90,12 @@ class ResourceSampler(threading.Thread):
             self.proc.cpu_percent(None)
         while not self._stop.wait(1.0):
             net = psutil.net_io_counters(pernic=True).get("lo0") or psutil.net_io_counters()
-            s = {"t": time.time(), "sys_cpu": psutil.cpu_percent(None), "sys_ram_pct": psutil.virtual_memory().percent,
-                 "net_bytes": (net.bytes_sent + net.bytes_recv) - (net0.bytes_sent + net0.bytes_recv)}
+            s = {
+                "t": time.time(),
+                "sys_cpu": psutil.cpu_percent(None),
+                "sys_ram_pct": psutil.virtual_memory().percent,
+                "net_bytes": (net.bytes_sent + net.bytes_recv) - (net0.bytes_sent + net0.bytes_recv),
+            }
             if self.proc:
                 try:
                     s["api_cpu"] = self.proc.cpu_percent(None)
@@ -98,11 +118,16 @@ class ResourceSampler(threading.Thread):
             "loopback_mb": round(self.samples[-1]["net_bytes"] / 1e6, 1),
         }
         try:
-            stats = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{.CPUPerc}}|{{.MemUsage}}", "qonaqhub-db"],
-                                   capture_output=True, text=True, timeout=15).stdout.strip()
+            stats = subprocess.run(
+                check=False,
+                args=["docker", "stats", "--no-stream", "--format", "{{.CPUPerc}}|{{.MemUsage}}", "qonaqhub-db"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            ).stdout.strip()
             res["db_container_snapshot"] = stats
-        except Exception:  # noqa: BLE001
-            pass
+        except (OSError, subprocess.SubprocessError) as err:
+            res["db_container_snapshot"] = f"unavailable: {err}"
         return res
 
 
@@ -119,9 +144,44 @@ def save(key: str, value: dict) -> None:
     data = json.loads(SUMMARY.read_text()) if SUMMARY.exists() else {"runs": {}}
     data["runs"][key] = value
     data["updated_at"] = datetime.now().isoformat(timespec="seconds")
-    data["environment"] = {"target": BASE, "machine": "MacBook Pro (Apple Silicon), local", "cpu_count": psutil.cpu_count(),
-                           "backend": "uvicorn, 1 worker, FastAPI + PostgreSQL 16 (Docker)", "note": "real measurements"}
+    data["environment"] = {
+        "target": BASE,
+        "machine": subprocess.run(
+            ["sysctl", "-n", "machdep.cpu.brand_string", "hw.model"], capture_output=True, text=True, check=False
+        )
+        .stdout.replace("\n", " ")
+        .strip()
+        or "local",
+        "cpu_count": psutil.cpu_count(),
+        "backend": "uvicorn, 1 worker, FastAPI + PostgreSQL 16 (Docker); API_CONCURRENCY=30 (BUG-003 fix)",
+        "note": "real measurements",
+    }
     SUMMARY.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def recovery_check() -> dict:
+    """After every run: does the API answer again and are DB sessions released? (detects BUG-003-type hangs)"""
+    time.sleep(3)
+    t = time.perf_counter()
+    try:
+        status: int | str = urllib.request.urlopen(f"{BASE}/api/health", timeout=5).status
+    except Exception as exc:
+        status = type(exc).__name__
+    q = (
+        "select count(*) from pg_stat_activity where datname='qonaqhub' and state='idle in transaction' "
+        "and now()-state_change > interval '2 seconds'"
+    )
+    p = subprocess.run(
+        ["docker", "exec", "qonaqhub-db", "psql", "-U", "qonaq", "-d", "qonaqhub", "-At", "-c", q],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return {
+        "health_status": status,
+        "health_seconds": round(time.perf_counter() - t, 3),
+        "stuck_idle_in_transaction": int(p.stdout.strip() or -1),
+    }
 
 
 def measured(key: str, fn) -> dict:  # type: ignore[no-untyped-def]
@@ -142,7 +202,7 @@ def measured(key: str, fn) -> dict:  # type: ignore[no-untyped-def]
         read = db1["blks_read"] - db0["blks_read"]
         res["db_cache_hit_pct"] = round(100 * hit / (hit + read), 2) if hit + read else 100.0
         res["db_connections_after"] = db1["connections"]
-    result = {"started_at": started, **metrics, "resources": res}
+    result = {"started_at": started, **metrics, "resources": res, "recovery": recovery_check()}
     save(key, result)
     print(key, json.dumps({k: v for k, v in result.items() if k != "resources"}), flush=True)
     return result
@@ -151,17 +211,41 @@ def measured(key: str, fn) -> dict:  # type: ignore[no-untyped-def]
 # ------------------------------------------------------------------ k6 ---
 def k6(profile: str, vus: int, duration: int) -> dict:
     raw = OUT / f"k6_{profile}_{vus}.json"
-    cmd = ["k6", "run", "--quiet", "-e", f"BASE={BASE}", "-e", f"PROFILE={profile}", "-e", f"VUS={vus}",
-           "-e", f"DURATION={duration}s", "-e", f"OUT={raw}", str(ROOT / "performance" / "k6" / "qonaqhub_load.js")]
+    cmd = [
+        "k6",
+        "run",
+        "--quiet",
+        "-e",
+        f"BASE={BASE}",
+        "-e",
+        f"PROFILE={profile}",
+        "-e",
+        f"VUS={vus}",
+        "-e",
+        f"DURATION={duration}s",
+        "-e",
+        f"OUT={raw}",
+        str(ROOT / "performance" / "k6" / "qonaqhub_load.js"),
+    ]
     subprocess.run(cmd, cwd=ROOT / "performance" / "k6", check=False)
     m = json.loads(raw.read_text())["metrics"]
     d = m["http_req_duration"]["values"]
-    return {"tool": "k6", "profile": profile, "vus": vus, "avg_ms": round(d["avg"], 2), "median_ms": round(d["med"], 2),
-            "p90_ms": round(d["p(90)"], 2), "p95_ms": round(d["p(95)"], 2), "p99_ms": round(d["p(99)"], 2),
-            "max_ms": round(d["max"], 2), "requests": int(m["http_reqs"]["values"]["count"]),
-            "rps": round(m["http_reqs"]["values"]["rate"], 2), "error_pct": round(m["http_req_failed"]["values"]["rate"] * 100, 3),
-            "vus_max": int(m.get("vus_max", {}).get("values", {}).get("max", vus)),
-            "thresholds_ok": all(not t.get("ok") is False for v in m.values() for t in v.get("thresholds", {}).values())}
+    return {
+        "tool": "k6",
+        "profile": profile,
+        "vus": vus,
+        "avg_ms": round(d["avg"], 2),
+        "median_ms": round(d["med"], 2),
+        "p90_ms": round(d["p(90)"], 2),
+        "p95_ms": round(d["p(95)"], 2),
+        "p99_ms": round(d["p(99)"], 2),
+        "max_ms": round(d["max"], 2),
+        "requests": int(m["http_reqs"]["values"]["count"]),
+        "rps": round(m["http_reqs"]["values"]["rate"], 2),
+        "error_pct": round(m["http_req_failed"]["values"]["rate"] * 100, 3),
+        "vus_max": int(m.get("vus_max", {}).get("values", {}).get("max", vus)),
+        "thresholds_ok": all(t.get("ok") is not False for v in m.values() for t in v.get("thresholds", {}).values()),
+    }
 
 
 # -------------------------------------------------------------- JMeter ---
@@ -174,10 +258,29 @@ def jmeter(users: int, duration: int) -> dict:
         p.unlink(missing_ok=True)
     shutil.rmtree(html, ignore_errors=True)
     env = {**os.environ, "JVM_ARGS": "-Xms512m -Xmx2g"}
-    subprocess.run(["jmeter", "-n", "-t", str(ROOT / "performance" / "jmeter" / "qonaqhub_load.jmx"), f"-Jusers={users}",
-                    f"-Jduration={duration}", "-Jrampup=5", f"-Jhost={HOST}", f"-Jport={PORT}", "-l", str(jtl),
-                    "-e", "-o", str(html), "-j", str(res_dir / f"jmeter_{users}.log")], check=False, env=env,
-                   stdout=subprocess.DEVNULL)
+    subprocess.run(
+        check=False,
+        args=[
+            "jmeter",
+            "-n",
+            "-t",
+            str(ROOT / "performance" / "jmeter" / "qonaqhub_load.jmx"),
+            f"-Jusers={users}",
+            f"-Jduration={duration}",
+            "-Jrampup=5",
+            f"-Jhost={HOST}",
+            f"-Jport={PORT}",
+            "-l",
+            str(jtl),
+            "-e",
+            "-o",
+            str(html),
+            "-j",
+            str(res_dir / f"jmeter_{users}.log"),
+        ],
+        env=env,
+        stdout=subprocess.DEVNULL,
+    )
     elapsed, ok, ts = [], 0, []
     with jtl.open() as fh:
         for row in csv.DictReader(fh):
@@ -185,31 +288,78 @@ def jmeter(users: int, duration: int) -> dict:
             ok += row["success"] == "true"
             ts.append(int(row["timeStamp"]))
     span = (max(ts) - min(ts)) / 1000 if ts else 1
-    return {"tool": "jmeter", "profile": "load", "vus": users, "avg_ms": round(statistics.mean(elapsed), 2),
-            "median_ms": round(statistics.median(elapsed), 2), "p90_ms": round(percentile(elapsed, 90), 2),
-            "p95_ms": round(percentile(elapsed, 95), 2), "p99_ms": round(percentile(elapsed, 99), 2), "max_ms": max(elapsed),
-            "requests": len(elapsed), "rps": round(len(elapsed) / span, 2),
-            "error_pct": round(100 * (len(elapsed) - ok) / len(elapsed), 3), "html_report": str(html.relative_to(ROOT))}
+    return {
+        "tool": "jmeter",
+        "profile": "load",
+        "vus": users,
+        "avg_ms": round(statistics.mean(elapsed), 2),
+        "median_ms": round(statistics.median(elapsed), 2),
+        "p90_ms": round(percentile(elapsed, 90), 2),
+        "p95_ms": round(percentile(elapsed, 95), 2),
+        "p99_ms": round(percentile(elapsed, 99), 2),
+        "max_ms": max(elapsed),
+        "requests": len(elapsed),
+        "rps": round(len(elapsed) / span, 2),
+        "error_pct": round(100 * (len(elapsed) - ok) / len(elapsed), 3),
+        "html_report": str(html.relative_to(ROOT)),
+    }
 
 
 # -------------------------------------------------------------- Locust ---
 def locust(users: int, duration: int) -> dict:
     prefix = OUT / f"locust_{users}"
-    subprocess.run([str(ROOT / ".venv" / "bin" / "locust"), "-f", str(ROOT / "performance" / "locust" / "locustfile.py"),
-                    "--host", BASE, "--headless", "-u", str(users), "-r", str(max(1, users // 5)), "-t", f"{duration}s",
-                    "--csv", str(prefix), "--html", f"{prefix}.html", "--only-summary"], check=False,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(
+        check=False,
+        args=[
+            str(ROOT / ".venv" / "bin" / "locust"),
+            "-f",
+            str(ROOT / "performance" / "locust" / "locustfile.py"),
+            "--host",
+            BASE,
+            "--headless",
+            "-u",
+            str(users),
+            "-r",
+            str(max(1, users // 5)),
+            "-t",
+            f"{duration}s",
+            "--csv",
+            str(prefix),
+            "--html",
+            f"{prefix}.html",
+            "--only-summary",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
     with open(f"{prefix}_stats.csv") as fh:
         rows = list(csv.DictReader(fh))
     agg = next(r for r in rows if r["Name"] == "Aggregated")
     req = int(agg["Request Count"])
-    endpoints = {r["Name"]: {"avg_ms": round(float(r["Average Response Time"]), 1), "p95_ms": float(r["95%"]),
-                             "requests": int(r["Request Count"])} for r in rows if r["Name"] != "Aggregated"}
-    return {"tool": "locust", "profile": "load", "vus": users, "avg_ms": round(float(agg["Average Response Time"]), 2),
-            "median_ms": float(agg["Median Response Time"]), "p90_ms": float(agg["90%"]), "p95_ms": float(agg["95%"]),
-            "p99_ms": float(agg["99%"]), "max_ms": float(agg["Max Response Time"]), "requests": req,
-            "rps": round(float(agg["Requests/s"]), 2), "error_pct": round(100 * int(agg["Failure Count"]) / max(req, 1), 3),
-            "endpoints": endpoints}
+    endpoints = {
+        r["Name"]: {
+            "avg_ms": round(float(r["Average Response Time"]), 1),
+            "p95_ms": float(r["95%"]),
+            "requests": int(r["Request Count"]),
+        }
+        for r in rows
+        if r["Name"] != "Aggregated"
+    }
+    return {
+        "tool": "locust",
+        "profile": "load",
+        "vus": users,
+        "avg_ms": round(float(agg["Average Response Time"]), 2),
+        "median_ms": float(agg["Median Response Time"]),
+        "p90_ms": float(agg["90%"]),
+        "p95_ms": float(agg["95%"]),
+        "p99_ms": float(agg["99%"]),
+        "max_ms": float(agg["Max Response Time"]),
+        "requests": req,
+        "rps": round(float(agg["Requests/s"]), 2),
+        "error_pct": round(100 * int(agg["Failure Count"]) / max(req, 1), 3),
+        "endpoints": endpoints,
+    }
 
 
 def main() -> int:

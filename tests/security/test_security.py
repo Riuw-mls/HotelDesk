@@ -13,7 +13,9 @@ pytestmark = pytest.mark.security
 
 
 # A01 Broken Access Control ------------------------------------------------
-@pytest.mark.parametrize("path", ["/api/admin/stats", "/api/admin/users", "/api/admin/bookings", "/api/admin/audit-logs"])
+@pytest.mark.parametrize(
+    "path", ["/api/admin/stats", "/api/admin/users", "/api/admin/bookings", "/api/admin/audit-logs"]
+)
 def test_a01_user_cannot_access_admin(client, user, path):
     assert client.get(path, headers=user["headers"]).status_code == 403
 
@@ -39,7 +41,9 @@ def test_a01_user_cannot_change_booking_status(client, user, free_slot):
 
 
 def test_a01_mass_assignment_role_ignored(client, user):
-    r = client.patch("/api/users/me", headers=user["headers"], json={"role": "admin", "email_verified": True, "full_name": "Hacker"})
+    r = client.patch(
+        "/api/users/me", headers=user["headers"], json={"role": "admin", "email_verified": True, "full_name": "Hacker"}
+    )
     assert r.status_code == 200 and r.json()["role"] == "user"
 
 
@@ -50,7 +54,7 @@ def test_a02_password_never_returned(client, user):
 
 
 # A03 Injection -------------------------------------------------------------
-@pytest.mark.parametrize("payload", ["' OR 1=1 --", "'; DROP TABLE hotels; --", "\" OR \"\"=\""])
+@pytest.mark.parametrize("payload", ["' OR 1=1 --", "'; DROP TABLE hotels; --", '" OR ""="'])
 def test_a03_sql_injection_in_search(client, payload):
     r = client.get("/api/hotels", params={"q": payload})
     assert r.status_code == 200 and r.json()["total"] == 0
@@ -67,14 +71,21 @@ def test_a03_sqli_in_city_filter(client):
 
 
 def test_a03_xss_in_name_rejected(client):
-    r = client.post("/api/auth/register", json={"email": "xss@test.kz", "password": STRONG_PASSWORD, "full_name": "<img src=x onerror=alert(1)>"})
+    r = client.post(
+        "/api/auth/register",
+        json={"email": "xss@test.kz", "password": STRONG_PASSWORD, "full_name": "<img src=x onerror=alert(1)>"},
+    )
     assert r.status_code == 422
 
 
 def test_a03_xss_review_stored_as_text_and_json_escaped(client, user, free_slot):
     b = client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot)).json()
     client.post(f"/api/bookings/{b['id']}/pay", headers=user["headers"], json={"scenario": "success"})
-    r = client.post(f"/api/hotels/{b['hotel_id']}/reviews", headers=user["headers"], json={"rating": 5, "comment": "<script>alert(1)</script>"})
+    r = client.post(
+        f"/api/hotels/{b['hotel_id']}/reviews",
+        headers=user["headers"],
+        json={"rating": 5, "comment": "<script>alert(1)</script>"},
+    )
     assert r.status_code == 201
     assert r.headers["content-type"].startswith("application/json")  # React renders it as text, never as HTML
 
@@ -87,8 +98,11 @@ def test_a04_cannot_pay_twice(client, user, free_slot):
 
 
 def test_a04_negative_price_rejected(client, admin):
-    r = client.post("/api/admin/rooms", headers=admin["headers"],
-                    json={"hotel_id": 1, "room_type_code": "standard", "number": "X1", "capacity": 2, "price_per_night": "-5"})
+    r = client.post(
+        "/api/admin/rooms",
+        headers=admin["headers"],
+        json={"hotel_id": 1, "room_type_code": "standard", "number": "X1", "capacity": 2, "price_per_night": "-5"},
+    )
     assert r.status_code == 422
 
 
@@ -126,21 +140,33 @@ def test_a07_same_error_for_unknown_and_wrong_password(client, user):
 
 def test_a07_jwt_alg_none_rejected(client, user):
     header = base64.urlsafe_b64encode(json.dumps({"alg": "none", "typ": "JWT"}).encode()).rstrip(b"=").decode()
-    payload = base64.urlsafe_b64encode(json.dumps({"sub": "1", "role": "admin", "jti": "x", "iss": "qonaqhub",
-                                                   "exp": 9999999999}).encode()).rstrip(b"=").decode()
+    payload = (
+        base64.urlsafe_b64encode(
+            json.dumps({"sub": "1", "role": "admin", "jti": "x", "iss": "qonaqhub", "exp": 9999999999}).encode()
+        )
+        .rstrip(b"=")
+        .decode()
+    )
     assert client.get("/api/admin/stats", headers={"Authorization": f"Bearer {header}.{payload}."}).status_code == 401
 
 
 def test_a07_jwt_wrong_secret_rejected(client):
-    forged = jwt.encode({"sub": "1", "role": "admin", "jti": "x", "iss": "qonaqhub",
-                         "exp": datetime.now(UTC) + timedelta(hours=1)}, "attacker-secret-" + "y" * 30, algorithm="HS256")
+    forged = jwt.encode(
+        {"sub": "1", "role": "admin", "jti": "x", "iss": "qonaqhub", "exp": datetime.now(UTC) + timedelta(hours=1)},
+        "attacker-secret-" + "y" * 30,
+        algorithm="HS256",
+    )
     assert client.get("/api/admin/stats", headers={"Authorization": f"Bearer {forged}"}).status_code == 401
 
 
 def test_a07_expired_jwt_rejected(client):
     import os
-    expired = jwt.encode({"sub": "1", "jti": "x", "iss": "qonaqhub", "exp": datetime.now(UTC) - timedelta(minutes=1)},
-                         os.environ["JWT_SECRET"], algorithm="HS256")
+
+    expired = jwt.encode(
+        {"sub": "1", "jti": "x", "iss": "qonaqhub", "exp": datetime.now(UTC) - timedelta(minutes=1)},
+        os.environ["JWT_SECRET"],
+        algorithm="HS256",
+    )
     assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {expired}"}).status_code == 401
 
 
@@ -149,7 +175,9 @@ def test_a07_tampered_role_claim_rejected(client, user):
     data = json.loads(base64.urlsafe_b64decode(body + "=="))
     data["role"] = "admin"
     new_body = base64.urlsafe_b64encode(json.dumps(data).encode()).rstrip(b"=").decode()
-    assert client.get("/api/admin/stats", headers={"Authorization": f"Bearer {head}.{new_body}.{sig}"}).status_code == 401
+    assert (
+        client.get("/api/admin/stats", headers={"Authorization": f"Bearer {head}.{new_body}.{sig}"}).status_code == 401
+    )
 
 
 def test_a07_blocked_user_cannot_login(client, admin):

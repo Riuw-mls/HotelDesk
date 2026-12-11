@@ -1,0 +1,652 @@
+{
+  "runs": {
+    "k6_load_10": {
+      "started_at": "2026-12-11T17:24:48",
+      "tool": "k6",
+      "profile": "load",
+      "vus": 10,
+      "avg_ms": 33.45,
+      "median_ms": 33.57,
+      "p90_ms": 50.64,
+      "p95_ms": 54.52,
+      "p99_ms": 76.61,
+      "max_ms": 97.55,
+      "requests": 1650,
+      "rps": 27.24,
+      "error_pct": 0,
+      "vus_max": 10,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 11.6,
+        "api_cpu_max_pct": 23.0,
+        "api_ram_max_mb": 148.3,
+        "sys_cpu_avg_pct": 8.8,
+        "sys_ram_pct": 72.2,
+        "loopback_mb": 43.8,
+        "db_container_snapshot": "0.00%|124.9MiB / 7.748GiB",
+        "db_transactions": 1654,
+        "db_rows_fetched": 22277,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 11
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.098,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "k6_load_50": {
+      "started_at": "2026-12-11T17:25:53",
+      "tool": "k6",
+      "profile": "load",
+      "vus": 50,
+      "avg_ms": 117.51,
+      "median_ms": 124.47,
+      "p90_ms": 170.25,
+      "p95_ms": 182.86,
+      "p99_ms": 208.12,
+      "max_ms": 285.72,
+      "requests": 6720,
+      "rps": 110.81,
+      "error_pct": 0,
+      "vus_max": 50,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 44.8,
+        "api_cpu_max_pct": 65.5,
+        "api_ram_max_mb": 156.8,
+        "sys_cpu_avg_pct": 19.7,
+        "sys_ram_pct": 72.3,
+        "loopback_mb": 180.0,
+        "db_container_snapshot": "0.06%|147.4MiB / 7.748GiB",
+        "db_transactions": 6683,
+        "db_rows_fetched": 430694,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.11,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "k6_load_100": {
+      "started_at": "2026-12-11T17:27:00",
+      "tool": "k6",
+      "profile": "load",
+      "vus": 100,
+      "avg_ms": 99.55,
+      "median_ms": 103.17,
+      "p90_ms": 201.05,
+      "p95_ms": 244.17,
+      "p99_ms": 322.0,
+      "max_ms": 459.43,
+      "requests": 14082,
+      "rps": 229.64,
+      "error_pct": 0,
+      "vus_max": 100,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 78.3,
+        "api_cpu_max_pct": 107.7,
+        "api_ram_max_mb": 157.2,
+        "sys_cpu_avg_pct": 31.3,
+        "sys_ram_pct": 72.2,
+        "loopback_mb": 375.3,
+        "db_container_snapshot": "1.84%|147.5MiB / 7.748GiB",
+        "db_transactions": 14054,
+        "db_rows_fetched": 446861,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.095,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "k6_load_200": {
+      "started_at": "2026-12-11T17:28:06",
+      "tool": "k6",
+      "profile": "load",
+      "vus": 200,
+      "avg_ms": 244.17,
+      "median_ms": 232.44,
+      "p90_ms": 292.73,
+      "p95_ms": 423.29,
+      "p99_ms": 676.38,
+      "max_ms": 779.42,
+      "requests": 21054,
+      "rps": 343.05,
+      "error_pct": 0,
+      "vus_max": 200,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 110.0,
+        "api_cpu_max_pct": 120.3,
+        "api_ram_max_mb": 157.5,
+        "sys_cpu_avg_pct": 43.2,
+        "sys_ram_pct": 72.5,
+        "loopback_mb": 559.0,
+        "db_container_snapshot": "1.65%|147.6MiB / 7.748GiB",
+        "db_transactions": 21027,
+        "db_rows_fetched": 213229,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.127,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "jmeter_load_10": {
+      "started_at": "2026-12-11T17:29:12",
+      "tool": "jmeter",
+      "profile": "load",
+      "vus": 10,
+      "avg_ms": 26.49,
+      "median_ms": 26.0,
+      "p90_ms": 40.0,
+      "p95_ms": 45.0,
+      "p99_ms": 54.0,
+      "max_ms": 70.0,
+      "requests": 1592,
+      "rps": 27.16,
+      "error_pct": 0.0,
+      "html_report": "reports/performance/jmeter_html_10",
+      "resources": {
+        "api_cpu_avg_pct": 11.4,
+        "api_cpu_max_pct": 16.8,
+        "api_ram_max_mb": 143.6,
+        "sys_cpu_avg_pct": 21.3,
+        "sys_ram_pct": 73.6,
+        "loopback_mb": 42.5,
+        "db_container_snapshot": "0.60%|147.8MiB / 7.748GiB",
+        "db_transactions": 1772,
+        "db_rows_fetched": 14518,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.111,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "jmeter_load_50": {
+      "started_at": "2026-12-11T17:30:20",
+      "tool": "jmeter",
+      "profile": "load",
+      "vus": 50,
+      "avg_ms": 22.61,
+      "median_ms": 21.0,
+      "p90_ms": 39.0,
+      "p95_ms": 45.0,
+      "p99_ms": 56.0,
+      "max_ms": 78.0,
+      "requests": 8128,
+      "rps": 136.65,
+      "error_pct": 0.0,
+      "html_report": "reports/performance/jmeter_html_50",
+      "resources": {
+        "api_cpu_avg_pct": 42.7,
+        "api_cpu_max_pct": 53.6,
+        "api_ram_max_mb": 143.8,
+        "sys_cpu_avg_pct": 22.8,
+        "sys_ram_pct": 72.9,
+        "loopback_mb": 217.1,
+        "db_container_snapshot": "0.00%|147.5MiB / 7.748GiB",
+        "db_transactions": 8034,
+        "db_rows_fetched": 67236,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.108,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "jmeter_load_100": {
+      "started_at": "2026-12-11T17:31:27",
+      "tool": "jmeter",
+      "profile": "load",
+      "vus": 100,
+      "avg_ms": 13.03,
+      "median_ms": 11.0,
+      "p90_ms": 20.0,
+      "p95_ms": 28.0,
+      "p99_ms": 64.0,
+      "max_ms": 112.0,
+      "requests": 16631,
+      "rps": 279.25,
+      "error_pct": 0.0,
+      "html_report": "reports/performance/jmeter_html_100",
+      "resources": {
+        "api_cpu_avg_pct": 77.6,
+        "api_cpu_max_pct": 93.1,
+        "api_ram_max_mb": 143.8,
+        "sys_cpu_avg_pct": 34.5,
+        "sys_ram_pct": 72.7,
+        "loopback_mb": 444.5,
+        "db_container_snapshot": "1.26%|147.5MiB / 7.748GiB",
+        "db_transactions": 16653,
+        "db_rows_fetched": 146791,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.066,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "jmeter_load_200": {
+      "started_at": "2026-12-11T17:32:34",
+      "tool": "jmeter",
+      "profile": "load",
+      "vus": 200,
+      "avg_ms": 222.63,
+      "median_ms": 225.0,
+      "p90_ms": 251.0,
+      "p95_ms": 262.0,
+      "p99_ms": 281.0,
+      "max_ms": 335.0,
+      "requests": 20775,
+      "rps": 348.7,
+      "error_pct": 0.0,
+      "html_report": "reports/performance/jmeter_html_200",
+      "resources": {
+        "api_cpu_avg_pct": 105.9,
+        "api_cpu_max_pct": 115.9,
+        "api_ram_max_mb": 144.3,
+        "sys_cpu_avg_pct": 42.8,
+        "sys_ram_pct": 72.5,
+        "loopback_mb": 555.7,
+        "db_container_snapshot": "0.00%|147.7MiB / 7.748GiB",
+        "db_transactions": 20786,
+        "db_rows_fetched": 189239,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.102,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "locust_load_10": {
+      "started_at": "2026-12-11T17:33:42",
+      "tool": "locust",
+      "profile": "load",
+      "vus": 10,
+      "avg_ms": 20.93,
+      "median_ms": 20.0,
+      "p90_ms": 27.0,
+      "p95_ms": 28.0,
+      "p99_ms": 69.0,
+      "max_ms": 112.81487499945797,
+      "requests": 364,
+      "rps": 6.1,
+      "error_pct": 0.0,
+      "endpoints": {
+        "/api/auth/login": {
+          "avg_ms": 108.9,
+          "p95_ms": 110.0,
+          "requests": 3
+        },
+        "/api/auth/me": {
+          "avg_ms": 14.5,
+          "p95_ms": 19.0,
+          "requests": 26
+        },
+        "/api/bookings": {
+          "avg_ms": 21.1,
+          "p95_ms": 28.0,
+          "requests": 65
+        },
+        "/api/bookings/quote": {
+          "avg_ms": 18.3,
+          "p95_ms": 24.0,
+          "requests": 43
+        },
+        "/api/hotels/{id}": {
+          "avg_ms": 22.6,
+          "p95_ms": 29.0,
+          "requests": 99
+        },
+        "/api/hotels?city=": {
+          "avg_ms": 19.7,
+          "p95_ms": 26.0,
+          "requests": 128
+        }
+      },
+      "resources": {
+        "api_cpu_avg_pct": 5.8,
+        "api_cpu_max_pct": 12.3,
+        "api_ram_max_mb": 144.9,
+        "sys_cpu_avg_pct": 8.9,
+        "sys_ram_pct": 71.4,
+        "loopback_mb": 9.6,
+        "db_container_snapshot": "0.06%|151.6MiB / 7.748GiB",
+        "db_transactions": 678,
+        "db_rows_fetched": 11010,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.098,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "locust_load_50": {
+      "started_at": "2026-12-11T17:34:47",
+      "tool": "locust",
+      "profile": "load",
+      "vus": 50,
+      "avg_ms": 18.65,
+      "median_ms": 17.0,
+      "p90_ms": 25.0,
+      "p95_ms": 29.0,
+      "p99_ms": 68.0,
+      "max_ms": 132.53966600314016,
+      "requests": 1805,
+      "rps": 30.16,
+      "error_pct": 0.0,
+      "endpoints": {
+        "/api/auth/login": {
+          "avg_ms": 116.9,
+          "p95_ms": 130.0,
+          "requests": 13
+        },
+        "/api/auth/me": {
+          "avg_ms": 14.0,
+          "p95_ms": 25.0,
+          "requests": 95
+        },
+        "/api/bookings": {
+          "avg_ms": 18.8,
+          "p95_ms": 29.0,
+          "requests": 288
+        },
+        "/api/bookings/quote": {
+          "avg_ms": 15.4,
+          "p95_ms": 28.0,
+          "requests": 192
+        },
+        "/api/hotels/{id}": {
+          "avg_ms": 18.9,
+          "p95_ms": 29.0,
+          "requests": 518
+        },
+        "/api/hotels?city=": {
+          "avg_ms": 18.1,
+          "p95_ms": 29.0,
+          "requests": 699
+        }
+      },
+      "resources": {
+        "api_cpu_avg_pct": 21.9,
+        "api_cpu_max_pct": 45.2,
+        "api_ram_max_mb": 144.6,
+        "sys_cpu_avg_pct": 15.2,
+        "sys_ram_pct": 71.2,
+        "loopback_mb": 50.2,
+        "db_container_snapshot": "0.08%|152.9MiB / 7.748GiB",
+        "db_transactions": 2498,
+        "db_rows_fetched": 16856,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.07,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "k6_load2min_50": {
+      "started_at": "2026-12-11T17:35:52",
+      "tool": "k6",
+      "profile": "load",
+      "vus": 50,
+      "avg_ms": 105.26,
+      "median_ms": 113.86,
+      "p90_ms": 163.99,
+      "p95_ms": 177.83,
+      "p99_ms": 201.38,
+      "max_ms": 254.77,
+      "requests": 13785,
+      "rps": 113.89,
+      "error_pct": 0,
+      "vus_max": 50,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 46.2,
+        "api_cpu_max_pct": 68.9,
+        "api_ram_max_mb": 148.7,
+        "sys_cpu_avg_pct": 21.9,
+        "sys_ram_pct": 71.5,
+        "loopback_mb": 369.3,
+        "db_container_snapshot": "0.03%|147.1MiB / 7.748GiB",
+        "db_transactions": 13772,
+        "db_rows_fetched": 854220,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.096,
+        "stuck_idle_in_transaction": 0
+      }
+    },
+    "k6_stress": {
+      "started_at": "2026-12-11T17:37:59",
+      "tool": "k6",
+      "profile": "stress",
+      "vus": 400,
+      "avg_ms": 353.32,
+      "median_ms": 222.69,
+      "p90_ms": 812.24,
+      "p95_ms": 847.4,
+      "p99_ms": 1251.0,
+      "max_ms": 1456.16,
+      "requests": 44259,
+      "rps": 259.2,
+      "error_pct": 0,
+      "vus_max": 400,
+      "thresholds_ok": false,
+      "resources": {
+        "api_cpu_avg_pct": 87.5,
+        "api_cpu_max_pct": 115.8,
+        "api_ram_max_mb": 148.6,
+        "sys_cpu_avg_pct": 37.2,
+        "sys_ram_pct": 71.8,
+        "loopback_mb": 1175.9,
+        "db_container_snapshot": "0.02%|147.3MiB / 7.748GiB",
+        "db_transactions": 44361,
+        "db_rows_fetched": 863610,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.099,
+        "stuck_idle_in_transaction": 0
+      },
+      "stages": [
+        {
+          "stage": "hold_50",
+          "requests": 3963,
+          "rps": 132.1,
+          "avg_ms": 41.8,
+          "p95_ms": 89.7,
+          "p99_ms": 104.0,
+          "max_ms": 124.7,
+          "error_pct": 0
+        },
+        {
+          "stage": "hold_100",
+          "requests": 7065,
+          "rps": 235.5,
+          "avg_ms": 93.3,
+          "p95_ms": 168.3,
+          "p99_ms": 194.1,
+          "max_ms": 229.1,
+          "error_pct": 0
+        },
+        {
+          "stage": "hold_200",
+          "requests": 10779,
+          "rps": 359.3,
+          "avg_ms": 226.1,
+          "p95_ms": 271.1,
+          "p99_ms": 294.2,
+          "max_ms": 326.5,
+          "error_pct": 0
+        },
+        {
+          "stage": "hold_400",
+          "requests": 10167,
+          "rps": 338.9,
+          "avg_ms": 845.3,
+          "p95_ms": 1231.7,
+          "p99_ms": 1413.4,
+          "max_ms": 1456.2,
+          "error_pct": 0
+        }
+      ]
+    },
+    "k6_spike": {
+      "started_at": "2026-12-11T17:40:54",
+      "tool": "k6",
+      "profile": "spike",
+      "vus": 200,
+      "avg_ms": 194.51,
+      "median_ms": 217.9,
+      "p90_ms": 261.0,
+      "p95_ms": 276.69,
+      "p99_ms": 319.45,
+      "max_ms": 351.89,
+      "requests": 13902,
+      "rps": 173.04,
+      "error_pct": 0,
+      "vus_max": 200,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 56.2,
+        "api_cpu_max_pct": 114.5,
+        "api_ram_max_mb": 148.4,
+        "sys_cpu_avg_pct": 26.8,
+        "sys_ram_pct": 72.5,
+        "loopback_mb": 368.6,
+        "db_container_snapshot": "3.52%|147.5MiB / 7.748GiB",
+        "db_transactions": 13970,
+        "db_rows_fetched": 121670,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.07,
+        "stuck_idle_in_transaction": 0
+      },
+      "stages": [
+        {
+          "stage": "base_5",
+          "requests": 285,
+          "rps": 14.2,
+          "avg_ms": 23.5,
+          "p95_ms": 38.5,
+          "p99_ms": 42.5,
+          "max_ms": 46.3,
+          "error_pct": 0
+        },
+        {
+          "stage": "spike_up",
+          "requests": 1572,
+          "rps": 314.4,
+          "avg_ms": 124.2,
+          "p95_ms": 321.2,
+          "p99_ms": 339.1,
+          "max_ms": 350.6,
+          "error_pct": 0
+        },
+        {
+          "stage": "hold_200",
+          "requests": 10641,
+          "rps": 354.7,
+          "avg_ms": 226.9,
+          "p95_ms": 275.5,
+          "p99_ms": 300.4,
+          "max_ms": 351.9,
+          "error_pct": 0
+        },
+        {
+          "stage": "spike_down",
+          "requests": 1119,
+          "rps": 223.8,
+          "avg_ms": 73.4,
+          "p95_ms": 197.3,
+          "p99_ms": 221.4,
+          "max_ms": 236.6,
+          "error_pct": 0
+        },
+        {
+          "stage": "recovery_5",
+          "requests": 285,
+          "rps": 14.2,
+          "avg_ms": 20.8,
+          "p95_ms": 34.3,
+          "p99_ms": 38.1,
+          "max_ms": 41.1,
+          "error_pct": 0
+        }
+      ]
+    },
+    "k6_soak": {
+      "started_at": "2026-12-11T17:42:20",
+      "tool": "k6",
+      "profile": "soak",
+      "vus": 20,
+      "avg_ms": 52.68,
+      "median_ms": 54.43,
+      "p90_ms": 83.06,
+      "p95_ms": 89.78,
+      "p99_ms": 107.65,
+      "max_ms": 305.07,
+      "requests": 15588,
+      "rps": 51.78,
+      "error_pct": 0,
+      "vus_max": 20,
+      "thresholds_ok": true,
+      "resources": {
+        "api_cpu_avg_pct": 20.4,
+        "api_cpu_max_pct": 29.0,
+        "api_ram_max_mb": 148.4,
+        "sys_cpu_avg_pct": 14.9,
+        "sys_ram_pct": 72.7,
+        "loopback_mb": 413.6,
+        "db_container_snapshot": "0.06%|147.6MiB / 7.748GiB",
+        "db_transactions": 15659,
+        "db_rows_fetched": 127250,
+        "db_cache_hit_pct": 100.0,
+        "db_connections_after": 21
+      },
+      "recovery": {
+        "health_status": 200,
+        "health_seconds": 0.104,
+        "stuck_idle_in_transaction": 0
+      }
+    }
+  },
+  "updated_at": "2026-12-11T17:47:25",
+  "environment": {
+    "target": "http://127.0.0.1:8000",
+    "machine": "Apple M1 Pro MacBookPro18,3",
+    "cpu_count": 8,
+    "backend": "uvicorn, 1 worker, FastAPI + PostgreSQL 16 (Docker); API_CONCURRENCY=30 (BUG-003 fix)",
+    "note": "real measurements"
+  }
+}

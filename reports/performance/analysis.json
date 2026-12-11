@@ -1,0 +1,78 @@
+{
+  "source": "reports/performance/summary.json (real runs)",
+  "environment": {
+    "target": "http://127.0.0.1:8000",
+    "machine": "Apple M1 Pro MacBookPro18,3",
+    "cpu_count": 8,
+    "backend": "uvicorn, 1 worker, FastAPI + PostgreSQL 16 (Docker); API_CONCURRENCY=30 (BUG-003 fix)",
+    "note": "real measurements"
+  },
+  "findings_kk": [
+    "k6: 10 → 200 VU кезінде p95 54.52 мс-тан 423.29 мс-қа өзгерді, RPS 27.24 → 343.05.",
+    "Сызықтық масштабталу кезінде 200 VU үшін ≈545 RPS күтілер еді; өлшенгені 343.05 RPS (63 %). Айырма сервер жағындағы кезекті көрсетеді.",
+    "200 VU кезінде API процесінің CPU жүктемесі орташа 110.0 %, максимум 120.3 % (100 % = бір ядро); жүйенің жалпы CPU 43.2 %. Uvicorn бір worker-мен (бір Python процесі, GIL) жұмыс істейді — GIL салдарынан Python коды шамамен бір ядроға шектеледі (100 %-дан асқан бөлігі — psycopg және I/O ағындары), ал қалған ядролар бос: негізгі bottleneck — қосымша серверінің бір процесі.",
+    "PostgreSQL: cache hit 100.0 %, контейнер снапшоты 1.65%|147.6MiB / 7.748GiB — дерекқор bottleneck емес (транзакциялар саны 21027).",
+    "Stress B: 50 VU → p95 89.7 мс, 132.1 RPS, қате 0 %; 100 VU → p95 168.3 мс, 235.5 RPS, қате 0 %; 200 VU → p95 271.1 мс, 359.3 RPS, қате 0 %; 400 VU → p95 1231.7 мс, 338.9 RPS, қате 0 %.",
+    "SLA (p95 < 800 мс, қате < 1 %) сақталған ең жоғары саты: 200 VU; ең нашар саты: 400 VU (p95 1231.7 мс).",
+    "JMeter мен k6 бірдей жолмен (іздеу → қонақүй → қалалар, think time 1 с): 10 VU — p95 k6 54.52 / JMeter 45.0 мс, RPS k6 27.24 / JMeter 27.16; 50 VU — p95 k6 182.86 / JMeter 45.0 мс, RPS k6 110.81 / JMeter 136.65; 100 VU — p95 k6 244.17 / JMeter 28.0 мс, RPS k6 229.64 / JMeter 279.25; 200 VU — p95 k6 423.29 / JMeter 262.0 мс, RPS k6 343.05 / JMeter 348.7.",
+    "Ескерту: JMeter ramp-up қолданады (пайдаланушылар біртіндеп қосылады), k6 constant-vus барлық VU-ды бірден бастайды — бұл бастапқы «соққы» жүктемесін k6-да қаталырақ етеді; JMeter p95-ті бүтін миллисекундпен береді.",
+    "BUG-003 түзетуге дейін k6 100 VU: p95 59999.91 мс, қате 36.296 %, RPS 4.36; түзетуден кейін: p95 244.17 мс, қате 0 %, RPS 229.64.",
+    "200 VU: дейін қате 100 % (RPS 2.39), кейін қате 0 % (RPS 343.05).",
+    "Soak (20 VU, қысқартылған ұзақтық): p95 89.78 мс, қате 0 %, API RAM макс. 148.4 МБ; тест соңындағы recovery тексерісі: {'health_status': 200, 'health_seconds': 0.104, 'stuck_idle_in_transaction': 0}."
+  ],
+  "recommendations_kk": [
+    "Uvicorn/Gunicorn-ды бірнеше worker-мен іске қосу (мыс. CPU ядроларының саны бойынша) — бір процесс CPU-шегін жояды.",
+    "Каталог пен қалалар тізімін кэштеу (Redis немесе in-memory TTL) — оқу сұрауларының көпшілігі өзгермейтін деректер.",
+    "Іздеу сұрауында тек карточкаға қажет өрістерді таңдау (N+1 болдырмау үшін selectinload қолданылған), ORJSON жауап класы.",
+    "Async дерекқор драйвері (psycopg async / SQLAlchemy AsyncSession) — ағындар пулына тәуелділікті азайтады.",
+    "BUG-003 бойынша енгізілген admission control (30 қатар сұрау) мен 503 + Retry-After — шамадан тыс жүктемеде сервис құламай, басқарылатын түрде бас тартады.",
+    "Өндірістік ортада шекті жүктемені анықтау үшін тестті бөлек машинадан (генератор мен сервер бір компьютерде емес) қайталау керек."
+  ],
+  "charts": [
+    "charts/perf_p95_vs_vu.png",
+    "charts/perf_rps_vs_vu.png",
+    "charts/perf_k6_percentiles.png",
+    "charts/perf_resources.png",
+    "charts/perf_stress_stages.png",
+    "charts/perf_spike.png",
+    "charts/perf_bug003_before_after.png"
+  ],
+  "before_after_bug003": [
+    {
+      "vus": 10,
+      "before_p95": 67.74,
+      "after_p95": 54.52,
+      "before_err": 0,
+      "after_err": 0,
+      "before_rps": 26.78,
+      "after_rps": 27.24
+    },
+    {
+      "vus": 50,
+      "before_p95": 159.03,
+      "after_p95": 182.86,
+      "before_err": 0,
+      "after_err": 0,
+      "before_rps": 122.96,
+      "after_rps": 110.81
+    },
+    {
+      "vus": 100,
+      "before_p95": 59999.91,
+      "after_p95": 244.17,
+      "before_err": 36.296,
+      "after_err": 0,
+      "before_rps": 4.36,
+      "after_rps": 229.64
+    },
+    {
+      "vus": 200,
+      "before_p95": 60005.38,
+      "after_p95": 423.29,
+      "before_err": 100,
+      "after_err": 0,
+      "before_rps": 2.39,
+      "after_rps": 343.05
+    }
+  ]
+}

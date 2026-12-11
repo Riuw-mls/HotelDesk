@@ -16,9 +16,7 @@ def review_out(review: Review) -> ReviewOut:
     return out
 
 
-def hotel_card(
-    hotel: Hotel, min_price: Decimal | None = None, available_rooms: int | None = None
-) -> HotelCard:
+def hotel_card(hotel: Hotel, min_price: Decimal | None = None, available_rooms: int | None = None) -> HotelCard:
     card = HotelCard.model_validate(hotel)
     card.city = CityOut.model_validate(hotel.city)
     prices = [r.price_per_night for r in hotel.rooms if r.is_active]
@@ -36,9 +34,7 @@ def hotel_detail(hotel: Hotel, booked: set[int] | None = None) -> HotelDetail:
         out = RoomOut.model_validate(room)
         out.available = None if booked is None else room.id not in booked
         rooms.append(out)
-    reviews = sorted(
-        (r for r in hotel.reviews if r.is_visible), key=lambda r: r.created_at, reverse=True
-    )
+    reviews = sorted((r for r in hotel.reviews if r.is_visible), key=lambda r: r.created_at, reverse=True)
     return HotelDetail(
         **card.model_dump(exclude={"city"}),
         city=card.city,

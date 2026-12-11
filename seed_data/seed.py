@@ -20,11 +20,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
-from sqlalchemy import text  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
-from app.db import SessionLocal  # noqa: E402
-from app.models import (  # noqa: E402
+from app.db import SessionLocal
+from app.models import (
     Amenity,
     AuditLog,
     Booking,
@@ -38,9 +38,9 @@ from app.models import (  # noqa: E402
     RoomType,
     User,
 )
-from app.security import hash_password  # noqa: E402
+from app.security import hash_password
 
-RNG = random.Random(2026)
+RNG = random.Random(2026)  # nosec B311  # deterministic demo data, not used for security
 
 CITIES = [
     # slug, kk, ru, en, region, popular, art
@@ -57,13 +57,27 @@ CITIES = [
 # 4 fictional hotels per city (name, stars, street, base price KZT, breakfast, amenities)
 HOTELS: dict[str, list[tuple[str, int, str, int, bool, list[str]]]] = {
     "astana": [
-        ("Esil Crown Residence", 5, "Mangilik El ave. 18", 62000, True, ["wifi", "parking", "pool", "spa", "gym", "restaurant"]),
+        (
+            "Esil Crown Residence",
+            5,
+            "Mangilik El ave. 18",
+            62000,
+            True,
+            ["wifi", "parking", "pool", "spa", "gym", "restaurant"],
+        ),
         ("Baiterek View Hotel", 4, "Kunayev st. 12", 38000, True, ["wifi", "parking", "gym", "restaurant"]),
         ("Saryarka Business Inn", 3, "Kenesary st. 41", 24000, False, ["wifi", "parking"]),
         ("Nomad Loft Astana", 3, "Turan ave. 37", 21000, False, ["wifi", "ac"]),
     ],
     "almaty": [
-        ("Alatau Peaks Hotel", 5, "Al-Farabi ave. 77", 68000, True, ["wifi", "parking", "pool", "spa", "gym", "restaurant"]),
+        (
+            "Alatau Peaks Hotel",
+            5,
+            "Al-Farabi ave. 77",
+            68000,
+            True,
+            ["wifi", "parking", "pool", "spa", "gym", "restaurant"],
+        ),
         ("Kok-Tobe Garden Suites", 4, "Dostyk ave. 104", 41000, True, ["wifi", "parking", "restaurant", "ac"]),
         ("Medeu Mountain Lodge", 4, "Gornaya st. 550", 45000, True, ["wifi", "parking", "spa", "pet_friendly"]),
         ("Arbat Boutique Rooms", 3, "Zhibek Zholy st. 50", 23000, False, ["wifi"]),
@@ -75,13 +89,27 @@ HOTELS: dict[str, list[tuple[str, int, str, int, bool, list[str]]]] = {
         ("Al-Farabi Square Inn", 3, "Al-Farabi sq. 3", 18000, False, ["wifi"]),
     ],
     "aktau": [
-        ("Caspian Pearl Resort", 5, "14th microdistrict, 1", 64000, True, ["wifi", "parking", "pool", "spa", "restaurant", "kids_club"]),
+        (
+            "Caspian Pearl Resort",
+            5,
+            "14th microdistrict, 1",
+            64000,
+            True,
+            ["wifi", "parking", "pool", "spa", "restaurant", "kids_club"],
+        ),
         ("Mangystau Bay Hotel", 4, "11th microdistrict, 32", 36000, True, ["wifi", "parking", "pool"]),
         ("Seaside Breeze Aktau", 3, "9th microdistrict, 4", 22000, False, ["wifi", "ac"]),
         ("Desert Rose Guest House", 2, "3rd microdistrict, 18", 14000, True, ["wifi", "parking"]),
     ],
     "turkestan": [
-        ("Yasawi Heritage Hotel", 5, "Tauke Khan ave. 2", 55000, True, ["wifi", "parking", "pool", "restaurant", "spa"]),
+        (
+            "Yasawi Heritage Hotel",
+            5,
+            "Tauke Khan ave. 2",
+            55000,
+            True,
+            ["wifi", "parking", "pool", "restaurant", "spa"],
+        ),
         ("Silk Road Caravanserai", 4, "Esim Khan st. 8", 33000, True, ["wifi", "parking", "restaurant"]),
         ("Turan Oasis Inn", 3, "Bekzat Sattarkhanov ave. 21", 20000, True, ["wifi", "ac"]),
         ("Old City Courtyard", 2, "Kozhanov st. 5", 13000, False, ["wifi"]),
@@ -99,8 +127,22 @@ HOTELS: dict[str, list[tuple[str, int, str, int, bool, list[str]]]] = {
         ("Northern Light Hostel", 2, "Akan Seri st. 11", 9000, False, ["wifi"]),
     ],
     "burabay": [
-        ("Burabay Pine Resort", 5, "Shchuchinsk–Burabay road, 7 km", 72000, True, ["wifi", "parking", "pool", "spa", "restaurant", "kids_club"]),
-        ("Okzhetpes Eco Lodge", 4, "Kenesary st. 22, Burabay", 43000, True, ["wifi", "parking", "pet_friendly", "restaurant"]),
+        (
+            "Burabay Pine Resort",
+            5,
+            "Shchuchinsk–Burabay road, 7 km",
+            72000,
+            True,
+            ["wifi", "parking", "pool", "spa", "restaurant", "kids_club"],
+        ),
+        (
+            "Okzhetpes Eco Lodge",
+            4,
+            "Kenesary st. 22, Burabay",
+            43000,
+            True,
+            ["wifi", "parking", "pet_friendly", "restaurant"],
+        ),
         ("Zhumbaktas Lake Cottages", 4, "Lakeside, Burabay", 39000, False, ["wifi", "parking", "pool"]),
         ("Borovoe Family Camp", 3, "Kurortnaya st. 4, Burabay", 21000, True, ["wifi", "parking", "kids_club"]),
     ],
@@ -147,23 +189,47 @@ REVIEW_TEXTS = [
     "Көрінісі керемет, таңғы ас жақсы.",
 ]
 
-FIRST = ["Айгерім", "Нұрлан", "Дана", "Ерлан", "Алия", "Тимур", "Камила", "Арман", "Жанар", "Олжас",
-         "Madina", "Daniyar", "Svetlana", "Ruslan", "Asel", "Bekzat", "Ainur", "Marat", "Gulnara", "Sanzhar"]
+FIRST = [
+    "Айгерім",
+    "Нұрлан",
+    "Дана",
+    "Ерлан",
+    "Алия",
+    "Тимур",
+    "Камила",
+    "Арман",
+    "Жанар",
+    "Олжас",
+    "Madina",
+    "Daniyar",
+    "Svetlana",
+    "Ruslan",
+    "Asel",
+    "Bekzat",
+    "Ainur",
+    "Marat",
+    "Gulnara",
+    "Sanzhar",
+]
 LAST = ["Сәрсенова", "Ахметов", "Құрманова", "Жұмабаев", "Omarova", "Ivanov", "Tulegenova", "Seitkali"]
 
 
 def reset(db: Session) -> None:
-    db.execute(text(
-        "TRUNCATE audit_logs, payments, reviews, favorites, bookings, promo_codes, rooms, "
-        "hotel_amenities, hotels, amenities, room_types, cities, users, roles RESTART IDENTITY CASCADE"
-    ))
+    db.execute(
+        text(
+            "TRUNCATE audit_logs, payments, reviews, favorites, bookings, promo_codes, rooms, "
+            "hotel_amenities, hotels, amenities, room_types, cities, users, roles RESTART IDENTITY CASCADE"
+        )
+    )
     db.commit()
 
 
 def seed(db: Session) -> dict[str, int]:
     today = date.today()
-    roles = {name: Role(name=name, description=desc) for name, desc in [
-        ("user", "Registered customer"), ("admin", "Administrator")]}
+    roles = {
+        name: Role(name=name, description=desc)
+        for name, desc in [("user", "Registered customer"), ("admin", "Administrator")]
+    }
     db.add_all(roles.values())
 
     amenities = {c: Amenity(code=c, name_kk=kk, name_ru=ru, name_en=en) for c, kk, ru, en in AMENITIES}
@@ -173,20 +239,44 @@ def seed(db: Session) -> dict[str, int]:
     db.flush()
 
     user_hash = hash_password("QonaqUser2026!")
-    admin = User(email="admin@qonaqhub.kz", full_name="QonaqHub Admin", password_hash=hash_password("QonaqAdmin2026!"),
-                 role_id=roles["admin"].id, email_verified=True, preferred_language="kk")
-    aigerim = User(email="aigerim@qonaqhub.kz", full_name="Айгерім Сәрсенова", phone="+7 701 000 00 01",
-                   password_hash=user_hash, role_id=roles["user"].id, email_verified=True)
+    admin = User(
+        email="admin@qonaqhub.kz",
+        full_name="QonaqHub Admin",
+        password_hash=hash_password("QonaqAdmin2026!"),
+        role_id=roles["admin"].id,
+        email_verified=True,
+        preferred_language="kk",
+    )
+    aigerim = User(
+        email="aigerim@qonaqhub.kz",
+        full_name="Айгерім Сәрсенова",
+        phone="+7 701 000 00 01",
+        password_hash=user_hash,
+        role_id=roles["user"].id,
+        email_verified=True,
+    )
     db.add_all([admin, aigerim])
     guests = []
     for i in range(40):
         name = f"{FIRST[i % len(FIRST)]} {LAST[i % len(LAST)]}"
-        guests.append(User(email=f"guest{i + 1:02d}@demo.qonaqhub.kz", full_name=name, password_hash=user_hash,
-                           role_id=roles["user"].id, email_verified=True))
+        guests.append(
+            User(
+                email=f"guest{i + 1:02d}@demo.qonaqhub.kz",
+                full_name=name,
+                password_hash=user_hash,
+                role_id=roles["user"].id,
+                email_verified=True,
+            )
+        )
     load_hash = hash_password("LoadTest2026!")
     for i in range(50):
-        guests_lt = User(email=f"loadtest{i + 1:02d}@qonaqhub.kz", full_name=f"Load Test {i + 1:02d}",
-                         password_hash=load_hash, role_id=roles["user"].id, email_verified=True)
+        guests_lt = User(
+            email=f"loadtest{i + 1:02d}@qonaqhub.kz",
+            full_name=f"Load Test {i + 1:02d}",
+            password_hash=load_hash,
+            role_id=roles["user"].id,
+            email_verified=True,
+        )
         db.add(guests_lt)
     db.add_all(guests)
     db.flush()
@@ -198,9 +288,15 @@ def seed(db: Session) -> dict[str, int]:
         db.flush()
         for idx, (name, stars, street, base, breakfast, am) in enumerate(HOTELS[slug]):
             hotel = Hotel(
-                city_id=city.id, name=name, slug=name.lower().replace(" ", "-").replace("'", "").replace("–", "-"),
-                stars=stars, address=f"{street}, {en}", breakfast_included=breakfast, art_style=art,
-                is_featured=idx == 0 or (stars >= 4 and idx == 2), popularity=RNG.randint(40, 980),
+                city_id=city.id,
+                name=name,
+                slug=name.lower().replace(" ", "-").replace("'", "").replace("–", "-"),
+                stars=stars,
+                address=f"{street}, {en}",
+                breakfast_included=breakfast,
+                art_style=art,
+                is_featured=idx == 0 or (stars >= 4 and idx == 2),
+                popularity=RNG.randint(40, 980),
                 description_kk=DESC["kk"].format(name=name, city=kk, stars=stars),
                 description_ru=DESC["ru"].format(name=name, city=ru, stars=stars),
                 description_en=DESC["en"].format(name=name, city=en, stars=stars),
@@ -213,29 +309,71 @@ def seed(db: Session) -> dict[str, int]:
                 _, _, _, _, cap, mult, size = next(t for t in ROOM_TYPES if t[0] == code)
                 for _ in range(2 if code in ("standard", "deluxe") else 1):
                     number += 1
-                    hotel.rooms.append(Room(
-                        room_type_id=room_types[code].id, number=str(number), capacity=cap,
-                        price_per_night=(Decimal(base) * mult).quantize(Decimal("1")), size_m2=size,
-                        bed="twin" if code == "family" else "king" if code == "suite" else "double"))
+                    hotel.rooms.append(
+                        Room(
+                            room_type_id=room_types[code].id,
+                            number=str(number),
+                            capacity=cap,
+                            price_per_night=(Decimal(base) * mult).quantize(Decimal("1")),
+                            size_m2=size,
+                            bed="twin" if code == "family" else "king" if code == "suite" else "double",
+                        )
+                    )
             db.add(hotel)
             hotels.append(hotel)
     db.flush()
 
-    db.add_all([
-        PromoCode(code="QONAQ10", discount_percent=10, min_nights=1, valid_from=today - timedelta(days=30),
-                  valid_to=today + timedelta(days=365), title_kk="Алғашқы брондауға −10%",
-                  title_ru="−10% на первое бронирование", title_en="−10% on your first booking"),
-        PromoCode(code="NAURYZ15", discount_percent=15, min_nights=3, valid_from=today - timedelta(days=10),
-                  valid_to=today + timedelta(days=200), title_kk="Наурыз: 3+ түнге −15%",
-                  title_ru="Наурыз: −15% от 3 ночей", title_en="Nauryz: −15% for 3+ nights"),
-        PromoCode(code="BURABAY20", discount_percent=20, min_nights=5, valid_from=today - timedelta(days=5),
-                  valid_to=today + timedelta(days=120), title_kk="Бурабай: 5+ түнге −20%",
-                  title_ru="Бурабай: −20% от 5 ночей", title_en="Burabay: −20% for 5+ nights"),
-        PromoCode(code="EXPIRED5", discount_percent=5, min_nights=1, valid_from=today - timedelta(days=90),
-                  valid_to=today - timedelta(days=1), title_en="Expired demo code"),
-        PromoCode(code="DISABLED7", discount_percent=7, min_nights=1, valid_from=today - timedelta(days=90),
-                  valid_to=today + timedelta(days=90), is_active=False, title_en="Inactive demo code"),
-    ])
+    db.add_all(
+        [
+            PromoCode(
+                code="QONAQ10",
+                discount_percent=10,
+                min_nights=1,
+                valid_from=today - timedelta(days=30),
+                valid_to=today + timedelta(days=365),
+                title_kk="Алғашқы брондауға −10%",
+                title_ru="−10% на первое бронирование",
+                title_en="−10% on your first booking",
+            ),
+            PromoCode(
+                code="NAURYZ15",
+                discount_percent=15,
+                min_nights=3,
+                valid_from=today - timedelta(days=10),
+                valid_to=today + timedelta(days=200),
+                title_kk="Наурыз: 3+ түнге −15%",
+                title_ru="Наурыз: −15% от 3 ночей",
+                title_en="Nauryz: −15% for 3+ nights",
+            ),
+            PromoCode(
+                code="BURABAY20",
+                discount_percent=20,
+                min_nights=5,
+                valid_from=today - timedelta(days=5),
+                valid_to=today + timedelta(days=120),
+                title_kk="Бурабай: 5+ түнге −20%",
+                title_ru="Бурабай: −20% от 5 ночей",
+                title_en="Burabay: −20% for 5+ nights",
+            ),
+            PromoCode(
+                code="EXPIRED5",
+                discount_percent=5,
+                min_nights=1,
+                valid_from=today - timedelta(days=90),
+                valid_to=today - timedelta(days=1),
+                title_en="Expired demo code",
+            ),
+            PromoCode(
+                code="DISABLED7",
+                discount_percent=7,
+                min_nights=1,
+                valid_from=today - timedelta(days=90),
+                valid_to=today + timedelta(days=90),
+                is_active=False,
+                title_en="Inactive demo code",
+            ),
+        ]
+    )
 
     # --- demo bookings: 12 months of history + upcoming, no overlaps per room ---
     occupied: dict[int, list[tuple[date, date]]] = {}
@@ -263,19 +401,42 @@ def seed(db: Session) -> dict[str, int]:
         disc = (base * pct / 100).quantize(Decimal("0.01"))
         hotel = next(h for h in hotels if h.id == room.hotel_id)
         booking = Booking(
-            reference=f"QH-D{bookings + 1:05d}", user_id=user.id, room_id=room.id, hotel_id=room.hotel_id,
-            check_in=ci, check_out=co, guests=min(room.capacity, RNG.randint(1, 3)), nights=nights,
-            base_amount=base, discount_percent=pct, discount_amount=disc, total_amount=base - disc, status=status,
+            reference=f"QH-D{bookings + 1:05d}",
+            user_id=user.id,
+            room_id=room.id,
+            hotel_id=room.hotel_id,
+            check_in=ci,
+            check_out=co,
+            guests=min(room.capacity, RNG.randint(1, 3)),
+            nights=nights,
+            base_amount=base,
+            discount_percent=pct,
+            discount_amount=disc,
+            total_amount=base - disc,
+            status=status,
         )
         db.add(booking)
         db.flush()
         if status in ("confirmed", "checked_in", "completed"):
-            db.add(Payment(booking_id=booking.id, amount=booking.total_amount, method="test_mode",
-                           status="succeeded", transaction_ref=f"TEST-SEED-{booking.id:06d}"))
+            db.add(
+                Payment(
+                    booking_id=booking.id,
+                    amount=booking.total_amount,
+                    method="test_mode",
+                    status="succeeded",
+                    transaction_ref=f"TEST-SEED-{booking.id:06d}",
+                )
+            )
         if status == "completed" and user.id not in reviewers.setdefault(hotel.id, set()) and RNG.random() < 0.7:
             reviewers[hotel.id].add(user.id)
-            db.add(Review(hotel_id=hotel.id, user_id=user.id, rating=RNG.choice([6, 7, 8, 8, 9, 9, 9, 10]),
-                          comment=RNG.choice(REVIEW_TEXTS)))
+            db.add(
+                Review(
+                    hotel_id=hotel.id,
+                    user_id=user.id,
+                    rating=RNG.choice([6, 7, 8, 8, 9, 9, 9, 10]),
+                    comment=RNG.choice(REVIEW_TEXTS),
+                )
+            )
         bookings += 1
     db.flush()
 

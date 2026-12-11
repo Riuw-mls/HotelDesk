@@ -1,0 +1,71 @@
+BUG-003 evidence — collected 2026-12-11 17:18:49
+
+## curl /api/health after stress (5 s timeout)
+http=000 time=5.008186s
+
+## pg_stat_activity (qonaqhub)
+        state        | wait_event_type | wait_event | count |     longest      
+---------------------+-----------------+------------+-------+------------------
+ active              |                 |            |     1 | -00:00:00.000001
+ idle in transaction | Client          | ClientRead |    40 | 00:01:43.163978
+(2 rows)
+
+## backend log: count of pool timeouts
+418
+
+## last traceback
+Traceback (most recent call last):
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/backend/app/main.py", line 73, in observe
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/farizamels/Desktop/QonaqHub_Exam/.venv/lib/python3.15/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+
+## k6 per-run results (summary.json at the time)
+k6_load_10       vus=  10 p95=    67.74 ms err=      0% rps=26.78
+k6_load_50       vus=  50 p95=   159.03 ms err=      0% rps=122.96
+k6_load_100      vus= 100 p95= 59999.91 ms err= 36.296% rps=4.36
+k6_load_200      vus= 200 p95= 60005.38 ms err=    100% rps=2.39
+jmeter_load_10   vus=  10 p95=     46.0 ms err=    0.0% rps=27.13
+jmeter_load_50   vus=  50 p95=     66.0 ms err=    0.0% rps=133.0
+jmeter_load_100  vus= 100 p95=     50.0 ms err=    0.0% rps=274.06
+jmeter_load_200  vus= 200 p95=    402.0 ms err=    0.0% rps=314.35
+locust_load_10   vus=  10 p95=     36.0 ms err=    0.0% rps=5.97
+locust_load_50   vus=  50 p95=     42.0 ms err=    0.0% rps=30.32
+k6_load2min_50   vus=  50 p95=   150.26 ms err=      0% rps=127.0
+k6_stress        vus= 400 p95=   362.89 ms err=  2.565% rps=83.44

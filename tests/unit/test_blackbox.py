@@ -69,8 +69,13 @@ def test_decision_table(rule: str, nights: int, promo: PromoRule | None, expecte
 
 
 # ---------- State Transition Testing (full 5x5 matrix) --------------------
-VALID = {("pending", "confirmed"), ("pending", "cancelled"), ("confirmed", "checked_in"),
-         ("confirmed", "cancelled"), ("checked_in", "completed")}
+VALID = {
+    ("pending", "confirmed"),
+    ("pending", "cancelled"),
+    ("confirmed", "checked_in"),
+    ("confirmed", "cancelled"),
+    ("checked_in", "completed"),
+}
 ALL = [(a.value, b.value) for a in BookingStatus for b in BookingStatus]
 
 

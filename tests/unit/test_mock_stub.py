@@ -43,7 +43,15 @@ def test_quote_with_stubbed_promo_lookup() -> None:
     """Stub: find_promo returns a canned answer, no database needed."""
     room = SimpleNamespace(price_per_night=Decimal("20000"), capacity=2)
     with patch.object(booking_service, "find_promo", return_value=None) as stub:
-        q = booking_service.quote(MagicMock(), room, date(2027, 5, 1), date(2027, 5, 3), 2, None, date(2027, 4, 1))  # type: ignore[arg-type]
+        q = booking_service.quote(
+            MagicMock(),
+            room,  # type: ignore[arg-type]
+            check_in=date(2027, 5, 1),
+            check_out=date(2027, 5, 3),
+            guests=2,
+            promo_code=None,
+            today=date(2027, 4, 1),
+        )
     stub.assert_called_once()
     assert q.total_amount == Decimal("40000.00")
 

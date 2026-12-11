@@ -44,10 +44,23 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "PL", "RUF", "N"]
 ignore = ["PLR2004", "RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106", "PLR0913", "S311"]
-"seed_data/**" = ["S105", "S106", "S311", "PLR0915", "E501"]
-"backend/app/routers/**" = ["B008", "PLR0913"]
+# tests: asserts are the test oracle; local imports keep fixtures lazy (DB url must be set first)
+"tests/**" = ["S101", "S105", "S106", "PLR0913", "S311", "PLC0415"]
+"seed_data/**" = ["S105", "S106", "S311", "PLR0912", "PLR0915", "E501"]
 "performance/**" = ["S311"]
+# Justified exceptions (see documentation/Practice_08):
+# * routers: FastAPI declares query parameters as function arguments, so long signatures are the framework's API.
+"backend/app/routers/**/*.py" = ["B008", "PLR0913", "PLR0917"]
+# * services: every argument is keyword-only (enforced by PLR0917), the count reflects the booking domain.
+"backend/app/services/**" = ["PLR0913"]
+"backend/app/audit.py" = ["PLR0913"]
+# * tooling/report scripts run fixed, whitelisted local commands (no user input) and parse our own JUnit XML.
+"{RUN_ALL_TESTS.py,ci_local.py,security/*.py,performance/*.py,postman/*.py,documentation/*.py,tests/regression/run_*.py,qa_center/server/*.py,debugging/*.py}" = ["S603", "S607", "S314", "PLR0912", "PLR0915", "C901"]
+# * Kazakh content modules: long natural-language string literals must not be split mid-sentence.
+# * report/diagram generators and QA tooling scripts: sys.path bootstrapping before imports, small table-building
+#   lambdas and many layout parameters for matplotlib/docx are idiomatic there; they are not shipped product code.
+"{documentation/*.py,postman/*.py,performance/*.py,security/*.py,qa_center/server/*.py,ci_local.py,RUN_ALL_TESTS.py}" = ["E402", "E731", "PLW0108", "PLC0415", "PLR0913", "PLR0917", "N806", "RUF005", "S310"]
+"{qa_center/content/*.py,documentation/task_details_kk.py,documentation/build_docs.py,documentation/build_excel.py,postman/build_collections.py,performance/analyze_performance.py,documentation/build_diagrams.py,documentation/build_charts.py,postman/*.py,security/run_zap.py,performance/run_performance.py}" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -61,6 +74,10 @@ plugins = ["pydantic.mypy"]
 init-hook = "import sys; sys.path.insert(0, 'backend')"
 disable = ["missing-module-docstring", "missing-class-docstring", "missing-function-docstring", "too-few-public-methods", "too-many-arguments", "too-many-positional-arguments", "too-many-locals", "duplicate-code"]
 max-line-length = 120
+# Settings/price dataclasses are flat value objects; 12 fields is the reviewed upper bound.
+max-attributes = 12
+# SQLAlchemy convention name for the session factory.
+good-names = ["SessionLocal", "i", "j", "k", "db", "_"]
 
 [tool.bandit]
 exclude_dirs = ["tests", "debugging/buggy", ".venv", "frontend"]

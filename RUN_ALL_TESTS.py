@@ -34,22 +34,42 @@ SUITES = ["unit", "integration", "system", "acceptance", "api", "security", "reg
 def parse_junit(path: Path) -> dict[str, float | int]:
     root = ET.parse(path).getroot()
     suite = root if root.tag == "testsuite" else root.find("testsuite")
-    assert suite is not None
+    if suite is None:
+        raise ValueError(f"no <testsuite> in {path}")
     tests, failures = int(suite.get("tests", 0)), int(suite.get("failures", 0))
     errors, skipped = int(suite.get("errors", 0)), int(suite.get("skipped", 0))
-    return {"total": tests, "passed": tests - failures - errors - skipped, "failed": failures + errors,
-            "skipped": skipped, "time_s": round(float(suite.get("time", 0)), 2)}
+    return {
+        "total": tests,
+        "passed": tests - failures - errors - skipped,
+        "failed": failures + errors,
+        "skipped": skipped,
+        "time_s": round(float(suite.get("time", 0)), 2),
+    }
 
 
 def run(name: str, args: list[str], coverage: bool) -> dict[str, float | int]:
     out = REPORTS / "pytest"
     out.mkdir(parents=True, exist_ok=True)
-    cmd = [str(PY), "-m", "pytest", *args, f"--junitxml={out / name}.xml", f"--html={out / name}.html",
-           "--self-contained-html", "-q", "--timeout=300"]
+    cmd = [
+        str(PY),
+        "-m",
+        "pytest",
+        *args,
+        f"--junitxml={out / name}.xml",
+        f"--html={out / name}.html",
+        "--self-contained-html",
+        "-q",
+        "--timeout=300",
+    ]
     if coverage:
-        cmd += ["--cov=backend/app", "--cov-branch", f"--cov-report=html:{REPORTS / 'coverage' / 'html'}",
-                f"--cov-report=json:{REPORTS / 'coverage' / 'coverage.json'}", f"--cov-report=xml:{REPORTS / 'coverage' / 'coverage.xml'}",
-                "--cov-report=term"]
+        cmd += [
+            "--cov=backend/app",
+            "--cov-branch",
+            f"--cov-report=html:{REPORTS / 'coverage' / 'html'}",
+            f"--cov-report=json:{REPORTS / 'coverage' / 'coverage.json'}",
+            f"--cov-report=xml:{REPORTS / 'coverage' / 'coverage.xml'}",
+            "--cov-report=term",
+        ]
     print("$", " ".join(cmd), flush=True)
     code = subprocess.call(cmd, cwd=ROOT)
     result = parse_junit(out / f"{name}.xml")
@@ -70,14 +90,22 @@ def main() -> int:
             results[suite] = run(suite, [f"tests/{suite}"], coverage=False)
         if chosen == SUITES:
             results["all_with_coverage"] = run("all", ["tests"], coverage=True)
-    summary = {"generated_at": datetime.now().isoformat(timespec="seconds"), "duration_s": round(time.time() - started, 1),
-               "python": sys.version.split()[0], "suites": results}
+    summary = {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "duration_s": round(time.time() - started, 1),
+        "python": sys.version.split()[0],
+        "suites": results,
+    }
     cov_file = REPORTS / "coverage" / "coverage.json"
     if "all_with_coverage" in results and cov_file.exists():
         cov = json.loads(cov_file.read_text())
         summary["coverage_percent"] = round(cov["totals"]["percent_covered"], 2)
-        summary["coverage_by_file"] = {k.replace("backend/", ""): round(v["summary"]["percent_covered"], 1) for k, v in cov["files"].items()}
-    target = REPORTS / ("test_results.json" if "--marker" not in argv else f"marker_{argv[argv.index('--marker') + 1]}.json")
+        summary["coverage_by_file"] = {
+            k.replace("backend/", ""): round(v["summary"]["percent_covered"], 1) for k, v in cov["files"].items()
+        }
+    target = REPORTS / (
+        "test_results.json" if "--marker" not in argv else f"marker_{argv[argv.index('--marker') + 1]}.json"
+    )
     if target.name == "test_results.json" and target.exists() and len(results) < len(SUITES):
         prev = json.loads(target.read_text())
         prev["suites"].update(results)

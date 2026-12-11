@@ -39,23 +39,20 @@ class Settings:
     )
     jwt_secret: str = field(default_factory=lambda: os.getenv("JWT_SECRET", ""))
     jwt_algorithm: str = "HS256"
-    jwt_expire_minutes: int = field(
-        default_factory=lambda: int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
-    )
-    password_hash_iterations: int = field(
-        default_factory=lambda: int(os.getenv("PASSWORD_HASH_ITERATIONS", "600000"))
-    )
+    jwt_expire_minutes: int = field(default_factory=lambda: int(os.getenv("JWT_EXPIRE_MINUTES", "60")))
+    password_hash_iterations: int = field(default_factory=lambda: int(os.getenv("PASSWORD_HASH_ITERATIONS", "600000")))
     cors_origins: list[str] = field(
-        default_factory=lambda: _csv(
-            os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:5174")
-        )
+        default_factory=lambda: _csv(os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:5174"))
     )
     demo_return_verification_token: bool = field(
-        default_factory=lambda: os.getenv("DEMO_RETURN_VERIFICATION_TOKEN", "true").lower()
-        == "true"
+        default_factory=lambda: os.getenv("DEMO_RETURN_VERIFICATION_TOKEN", "true").lower() == "true"
     )
     max_login_failures: int = 5
     login_lock_seconds: int = 300
+    # BUG-003: max API requests processed at the same time; must stay below the DB pool (20 + 20 overflow)
+    # and the worker-thread limit (40) so that a request never waits for a connection while holding one.
+    api_concurrency: int = field(default_factory=lambda: int(os.getenv("API_CONCURRENCY", "30")))
+    api_queue_timeout_seconds: float = 10.0
 
 
 settings = Settings()

@@ -43,7 +43,7 @@ def _slugify(name: str) -> str:
 
 # ------------------------------------------------------------- statistics ---
 @router.get("/stats")
-def stats(admin: AdminUser, db: DbSession) -> dict[str, object]:
+def stats(_admin: AdminUser, db: DbSession) -> dict[str, object]:
     by_status = dict(db.execute(select(Booking.status, func.count()).group_by(Booking.status)).all())
     revenue = db.scalar(
         select(func.coalesce(func.sum(Booking.total_amount), 0)).where(
@@ -63,7 +63,7 @@ def stats(admin: AdminUser, db: DbSession) -> dict[str, object]:
 
 
 @router.get("/revenue")
-def revenue_by_month(admin: AdminUser, db: DbSession) -> list[dict[str, object]]:
+def revenue_by_month(_admin: AdminUser, db: DbSession) -> list[dict[str, object]]:
     month = func.to_char(Booking.check_in, "YYYY-MM")
     rows = db.execute(
         select(month, func.sum(Booking.total_amount), func.count(Booking.id))
@@ -75,16 +75,21 @@ def revenue_by_month(admin: AdminUser, db: DbSession) -> list[dict[str, object]]
 
 
 @router.get("/occupancy")
-def occupancy(admin: AdminUser, db: DbSession, days: Annotated[int, Query(ge=7, le=90)] = 30) -> list[dict[str, object]]:
+def occupancy(
+    _admin: AdminUser, db: DbSession, days: Annotated[int, Query(ge=7, le=90)] = 30
+) -> list[dict[str, object]]:
     """Occupancy per city for the next N days = booked room-nights / available room-nights."""
     start, end = date.today(), date.today() + timedelta(days=days)
     result = []
     for city in db.scalars(select(City).order_by(City.id)):
-        room_count = db.scalar(
-            select(func.count(Room.id)).join(Hotel).where(Hotel.city_id == city.id, Room.is_active.is_(True))
-        ) or 0
+        room_count = (
+            db.scalar(select(func.count(Room.id)).join(Hotel).where(Hotel.city_id == city.id, Room.is_active.is_(True)))
+            or 0
+        )
         bookings = db.scalars(
-            select(Booking).join(Hotel).where(
+            select(Booking)
+            .join(Hotel)
+            .where(
                 Hotel.city_id == city.id,
                 Booking.status.in_(booking_service.ACTIVE),
                 Booking.check_in < end,
@@ -93,16 +98,21 @@ def occupancy(admin: AdminUser, db: DbSession, days: Annotated[int, Query(ge=7, 
         )
         nights = sum((min(b.check_out, end) - max(b.check_in, start)).days for b in bookings)
         capacity = room_count * days
-        result.append({
-            "city": city.name_kk, "city_en": city.name_en, "rooms": room_count,
-            "booked_nights": nights, "occupancy_percent": round(100 * nights / capacity, 1) if capacity else 0,
-        })
+        result.append(
+            {
+                "city": city.name_kk,
+                "city_en": city.name_en,
+                "rooms": room_count,
+                "booked_nights": nights,
+                "occupancy_percent": round(100 * nights / capacity, 1) if capacity else 0,
+            }
+        )
     return result
 
 
 # ----------------------------------------------------------------- hotels ---
 @router.get("/hotels", response_model=list[HotelCard])
-def list_hotels(admin: AdminUser, db: DbSession) -> list[HotelCard]:
+def list_hotels(_admin: AdminUser, db: DbSession) -> list[HotelCard]:
     return [hotel_card(h) for h in db.scalars(select(Hotel).order_by(Hotel.id))]
 
 
@@ -133,8 +143,15 @@ def patch_hotel(hotel_id: int, payload: HotelPatch, admin: AdminUser, db: DbSess
     changes = payload.model_dump(exclude_unset=True)
     for key, value in changes.items():
         setattr(hotel, key, value)
-    audit(db, "admin.hotel.update", user_id=admin.id, entity="hotel", entity_id=hotel_id,
-          details={k: str(v) for k, v in changes.items()}, request=request)
+    audit(
+        db,
+        "admin.hotel.update",
+        user_id=admin.id,
+        entity="hotel",
+        entity_id=hotel_id,
+        details={k: str(v) for k, v in changes.items()},
+        request=request,
+    )
     db.commit()
     db.refresh(hotel)
     return hotel_card(hotel)
@@ -199,7 +216,7 @@ def delete_room(room_id: int, admin: AdminUser, db: DbSession, request: Request)
 
 # ------------------------------------------------------------------ users ---
 @router.get("/users", response_model=list[UserOut])
-def list_users(admin: AdminUser, db: DbSession) -> list[UserOut]:
+def list_users(_admin: AdminUser, db: DbSession) -> list[UserOut]:
     return [user_out(u) for u in db.scalars(select(User).order_by(User.id))]
 
 
@@ -212,12 +229,20 @@ def patch_user(user_id: int, payload: UserAdminPatch, admin: AdminUser, db: DbSe
         raise HTTPException(409, "Administrators cannot change their own role or status")
     if payload.role is not None:
         role = db.scalar(select(Role).where(Role.name == payload.role))
-        assert role is not None
+        if role is None:  # roles are seeded by migrations; guard instead of assert (Bandit B101)
+            raise HTTPException(422, "Unknown role")
         user.role_id = role.id
     if payload.is_active is not None:
         user.is_active = payload.is_active
-    audit(db, "admin.user.update", user_id=admin.id, entity="user", entity_id=user_id,
-          details=payload.model_dump(exclude_unset=True), request=request)
+    audit(
+        db,
+        "admin.user.update",
+        user_id=admin.id,
+        entity="user",
+        entity_id=user_id,
+        details=payload.model_dump(exclude_unset=True),
+        request=request,
+    )
     db.commit()
     db.refresh(user)
     return user_out(user)
@@ -226,7 +251,8 @@ def patch_user(user_id: int, payload: UserAdminPatch, admin: AdminUser, db: DbSe
 # --------------------------------------------------------------- bookings ---
 @router.get("/bookings", response_model=list[BookingOut])
 def list_bookings(
-    admin: AdminUser, db: DbSession,
+    _admin: AdminUser,
+    db: DbSession,
     status_filter: Annotated[str | None, Query(alias="status")] = None,
     limit: Annotated[int, Query(ge=1, le=500)] = 200,
 ) -> list[BookingOut]:
@@ -247,8 +273,15 @@ def set_status(booking_id: int, payload: StatusUpdate, admin: AdminUser, db: DbS
     except InvalidTransitionError as err:
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, str(err)) from err
-    audit(db, "admin.booking.status", user_id=admin.id, entity="booking", entity_id=booking_id,
-          details={"from": old, "to": payload.status}, request=request)
+    audit(
+        db,
+        "admin.booking.status",
+        user_id=admin.id,
+        entity="booking",
+        entity_id=booking_id,
+        details={"from": old, "to": payload.status},
+        request=request,
+    )
     db.commit()
     db.refresh(booking)
     return booking_out(booking)
@@ -256,7 +289,7 @@ def set_status(booking_id: int, payload: StatusUpdate, admin: AdminUser, db: DbS
 
 # ---------------------------------------------------------------- reviews ---
 @router.get("/reviews", response_model=list[ReviewOut])
-def list_reviews(admin: AdminUser, db: DbSession) -> list[ReviewOut]:
+def list_reviews(_admin: AdminUser, db: DbSession) -> list[ReviewOut]:
     return [review_out(r) for r in db.scalars(select(Review).order_by(Review.created_at.desc()).limit(300))]
 
 
@@ -275,7 +308,8 @@ def delete_review(review_id: int, admin: AdminUser, db: DbSession, request: Requ
 
 @router.get("/audit-logs", response_model=list[AuditOut])
 def audit_logs(
-    admin: AdminUser, db: DbSession,
+    _admin: AdminUser,
+    db: DbSession,
     action: Annotated[str | None, Query(max_length=60)] = None,
     limit: Annotated[int, Query(ge=1, le=500)] = 100,
 ) -> list[AuditLog]:
@@ -286,6 +320,6 @@ def audit_logs(
 
 
 @router.get("/revenue-summary")
-def revenue_summary(admin: AdminUser, db: DbSession) -> dict[str, Decimal]:
+def revenue_summary(_admin: AdminUser, db: DbSession) -> dict[str, Decimal]:
     total = db.scalar(select(func.coalesce(func.sum(Booking.total_amount), 0)).where(Booking.status == "completed"))
     return {"completed_revenue": Decimal(total or 0)}

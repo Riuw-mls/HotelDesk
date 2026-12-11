@@ -1,0 +1,33 @@
+{
+  "label": "before",
+  "executed_at": "2026-12-11T17:19:39",
+  "health_before": {
+    "status": 200,
+    "seconds": 0.004
+  },
+  "k6_100vu_20s": {
+    "requests": 300,
+    "rps": 9.4,
+    "p95_ms": 30484.9,
+    "error_pct": 13.33
+  },
+  "after_load": {
+    "health": {
+      "status": 200,
+      "seconds": 0.013
+    },
+    "pg_sessions": [
+      "idle ClientRead x20"
+    ]
+  },
+  "after_35s_idle": {
+    "health": {
+      "status": 200,
+      "seconds": 0.019
+    },
+    "pg_sessions": [
+      "idle ClientRead x20"
+    ]
+  },
+  "pool_timeouts_in_log": 40
+}

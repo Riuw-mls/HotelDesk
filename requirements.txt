@@ -1,0 +1,13 @@
+# Runtime dependencies of the QonaqHub backend
+fastapi==0.166.0
+uvicorn==0.56.0
+SQLAlchemy==2.1.10
+alembic==1.20.1
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pydantic==2.14.4
+email-validator==2.4.0
+PyJWT==2.15.1
+python-multipart==0.0.34
+fpdf2==2.9.0
+prometheus_client==0.26.0

@@ -150,5 +150,7 @@ def test_no_promo_means_zero() -> None:
     ],
 )
 def test_ranges_overlap(a: tuple[int, int], b: tuple[int, int], expected: bool) -> None:
-    d = lambda n: TODAY + timedelta(days=n)  # noqa: E731
+    def d(n: int) -> date:
+        return TODAY + timedelta(days=n)
+
     assert ranges_overlap(d(a[0]), d(a[1]), d(b[0]), d(b[1])) is expected

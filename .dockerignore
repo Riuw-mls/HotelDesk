@@ -1,0 +1,12 @@
+.venv
+.env
+frontend
+qa_center
+tests
+reports
+screenshots
+documentation
+performance
+.git
+**/__pycache__
+**/node_modules

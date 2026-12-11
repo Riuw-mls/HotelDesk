@@ -7,7 +7,7 @@ import os
 from alembic import context
 from sqlalchemy import create_engine
 
-from app import models  # noqa: F401  (register tables)
+from app import models  # noqa: F401  # registers all tables on Base.metadata
 from app.config import settings
 from app.db import Base
 

@@ -14,22 +14,33 @@ HOTEL_CARD_SCHEMA = {
     "type": "object",
     "required": ["id", "name", "stars", "rating", "city", "min_price", "amenities"],
     "properties": {
-        "id": {"type": "integer"}, "name": {"type": "string", "minLength": 2},
-        "stars": {"type": "integer", "minimum": 1, "maximum": 5}, "rating": {"type": "string"},
-        "city": {"type": "object", "required": ["slug", "name_kk"]}, "amenities": {"type": "array"},
+        "id": {"type": "integer"},
+        "name": {"type": "string", "minLength": 2},
+        "stars": {"type": "integer", "minimum": 1, "maximum": 5},
+        "rating": {"type": "string"},
+        "city": {"type": "object", "required": ["slug", "name_kk"]},
+        "amenities": {"type": "array"},
     },
 }
-PAGE_SCHEMA = {"type": "object", "required": ["items", "total", "page", "page_size"],
-               "properties": {"items": {"type": "array", "items": HOTEL_CARD_SCHEMA}, "total": {"type": "integer"}}}
+PAGE_SCHEMA = {
+    "type": "object",
+    "required": ["items", "total", "page", "page_size"],
+    "properties": {"items": {"type": "array", "items": HOTEL_CARD_SCHEMA}, "total": {"type": "integer"}},
+}
 BOOKING_SCHEMA = {
     "type": "object",
     "required": ["id", "reference", "status", "nights", "total_amount", "check_in", "check_out"],
-    "properties": {"reference": {"type": "string", "pattern": "^QH-"},
-                   "status": {"enum": ["pending", "confirmed", "checked_in", "completed", "cancelled"]},
-                   "nights": {"type": "integer", "minimum": 1, "maximum": 30}},
+    "properties": {
+        "reference": {"type": "string", "pattern": "^QH-"},
+        "status": {"enum": ["pending", "confirmed", "checked_in", "completed", "cancelled"]},
+        "nights": {"type": "integer", "minimum": 1, "maximum": 30},
+    },
 }
-TOKEN_SCHEMA = {"type": "object", "required": ["access_token", "token_type", "expires_in", "user"],
-                "properties": {"token_type": {"const": "bearer"}}}
+TOKEN_SCHEMA = {
+    "type": "object",
+    "required": ["access_token", "token_type", "expires_in", "user"],
+    "properties": {"token_type": {"const": "bearer"}},
+}
 
 
 # ----------------------------------------------------------------- GET ---
@@ -59,7 +70,9 @@ def test_api05_response_time_under_500ms(client):
     assert (time.perf_counter() - t) < 0.5
 
 
-@pytest.mark.parametrize("city", ["astana", "almaty", "shymkent", "aktau", "turkestan", "karaganda", "kokshetau", "burabay"])
+@pytest.mark.parametrize(
+    "city", ["astana", "almaty", "shymkent", "aktau", "turkestan", "karaganda", "kokshetau", "burabay"]
+)
 def test_api06_filter_by_city(client, city):
     items = client.get("/api/hotels", params={"city": city}).json()["items"]
     assert len(items) == 4 and all(h["city"]["slug"] == city for h in items)
@@ -96,8 +109,15 @@ def test_api12_filter_room_type_suite(client):
     assert items and all(h["stars"] >= 4 for h in items)
 
 
-@pytest.mark.parametrize(("sort", "key", "reverse"), [("price_asc", "min_price", False), ("price_desc", "min_price", True),
-                                                     ("rating", "rating", True), ("popularity", "popularity", True)])
+@pytest.mark.parametrize(
+    ("sort", "key", "reverse"),
+    [
+        ("price_asc", "min_price", False),
+        ("price_desc", "min_price", True),
+        ("rating", "rating", True),
+        ("popularity", "popularity", True),
+    ],
+)
 def test_api13_sorting(client, sort, key, reverse):
     items = client.get("/api/hotels", params={"sort": sort, "page_size": 50}).json()["items"]
     values = [float(h[key]) for h in items]
@@ -148,15 +168,20 @@ def test_api22_featured(client):
 
 # ---------------------------------------------------------------- POST ---
 def test_api23_register_201(client):
-    r = client.post("/api/auth/register", json={"email": unique_email(), "password": STRONG_PASSWORD, "full_name": "Api"})
+    r = client.post(
+        "/api/auth/register", json={"email": unique_email(), "password": STRONG_PASSWORD, "full_name": "Api"}
+    )
     assert r.status_code == 201 and "password" not in r.text.lower().replace("password_hash", "")
 
 
-@pytest.mark.parametrize(("payload", "field"), [
-    ({"email": "bad", "password": STRONG_PASSWORD, "full_name": "X Y"}, "email"),
-    ({"email": "ok@test.kz", "password": "weak", "full_name": "X Y"}, "password"),
-    ({"email": "ok@test.kz", "password": STRONG_PASSWORD}, "full_name"),
-])
+@pytest.mark.parametrize(
+    ("payload", "field"),
+    [
+        ({"email": "bad", "password": STRONG_PASSWORD, "full_name": "X Y"}, "email"),
+        ({"email": "ok@test.kz", "password": "weak", "full_name": "X Y"}, "password"),
+        ({"email": "ok@test.kz", "password": STRONG_PASSWORD}, "full_name"),
+    ],
+)
 def test_api24_register_validation_422(client, payload, field):
     r = client.post("/api/auth/register", json=payload)
     assert r.status_code == 422 and field in r.text
@@ -187,7 +212,12 @@ def test_api29_quote_unknown_promo(client, free_slot):
 
 
 def test_api30_quote_expired_promo(client, free_slot):
-    assert client.post("/api/bookings/quote", json=booking_payload(free_slot, promo_code="EXPIRED5")).json()["detail"]["code"] == "PROMO_EXPIRED"
+    assert (
+        client.post("/api/bookings/quote", json=booking_payload(free_slot, promo_code="EXPIRED5")).json()["detail"][
+            "code"
+        ]
+        == "PROMO_EXPIRED"
+    )
 
 
 def test_api31_create_booking_schema_and_headers(client, user, free_slot):
@@ -208,7 +238,12 @@ def test_api33_booking_capacity_exceeded(client, user, free_slot):
 
 
 def test_api34_booking_unknown_room_404(client, user, free_slot):
-    assert client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot, room_id=999999)).status_code == 404
+    assert (
+        client.post(
+            "/api/bookings", headers=user["headers"], json=booking_payload(free_slot, room_id=999999)
+        ).status_code
+        == 404
+    )
 
 
 def test_api35_booking_missing_body_422(client, user):
@@ -218,13 +253,22 @@ def test_api35_booking_missing_body_422(client, user):
 # -------------------------------------------------------- PUT / PATCH / DELETE ---
 def test_api36_put_booking(client, user, free_slot):
     b = client.post("/api/bookings", headers=user["headers"], json=booking_payload(free_slot)).json()
-    r = client.put(f"/api/bookings/{b['id']}", headers=user["headers"],
-                   json={"check_in": str(free_slot["check_in"]), "check_out": str(free_slot["check_in"] + timedelta(days=1)), "guests": 1})
+    r = client.put(
+        f"/api/bookings/{b['id']}",
+        headers=user["headers"],
+        json={
+            "check_in": str(free_slot["check_in"]),
+            "check_out": str(free_slot["check_in"] + timedelta(days=1)),
+            "guests": 1,
+        },
+    )
     assert r.status_code == 200 and r.json()["nights"] == 1
 
 
 def test_api37_patch_profile(client, user):
-    r = client.patch("/api/users/me", headers=user["headers"], json={"full_name": "Renamed User", "preferred_language": "ru"})
+    r = client.patch(
+        "/api/users/me", headers=user["headers"], json={"full_name": "Renamed User", "preferred_language": "ru"}
+    )
     assert r.status_code == 200 and r.json()["full_name"] == "Renamed User"
 
 
@@ -244,22 +288,45 @@ def test_api39_admin_patch_booking_status(client, admin, user, free_slot):
 
 
 def test_api40_admin_hotel_crud(client, admin):
-    created = client.post("/api/admin/hotels", headers=admin["headers"],
-                          json={"city_id": 1, "name": f"API Test Hotel {unique_email()[:15]}", "stars": 3, "address": "Test st. 1", "amenity_codes": ["wifi"]})
+    created = client.post(
+        "/api/admin/hotels",
+        headers=admin["headers"],
+        json={
+            "city_id": 1,
+            "name": f"API Test Hotel {unique_email()[:15]}",
+            "stars": 3,
+            "address": "Test st. 1",
+            "amenity_codes": ["wifi"],
+        },
+    )
     assert created.status_code == 201
     hid = created.json()["id"]
     assert client.patch(f"/api/admin/hotels/{hid}", headers=admin["headers"], json={"stars": 4}).json()["stars"] == 4
-    room = client.post("/api/admin/rooms", headers=admin["headers"],
-                       json={"hotel_id": hid, "room_type_code": "standard", "number": "1", "capacity": 2, "price_per_night": "15000"})
+    room = client.post(
+        "/api/admin/rooms",
+        headers=admin["headers"],
+        json={"hotel_id": hid, "room_type_code": "standard", "number": "1", "capacity": 2, "price_per_night": "15000"},
+    )
     assert room.status_code == 201
-    assert client.patch(f"/api/admin/rooms/{room.json()['id']}", headers=admin["headers"], json={"price_per_night": "16000"}).status_code == 200
+    assert (
+        client.patch(
+            f"/api/admin/rooms/{room.json()['id']}", headers=admin["headers"], json={"price_per_night": "16000"}
+        ).status_code
+        == 200
+    )
     assert client.delete(f"/api/admin/rooms/{room.json()['id']}", headers=admin["headers"]).status_code == 204
     assert client.delete(f"/api/admin/hotels/{hid}", headers=admin["headers"]).status_code == 204
     assert client.get(f"/api/hotels/{hid}").status_code == 404
 
 
 def test_api41_admin_reports(client, admin):
-    for path in ("/api/admin/revenue", "/api/admin/occupancy", "/api/admin/audit-logs", "/api/admin/users", "/api/admin/reviews"):
+    for path in (
+        "/api/admin/revenue",
+        "/api/admin/occupancy",
+        "/api/admin/audit-logs",
+        "/api/admin/users",
+        "/api/admin/reviews",
+    ):
         assert client.get(path, headers=admin["headers"]).status_code == 200, path
 
 

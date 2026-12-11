@@ -1,0 +1,101 @@
+# Security workflow (Practice 19): SAST + SCA + DAST + Security Quality Gate
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sast:
+    name: SAST · Bandit + Ruff security rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install bandit==1.9.4 ruff==0.17.6
+      - run: mkdir -p reports/security
+      - name: Bandit (HTML + JSON)
+        run: |
+          bandit -r backend -f json -o reports/security/bandit.json || true
+          bandit -r backend -f html -o reports/security/bandit.html || true
+      - name: Ruff flake8-bandit rules (S)
+        run: ruff check backend --select S --output-format=github
+      - name: Gate — no MEDIUM/HIGH Bandit findings
+        run: bandit -r backend -ll -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sast-reports, path: reports/security }
+
+  sca:
+    name: SCA · pip-audit + npm audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pip-audit==2.10.1
+      - run: mkdir -p reports/security
+      - name: pip-audit (gate on known vulnerabilities)
+        run: pip-audit -r requirements.txt -f json -o reports/security/pip-audit.json && pip-audit -r requirements.txt
+      - name: npm audit (frontend, high+)
+        working-directory: frontend
+        run: npm ci && npm audit --audit-level=high --json > ../reports/security/npm-audit.json || (cat ../reports/security/npm-audit.json; exit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sca-reports, path: reports/security }
+
+  dast:
+    name: DAST · OWASP ZAP Baseline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start QonaqHub (docker compose: db + backend)
+        run: |
+          docker compose up -d db
+          docker compose --profile full up -d --build backend
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:8001/api/health && break; sleep 3; done
+      - name: ZAP Baseline scan (passive, safe)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: "http://127.0.0.1:8001/api/hotels"
+          rules_file_name: security/zap-rules.tsv
+          cmd_options: "-a -j"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-baseline-report
+      - name: ZAP API scan from OpenAPI (passive + safe active rules on local container)
+        run: |
+          mkdir -p reports/security && chmod 777 reports/security
+          docker run --rm --network host -v "$PWD/reports/security:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-api-scan.py -t http://127.0.0.1:8001/openapi.json -f openapi -r zap-api.html -J zap-api.json -I || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dast-reports, path: reports/security }
+
+  security-gate:
+    name: Security Quality Gate
+    needs: [sast, sca, dast]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - name: Fail on High risk ZAP alerts
+        run: |
+          python3 - <<'PY'
+          import json, glob, sys
+          high = 0
+          for f in glob.glob("artifacts/**/zap-api.json", recursive=True) + glob.glob("artifacts/**/report_json.json", recursive=True):
+              data = json.load(open(f))
+              for site in data.get("site", []):
+                  high += sum(1 for a in site.get("alerts", []) if a.get("riskcode") == "3")
+          print("High risk alerts:", high)
+          sys.exit(1 if high else 0)
+          PY

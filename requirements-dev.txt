@@ -1,0 +1,19 @@
+-r requirements.txt
+# Testing, analysis, performance, security
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-html==4.2.0
+pytest-timeout==2.4.0
+httpx==0.29.0
+jsonschema==4.26.0
+ruff==0.17.6
+pylint==4.1.5
+mypy==2.4.1
+bandit==1.9.4
+pip-audit==2.10.1
+locust==2.48.0
+psutil==7.2.2
+matplotlib==3.11.2
+python-docx==1.2.0
+openpyxl==3.1.5
+python-pptx==1.0.2

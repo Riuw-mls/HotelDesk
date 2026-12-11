@@ -22,7 +22,9 @@ PY = sys.executable
 
 
 def run(args: list[str], stdin: str = "", env: dict | None = None) -> dict:
-    p = subprocess.run([PY, *args], input=stdin, capture_output=True, text=True, cwd=HERE, env=env, timeout=30)
+    p = subprocess.run(
+        check=False, args=[PY, *args], input=stdin, capture_output=True, text=True, cwd=HERE, env=env, timeout=30
+    )
     return {"cmd": "python " + " ".join(args), "exit_code": p.returncode, "stdout": p.stdout, "stderr": p.stderr}
 
 
@@ -32,13 +34,18 @@ def main() -> None:
         results[f"{name}_buggy"] = run([f"buggy/{name}.py"])
         results[f"{name}_fixed"] = run([f"fixed/{name}.py"])
     # pdb: break on calculate_nights, inspect variables, show call stack
-    results["pdb_session"] = run(["-m", "pdb", "buggy/e3_logical_error.py"],
-                                 stdin="b calculate_nights\nc\nbt\np check_in, check_out\nn\np nights\np (check_out - check_in).days\nc\nq\n")
+    results["pdb_session"] = run(
+        ["-m", "pdb", "buggy/e3_logical_error.py"],
+        stdin="b calculate_nights\nc\nbt\np check_in, check_out\nn\np nights\np (check_out - check_in).days\nc\nq\n",
+    )
     # breakpoint(): same function, enabled through PYTHONBREAKPOINT
-    code = ("import sys; sys.path.insert(0, 'buggy'); import e3_logical_error as m; from datetime import date;"
-            "breakpoint(); n = m.calculate_nights(date(2027,3,10), date(2027,3,12)); print('nights =', n)")
-    results["breakpoint_session"] = run(["-c", code], stdin="s\nn\np nights\nc\n",
-                                        env={**os.environ, "PYTHONBREAKPOINT": "pdb.set_trace"})
+    code = (
+        "import sys; sys.path.insert(0, 'buggy'); import e3_logical_error as m; from datetime import date;"
+        "breakpoint(); n = m.calculate_nights(date(2027,3,10), date(2027,3,12)); print('nights =', n)"
+    )
+    results["breakpoint_session"] = run(
+        ["-c", code], stdin="s\nn\np nights\nc\n", env={**os.environ, "PYTHONBREAKPOINT": "pdb.set_trace"}
+    )
     results["logging_demo"] = run(["logging_demo.py"])
     (OUT / "debugging_results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False))
     with (OUT / "debugging_results.txt").open("w") as fh:

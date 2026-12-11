@@ -91,9 +91,7 @@ def get_booking(booking_id: int, user: CurrentUser, db: DbSession) -> BookingOut
 
 
 @router.put("/{booking_id}", response_model=BookingOut)
-def modify(
-    booking_id: int, payload: BookingUpdate, user: CurrentUser, db: DbSession, request: Request
-) -> BookingOut:
+def modify(booking_id: int, payload: BookingUpdate, user: CurrentUser, db: DbSession, request: Request) -> BookingOut:
     booking = get_owned_booking(db, booking_id, user)
     old = {"check_in": str(booking.check_in), "check_out": str(booking.check_out), "guests": booking.guests}
     try:
@@ -106,8 +104,15 @@ def modify(
             special_requests=payload.special_requests,
             today=date.today(),
         )
-        audit(db, "booking.modify", user_id=user.id, entity="booking", entity_id=booking.id,
-              details={"old": old}, request=request)
+        audit(
+            db,
+            "booking.modify",
+            user_id=user.id,
+            entity="booking",
+            entity_id=booking.id,
+            details={"old": old},
+            request=request,
+        )
         db.commit()
     except BookingRuleError as err:
         db.rollback()
@@ -131,8 +136,15 @@ def cancel(booking_id: int, user: CurrentUser, db: DbSession, request: Request) 
     if was_confirmed:
         paid = [p for p in booking.payments if p.status == "succeeded"]
         for payment in paid:
-            db.add(Payment(booking_id=booking.id, amount=payment.amount, method="test_mode",
-                           status="refunded", transaction_ref=payment.transaction_ref + "-R"))
+            db.add(
+                Payment(
+                    booking_id=booking.id,
+                    amount=payment.amount,
+                    method="test_mode",
+                    status="refunded",
+                    transaction_ref=payment.transaction_ref + "-R",
+                )
+            )
     audit(db, "booking.cancel", user_id=user.id, entity="booking", entity_id=booking.id, request=request)
     db.commit()
     db.refresh(booking)
@@ -147,8 +159,15 @@ def pay(booking_id: int, payload: PaymentIn, user: CurrentUser, db: DbSession, r
     except BookingRuleError as err:
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, {"code": err.code, "message": err.message}) from err
-    audit(db, "payment." + payment.status, user_id=user.id, entity="booking", entity_id=booking.id,
-          details={"amount": str(payment.amount), "mode": "test"}, request=request)
+    audit(
+        db,
+        "payment." + payment.status,
+        user_id=user.id,
+        entity="booking",
+        entity_id=booking.id,
+        details={"amount": str(payment.amount), "mode": "test"},
+        request=request,
+    )
     db.commit()
     if payment.status == "failed":
         raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, "Test payment declined")

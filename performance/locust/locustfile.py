@@ -31,8 +31,16 @@ class Guest(HttpUser):
     @task(1)
     def quote(self) -> None:
         ci = date.today() + timedelta(days=random.randint(100, 300))
-        self.client.post("/api/bookings/quote", json={"room_id": random.randint(1, 170), "check_in": str(ci),
-                                                      "check_out": str(ci + timedelta(days=2)), "guests": 1}, name="/api/bookings/quote")
+        self.client.post(
+            "/api/bookings/quote",
+            json={
+                "room_id": random.randint(1, 170),
+                "check_in": str(ci),
+                "check_out": str(ci + timedelta(days=2)),
+                "guests": 1,
+            },
+            name="/api/bookings/quote",
+        )
 
 
 class RegisteredUser(HttpUser):
@@ -43,8 +51,11 @@ class RegisteredUser(HttpUser):
 
     def on_start(self) -> None:
         n = random.randint(1, 50)
-        r = self.client.post("/api/auth/login", json={"email": f"loadtest{n:02d}@qonaqhub.kz", "password": "LoadTest2026!"},
-                             name="/api/auth/login")
+        r = self.client.post(
+            "/api/auth/login",
+            json={"email": f"loadtest{n:02d}@qonaqhub.kz", "password": "LoadTest2026!"},
+            name="/api/auth/login",
+        )
         self.headers = {"Authorization": f"Bearer {r.json().get('access_token', '')}"}
 
     @task(3)
