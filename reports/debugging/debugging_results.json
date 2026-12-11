@@ -1,0 +1,80 @@
+{
+  "e1_syntax_error_buggy": {
+    "cmd": "python buggy/e1_syntax_error.py",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e1_syntax_error.py\", line 2\n    def calculate_nights(check_in, check_out)\n                                             ^\nSyntaxError: expected ':'\n"
+  },
+  "e1_syntax_error_fixed": {
+    "cmd": "python fixed/e1_syntax_error.py",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "e2_runtime_error_buggy": {
+    "cmd": "python buggy/e2_runtime_error.py",
+    "exit_code": 1,
+    "stdout": "9.0\n",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e2_runtime_error.py\", line 8, in <module>\n    print(average_rating([]))  # новый отель без отзывов -> ZeroDivisionError\n          ~~~~~~~~~~~~~~^^^^\n  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e2_runtime_error.py\", line 3, in average_rating\n    return round(sum(ratings) / len(ratings), 1)\n                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~\nZeroDivisionError: division by zero\n"
+  },
+  "e2_runtime_error_fixed": {
+    "cmd": "python fixed/e2_runtime_error.py",
+    "exit_code": 0,
+    "stdout": "9.0\n0.0\n",
+    "stderr": ""
+  },
+  "e3_logical_error_buggy": {
+    "cmd": "python buggy/e3_logical_error.py",
+    "exit_code": 0,
+    "stdout": "75000\n",
+    "stderr": ""
+  },
+  "e3_logical_error_fixed": {
+    "cmd": "python fixed/e3_logical_error.py",
+    "exit_code": 0,
+    "stdout": "50000\n",
+    "stderr": ""
+  },
+  "e4_type_error_buggy": {
+    "cmd": "python buggy/e4_type_error.py",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e4_type_error.py\", line 12, in <module>\n    print(apply_discount(Decimal(payload[\"price_per_night\"]), payload[\"discount\"]))\n          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e4_type_error.py\", line 8, in apply_discount\n    return price - price * percent / 100\n                   ~~~~~~^~~~~~~~~\nTypeError: can't multiply sequence by non-int of type 'decimal.Decimal'\n"
+  },
+  "e4_type_error_fixed": {
+    "cmd": "python fixed/e4_type_error.py",
+    "exit_code": 0,
+    "stdout": "22500\n",
+    "stderr": ""
+  },
+  "e5_name_error_buggy": {
+    "cmd": "python buggy/e5_name_error.py",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e5_name_error.py\", line 8, in <module>\n    print(booking_reference(42))\n          ~~~~~~~~~~~~~~~~~^^^^\n  File \"/Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e5_name_error.py\", line 4, in booking_reference\n    return prefx + str(booking_id).zfill(6)\n           ^^^^^\nNameError: name 'prefx' is not defined. Did you mean: 'prefix'?\n"
+  },
+  "e5_name_error_fixed": {
+    "cmd": "python fixed/e5_name_error.py",
+    "exit_code": 0,
+    "stdout": "QH-000042\n",
+    "stderr": ""
+  },
+  "pdb_session": {
+    "cmd": "python -m pdb buggy/e3_logical_error.py",
+    "exit_code": 0,
+    "stdout": "> /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(3)<module>()\n-> from datetime import date\n(Pdb) Breakpoint 1 at /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py:8\n(Pdb) > /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(8)calculate_nights()\n-> nights = (check_out - check_in).days + 1  # BUG: +1\n(Pdb)   /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/bdb.py(912)run()\n-> exec(cmd, globals, locals)\n  <string>(1)<module>()\n  /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(18)<module>()\n-> print(total_price(\"25000\", date(2027, 3, 10), date(2027, 3, 12)))  # ожидаем 50000, получаем 75000\n  /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(13)total_price()\n-> nights = calculate_nights(check_in, check_out)\n> /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(8)calculate_nights()\n-> nights = (check_out - check_in).days + 1  # BUG: +1\n(Pdb) (datetime.date(2027, 3, 10), datetime.date(2027, 3, 12))\n(Pdb) > /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(9)calculate_nights()\n-> return nights\n(Pdb) 3\n(Pdb) 2\n(Pdb) 75000\nThe program finished and will be restarted\n> /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(3)<module>()\n-> from datetime import date\n(Pdb) ",
+    "stderr": ""
+  },
+  "breakpoint_session": {
+    "cmd": "python -c import sys; sys.path.insert(0, 'buggy'); import e3_logical_error as m; from datetime import date;breakpoint(); n = m.calculate_nights(date(2027,3,10), date(2027,3,12)); print('nights =', n)",
+    "exit_code": 0,
+    "stdout": "> <string>(1)<module>()\n(Pdb) --Call--\n> /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(7)calculate_nights()\n-> def calculate_nights(check_in, check_out):\n(Pdb) > /Users/farizamels/Desktop/QonaqHub_Exam/debugging/buggy/e3_logical_error.py(8)calculate_nights()\n-> nights = (check_out - check_in).days + 1  # BUG: +1\n(Pdb) *** NameError: name 'nights' is not defined\n(Pdb) nights = 3\n",
+    "stderr": ""
+  },
+  "logging_demo": {
+    "cmd": "python logging_demo.py",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "2026-12-11 17:01:29,896 INFO    qonaqhub.pricing:18 Booking request check_in=2027-03-10 check_out=2027-03-12 price=25000\n2026-12-11 17:01:29,896 DEBUG   qonaqhub.pricing:20 calculate_nights returned 3 (expected 2)\n2026-12-11 17:01:29,896 WARNING qonaqhub.pricing:22 Nights mismatch: business rule says check-out day is not a night\n2026-12-11 17:01:29,896 ERROR   qonaqhub.pricing:24 Total 75000 differs from expected 50000 -> logical defect in calculate_nights()\n"
+  }
+}

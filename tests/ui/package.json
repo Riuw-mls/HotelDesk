@@ -1,0 +1,12 @@
+{
+  "name": "qonaqhub-ui-tests",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed --project=chromium",
+    "test:chromium": "playwright test --project=chromium",
+    "report": "playwright show-report ../../reports/playwright/html",
+    "trace": "playwright show-trace"
+  },
+  "devDependencies": { "@playwright/test": "^1.50.0" }
+}

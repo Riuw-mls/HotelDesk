@@ -1,0 +1,66 @@
+[project]
+name = "qonaqhub"
+version = "1.0.0"
+description = "QonaqHub — hotel booking platform for Kazakhstan (exam project, Mels Fariza, AZh-43)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -p no:randomly"
+markers = [
+  "unit: unit tests of pure business logic",
+  "integration: API + PostgreSQL integration tests",
+  "system: end-to-end system scenarios",
+  "acceptance: acceptance criteria (UAT)",
+  "api: REST API contract tests",
+  "security: security tests (OWASP Top 10)",
+  "blackbox: black-box design techniques",
+  "whitebox: white-box coverage techniques",
+  "smoke: smoke suite",
+  "sanity: sanity suite",
+  "regression: regression suite",
+  "p1: priority 1 (critical)",
+  "p2: priority 2",
+  "p3: priority 3",
+]
+
+[tool.coverage.run]
+source = ["backend/app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["backend"]
+extend-exclude = ["debugging/buggy", "frontend", "qa_center/web", "tests/ui"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "PL", "RUF", "N"]
+ignore = ["PLR2004", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR0913", "S311"]
+"seed_data/**" = ["S105", "S106", "S311", "PLR0915", "E501"]
+"backend/app/routers/**" = ["B008", "PLR0913"]
+"performance/**" = ["S311"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "backend"
+packages = ["app"]
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pylint.main]
+init-hook = "import sys; sys.path.insert(0, 'backend')"
+disable = ["missing-module-docstring", "missing-class-docstring", "missing-function-docstring", "too-few-public-methods", "too-many-arguments", "too-many-positional-arguments", "too-many-locals", "duplicate-code"]
+max-line-length = 120
+
+[tool.bandit]
+exclude_dirs = ["tests", "debugging/buggy", ".venv", "frontend"]
