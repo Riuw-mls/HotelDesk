@@ -1,0 +1,451 @@
+{
+  "executed_at": "2026-12-11T17:51:01",
+  "base_branch": "main",
+  "base_commit": "eb96243",
+  "defect_branch": "regression/max-nights-20",
+  "baseline": [
+    {
+      "tag": "baseline_smoke",
+      "args": [
+        "-m",
+        "smoke"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.99,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "baseline_sanity",
+      "args": [
+        "-m",
+        "sanity"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.69,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "baseline_regression and p1",
+      "args": [
+        "-m",
+        "regression and p1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.96,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "baseline_regression and p2",
+      "args": [
+        "-m",
+        "regression and p2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.73,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "baseline_regression and p3",
+      "args": [
+        "-m",
+        "regression and p3"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.7,
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    }
+  ],
+  "defect_commit": "587221d",
+  "defect_diff": "587221d Introduce controlled regression: MAX_NIGHTS 30 -> 20 (Practice 13)\n\n backend/app/services/pricing.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "test_impact_analysis": {
+    "changed_file": "backend/app/services/pricing.py",
+    "selected_test_files": [
+      "tests/acceptance/test_acceptance.py",
+      "tests/api/test_lecture9_tasks.py",
+      "tests/api/test_rest_api.py",
+      "tests/integration/test_auth_integration.py",
+      "tests/integration/test_booking_integration.py",
+      "tests/integration/test_resilience.py",
+      "tests/regression/test_regression_suite.py",
+      "tests/security/test_security.py",
+      "tests/system/test_system_e2e.py",
+      "tests/unit/test_blackbox.py",
+      "tests/unit/test_mock_stub.py",
+      "tests/unit/test_pricing.py",
+      "tests/unit/test_whitebox.py"
+    ]
+  },
+  "with_defect": [
+    {
+      "tag": "defect_smoke",
+      "args": [
+        "-m",
+        "smoke"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.93,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "defect_sanity",
+      "args": [
+        "-m",
+        "sanity"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 3.69,
+      "total": 4,
+      "passed": 2,
+      "failed": 2,
+      "skipped": 0,
+      "failed_tests": [
+        {
+          "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[29]",
+          "outcome": "failed",
+          "time": 0.031,
+          "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+        },
+        {
+          "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[30]",
+          "outcome": "failed",
+          "time": 0.03,
+          "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+        }
+      ]
+    },
+    {
+      "tag": "defect_regression and p1",
+      "args": [
+        "-m",
+        "regression and p1"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 4.92,
+      "total": 9,
+      "passed": 7,
+      "failed": 2,
+      "skipped": 0,
+      "failed_tests": [
+        {
+          "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[29]",
+          "outcome": "failed",
+          "time": 0.03,
+          "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+        },
+        {
+          "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[30]",
+          "outcome": "failed",
+          "time": 0.029,
+          "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+        }
+      ]
+    },
+    {
+      "tag": "defect_regression and p2",
+      "args": [
+        "-m",
+        "regression and p2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.73,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "defect_regression and p3",
+      "args": [
+        "-m",
+        "regression and p3"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.72,
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    }
+  ],
+  "with_defect_selected_by_tia": {
+    "tag": "defect_impacted_selection",
+    "args": [
+      "tests/acceptance/test_acceptance.py",
+      "tests/api/test_lecture9_tasks.py",
+      "tests/api/test_rest_api.py",
+      "tests/integration/test_auth_integration.py",
+      "tests/integration/test_booking_integration.py",
+      "tests/integration/test_resilience.py",
+      "tests/regression/test_regression_suite.py",
+      "tests/security/test_security.py",
+      "tests/system/test_system_e2e.py",
+      "tests/unit/test_blackbox.py",
+      "tests/unit/test_mock_stub.py",
+      "tests/unit/test_pricing.py",
+      "tests/unit/test_whitebox.py"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 9.42,
+    "total": 245,
+    "passed": 236,
+    "failed": 9,
+    "skipped": 0,
+    "failed_tests": [
+      {
+        "id": "tests.acceptance.test_acceptance::test_ac05_stay_limited_to_30_nights[30-201]",
+        "outcome": "failed",
+        "time": 0.03,
+        "message": "AssertionError: assert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code\n[+2 more lines; full report in element text]"
+      },
+      {
+        "id": "tests.api.test_lecture9_tasks::test_tc_l9_05_boundary_30_nights_accepted",
+        "outcome": "failed",
+        "time": 0.027,
+        "message": "assert 422 == 200\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+      },
+      {
+        "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[29]",
+        "outcome": "failed",
+        "time": 0.029,
+        "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+      },
+      {
+        "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[30]",
+        "outcome": "failed",
+        "time": 0.029,
+        "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+      },
+      {
+        "id": "tests.unit.test_blackbox::test_bva_valid_durations[29]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "app.services.pricing.BookingRuleError: Maximum stay is 20 nights"
+      },
+      {
+        "id": "tests.unit.test_blackbox::test_bva_valid_durations[30]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "app.services.pricing.BookingRuleError: Maximum stay is 20 nights"
+      },
+      {
+        "id": "tests.unit.test_pricing::test_calculate_price_rejects_invalid_nights[0]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'between 1 and 30'\n  Actual message: 'Nights must be between 1 and 20'"
+      },
+      {
+        "id": "tests.unit.test_pricing::test_calculate_price_rejects_invalid_nights[31]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'between 1 and 30'\n  Actual message: 'Nights must be between 1 and 20'"
+      },
+      {
+        "id": "tests.unit.test_pricing::test_calculate_price_rejects_invalid_nights[-1]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'between 1 and 30'\n  Actual message: 'Nights must be between 1 and 20'"
+      }
+    ]
+  },
+  "with_defect_full_suite": {
+    "tag": "defect_full_suite",
+    "args": [
+      "tests"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 9.38,
+    "total": 275,
+    "passed": 266,
+    "failed": 9,
+    "skipped": 0,
+    "failed_tests": [
+      {
+        "id": "tests.acceptance.test_acceptance::test_ac05_stay_limited_to_30_nights[30-201]",
+        "outcome": "failed",
+        "time": 0.03,
+        "message": "AssertionError: assert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code\n[+2 more lines; full report in element text]"
+      },
+      {
+        "id": "tests.api.test_lecture9_tasks::test_tc_l9_05_boundary_30_nights_accepted",
+        "outcome": "failed",
+        "time": 0.028,
+        "message": "assert 422 == 200\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+      },
+      {
+        "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[29]",
+        "outcome": "failed",
+        "time": 0.029,
+        "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+      },
+      {
+        "id": "tests.regression.test_regression_suite::test_reg004_max_stay_30_nights_accepted[30]",
+        "outcome": "failed",
+        "time": 0.03,
+        "message": "AssertionError: {\"detail\":{\"code\":\"STAY_TOO_LONG\",\"message\":\"Maximum stay is 20 nights\"}}\nassert 422 == 201\n +  where 422 = <Response [422 Unprocessable Content]>.status_code"
+      },
+      {
+        "id": "tests.unit.test_blackbox::test_bva_valid_durations[29]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "app.services.pricing.BookingRuleError: Maximum stay is 20 nights"
+      },
+      {
+        "id": "tests.unit.test_blackbox::test_bva_valid_durations[30]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "app.services.pricing.BookingRuleError: Maximum stay is 20 nights"
+      },
+      {
+        "id": "tests.unit.test_pricing::test_calculate_price_rejects_invalid_nights[0]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'between 1 and 30'\n  Actual message: 'Nights must be between 1 and 20'"
+      },
+      {
+        "id": "tests.unit.test_pricing::test_calculate_price_rejects_invalid_nights[31]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'between 1 and 30'\n  Actual message: 'Nights must be between 1 and 20'"
+      },
+      {
+        "id": "tests.unit.test_pricing::test_calculate_price_rejects_invalid_nights[-1]",
+        "outcome": "failed",
+        "time": 0.0,
+        "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'between 1 and 30'\n  Actual message: 'Nights must be between 1 and 20'"
+      }
+    ]
+  },
+  "fix_commit": "c27eecc",
+  "retesting": {
+    "tag": "retest_failed_only",
+    "args": [
+      "tests/acceptance/test_acceptance.py::test_ac05_stay_limited_to_30_nights[30-201]",
+      "tests/api/test_lecture9_tasks.py::test_tc_l9_05_boundary_30_nights_accepted",
+      "tests/regression/test_regression_suite.py::test_reg004_max_stay_30_nights_accepted[29]",
+      "tests/regression/test_regression_suite.py::test_reg004_max_stay_30_nights_accepted[30]",
+      "tests/unit/test_blackbox.py::test_bva_valid_durations[29]",
+      "tests/unit/test_blackbox.py::test_bva_valid_durations[30]",
+      "tests/unit/test_pricing.py::test_calculate_price_rejects_invalid_nights[-1]",
+      "tests/unit/test_pricing.py::test_calculate_price_rejects_invalid_nights[0]",
+      "tests/unit/test_pricing.py::test_calculate_price_rejects_invalid_nights[31]"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 3.57,
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failed_tests": []
+  },
+  "after_fix": [
+    {
+      "tag": "fixed_smoke",
+      "args": [
+        "-m",
+        "smoke"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.9,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "fixed_sanity",
+      "args": [
+        "-m",
+        "sanity"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.64,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "fixed_regression and p1",
+      "args": [
+        "-m",
+        "regression and p1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.1,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "fixed_regression and p2",
+      "args": [
+        "-m",
+        "regression and p2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.8,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "tag": "fixed_regression and p3",
+      "args": [
+        "-m",
+        "regression and p3"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.75,
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": []
+    }
+  ],
+  "retest_all": {
+    "tag": "retest_all",
+    "args": [
+      "tests"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 9.34,
+    "total": 275,
+    "passed": 275,
+    "failed": 0,
+    "skipped": 0,
+    "failed_tests": []
+  }
+}
