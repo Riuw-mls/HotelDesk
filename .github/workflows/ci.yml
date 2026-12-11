@@ -18,7 +18,6 @@ env:
   NODE_VERSION: "22"
   DATABASE_URL: postgresql+psycopg://qonaq:qonaq_ci@localhost:5432/qonaqhub_test
   TEST_DATABASE_URL: postgresql+psycopg://qonaq:qonaq_ci@localhost:5432/qonaqhub_test
-  JWT_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
   COVERAGE_MIN: "80"
 
 jobs:
@@ -26,6 +25,8 @@ jobs:
     name: 1 · Build
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt }
@@ -44,6 +45,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt }
@@ -73,6 +76,8 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U qonaq" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt }
@@ -106,6 +111,8 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://qonaq:qonaq_ci@localhost:5442/qonaqhub_test
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
@@ -129,6 +136,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
@@ -145,6 +154,8 @@ jobs:
     needs: [static-analysis, tests, ui-tests, security]
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: echo "All stages passed → coverage ≥ ${COVERAGE_MIN}%, 0 failed tests, no high-severity findings."
 
   docker:
@@ -152,6 +163,8 @@ jobs:
     needs: quality-gate
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - run: docker build -t qonaqhub-backend:${{ github.sha }} .
       - run: docker compose up -d db && docker compose --profile full up -d --build backend
@@ -169,4 +182,6 @@ jobs:
     runs-on: ubuntu-latest
     environment: test
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: echo "Deployment target is the docker-compose test environment validated in stage 7 (no external server configured)."

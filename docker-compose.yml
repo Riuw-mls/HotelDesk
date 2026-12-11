@@ -30,7 +30,7 @@ services:
     profiles: ["full"]
     environment:
       DATABASE_URL: postgresql+psycopg://qonaq:${POSTGRES_PASSWORD:-qonaq_local_dev}@db:5432/qonaqhub
-      JWT_SECRET: ${JWT_SECRET:-change-me-in-env-file-0123456789abcdef}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (START_MAC.command generates it)}
       CORS_ORIGINS: http://localhost:5173,http://localhost:8080
     depends_on:
       db:

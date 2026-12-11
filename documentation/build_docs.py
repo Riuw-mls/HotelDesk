@@ -245,6 +245,12 @@ def res_security(rep: Report) -> list[str]:
         out.append(f"ZAP: барлығы {len(alerts)} ескерту түрі, оның ішінде High — {hi}.")
     else:
         rep.p("OWASP ZAP: Not Run.")
+    if (R / "security/before_bug006/zap_api.json").exists():
+        out.append(
+            "DAST нақты ақау тапты (BUG-006): ZAP API Scan «A Server Error response code was returned» — "
+            "GET /api/hotels/8344676290098970843 → 500 (PostgreSQL INTEGER шегінен асқан id). Түзетуден кейін (DbId, 422) "
+            "қайта сканерлеуде бұл ескерту жоқ; дейінгі есеп reports/security/before_bug006/ қалтасында сақталды."
+        )
     st = (load("static/summary.json") or {}).get("after") or (load("static/summary.json") or {}).get("before")
     if st:
         out.append(

@@ -17,6 +17,8 @@ jobs:
     name: SAST · Bandit + Ruff security rules
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -38,6 +40,8 @@ jobs:
     name: SCA · pip-audit + npm audit
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -56,8 +60,10 @@ jobs:
     name: DAST · OWASP ZAP Baseline
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
-      - name: Start QonaqHub (docker compose: db + backend)
+      - name: "Start QonaqHub (docker compose: db + backend)"
         run: |
           docker compose up -d db
           docker compose --profile full up -d --build backend
@@ -85,6 +91,8 @@ jobs:
     needs: [sast, sca, dast]
     runs-on: ubuntu-latest
     steps:
+      - name: Generate an ephemeral JWT secret (never stored in the repository)
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with: { path: artifacts }
       - name: Fail on High risk ZAP alerts
