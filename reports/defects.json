@@ -151,6 +151,21 @@
    "evidence": "Fixed"
   },
   {
+   "id": "TS-004",
+   "kind": "real",
+   "title": "WEB-08 падает только в webkit: «Search button not reachable by keyboard»",
+   "module": "Полный прогон Playwright на 5 проектах после загрузки WebKit",
+   "severity": "Major",
+   "priority": "P1",
+   "status": "Fixed",
+   "steps": "Полный прогон Playwright на 5 проектах после загрузки WebKit",
+   "expected": "Сұрау сәтті өңделеді",
+   "actual": "WEB-08 падает только в webkit: «Search button not reachable by keyboard»",
+   "cause": "В WebKit на macOS клавиша Tab по умолчанию переходит только между полями формы (порядок фокуса: body > lang-select > search-city … > search-guests > body), ссылки и кнопки — через Option+Tab; в Chromium Tab доходит до search-submit",
+   "fix": "В тесте для webkit на macOS используется Alt+Tab (с Option+Tab порядок совпадает с Chromium и доходит до search-submit); WEB-08 chromium+webkit 2/2 passed",
+   "evidence": "Fixed"
+  },
+  {
    "id": "SEC-01",
    "kind": "real",
    "title": "ZAP: Cross-Origin-Resource-Policy Header Missing or Invalid",

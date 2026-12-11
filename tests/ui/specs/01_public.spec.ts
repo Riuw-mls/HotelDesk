@@ -116,10 +116,13 @@ test.describe("Public pages, search, filters, sorting", () => {
     await shot(page, "network_error");
   });
 
-  test("WEB-08 keyboard navigation reaches the search button", async ({ page }) => {
+  test("WEB-08 keyboard navigation reaches the search button", async ({ page, browserName }) => {
     await page.goto("/");
+    // TS-004: Safari/WebKit on macOS moves focus only between form fields on Tab by default;
+    // links and buttons are reached with Option+Tab (system setting "Keyboard navigation").
+    const key = browserName === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab";
     for (let i = 0; i < 25; i++) {
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(key);
       if (await page.getByTestId("search-submit").evaluate((el) => el === document.activeElement)) return;
     }
     throw new Error("Search button not reachable by keyboard");

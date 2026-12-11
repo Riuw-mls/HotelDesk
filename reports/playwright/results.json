@@ -5,7 +5,9 @@
       "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/node_modules/.bin/playwright",
       "test",
       "--project=chromium",
-      "--project=mobile-chrome"
+      "--project=webkit",
+      "--project=mobile-chrome",
+      "--project=tablet-safari"
     ],
     "configFile": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/playwright.config.ts",
     "rootDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
@@ -154,6 +156,46 @@
         "metadata": {
           "actualWorkers": 2
         },
+        "name": "webkit",
+        "testDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
+        "snapshotDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5175",
+          "screenshot": "on",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "locale": "kk-KZ",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "webkit"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
         "name": "mobile-chrome",
         "testDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
         "snapshotDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
@@ -184,6 +226,42 @@
         "ignoreSnapshots": false,
         "webServer": [],
         "__projectId": "mobile-chrome"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "tablet-safari",
+        "testDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
+        "snapshotDir": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5175",
+          "screenshot": "on",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "locale": "kk-KZ",
+          "userAgent": "Mozilla/5.0 (iPad; CPU OS 12_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 810,
+            "height": 1080
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "tablet-safari"
       }
     ],
     "quiet": false,
@@ -256,12 +334,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2238,
+                      "duration": 1606,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:34.721Z",
+                      "startTime": "2026-12-11T15:10:36.754Z",
                       "annotations": [],
                       "attachments": [
                         {
@@ -278,25 +356,83 @@
                   "timeout": 45000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "mobile-chrome",
-                  "projectName": "mobile-chrome",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
                   "results": [
                     {
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2217,
+                      "duration": 2310,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:52.203Z",
+                      "startTime": "2026-12-11T15:10:53.166Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-fec62-otels-and-offers-responsive-webkit/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2299,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:07.769Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-fec62-otels-and-offers-responsive-mobile-chrome/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet-safari",
+                  "projectName": "tablet-safari",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:12.242Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-fec62-otels-and-offers-responsive-tablet-safari/test-finished-1.png"
                         }
                       ]
                     }
@@ -325,18 +461,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1977,
+                      "duration": 1841,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:37.347Z",
+                      "startTime": "2026-12-11T15:10:38.709Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-cad23-dates-shows-matching-hotels-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:55.839Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-cad23-dates-shows-matching-hotels-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -365,18 +530,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1699,
+                      "duration": 1712,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:39.327Z",
+                      "startTime": "2026-12-11T15:10:40.553Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-c50fc-s-check-out-before-check-in-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2178,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:57.675Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-c50fc-s-check-out-before-check-in-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -405,18 +599,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1808,
+                      "duration": 1704,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:41.029Z",
+                      "startTime": "2026-12-11T15:10:42.267Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-9e7bf-rejected-by-the-search-form-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2065,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:59.863Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-9e7bf-rejected-by-the-search-form-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -445,18 +668,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1000,
+                      "duration": 921,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:42.840Z",
+                      "startTime": "2026-12-11T15:10:43.975Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-84715-WEB-13-filters-5-stars-pool-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1280,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:01.930Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-84715-WEB-13-filters-5-stars-pool-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -485,18 +737,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 848,
+                      "duration": 819,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:43.842Z",
+                      "startTime": "2026-12-11T15:10:44.898Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-8ae7b--14-sort-by-price-ascending-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1124,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:03.213Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-8ae7b--14-sort-by-price-ascending-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -525,18 +806,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3395,
+                      "duration": 3384,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:44.694Z",
+                      "startTime": "2026-12-11T15:10:45.719Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-6d104-te-the-sorted-list-BUG-007--chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3403,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:04.339Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-6d104-te-the-sorted-list-BUG-007--webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -565,18 +875,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 494,
+                      "duration": 431,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:48.092Z",
+                      "startTime": "2026-12-11T15:10:49.108Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-bfc8c-ts-shows-a-friendly-message-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 688,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:07.744Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-bfc8c-ts-shows-a-friendly-message-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -605,18 +944,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 652,
+                      "duration": 743,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:48.588Z",
+                      "startTime": "2026-12-11T15:10:49.540Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-483d7-es-reviews-and-availability-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1129,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:08.434Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-483d7-es-reviews-and-availability-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -645,18 +1013,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 789,
+                      "duration": 758,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:49.242Z",
+                      "startTime": "2026-12-11T15:10:50.286Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-461bb-anguage-switch-kk-→-ru-→-en-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1111,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:09.566Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-461bb-anguage-switch-kk-→-ru-→-en-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -685,18 +1082,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 339,
+                      "duration": 343,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:50.033Z",
+                      "startTime": "2026-12-11T15:10:51.046Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-982d9-nknown-route-shows-404-page-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 660,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:10.682Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-982d9-nknown-route-shows-404-page-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -725,18 +1151,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 511,
+                      "duration": 521,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:50.374Z",
+                      "startTime": "2026-12-11T15:10:51.396Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-8bc4d-error-is-handled-gracefully-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 720,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:11.345Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-8bc4d-error-is-handled-gracefully-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -765,18 +1220,47 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 958,
+                      "duration": 890,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:50.887Z",
+                      "startTime": "2026-12-11T15:10:51.919Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-52b0d-n-reaches-the-search-button-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:12.066Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/01_public-Public-pages-sea-52b0d-n-reaches-the-search-button-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -822,18 +1306,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1428,
+                      "duration": 1021,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:34.695Z",
+                      "startTime": "2026-12-11T15:10:36.741Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-349e4-alid-data-opens-the-account-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1000,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:55.719Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-349e4-alid-data-opens-the-account-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -862,18 +1375,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 589,
+                      "duration": 746,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:36.539Z",
+                      "startTime": "2026-12-11T15:10:38.124Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-1be37--wrong-password-is-rejected-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 997,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:57.064Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-1be37--wrong-password-is-rejected-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -902,18 +1444,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 474,
+                      "duration": 491,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:37.131Z",
+                      "startTime": "2026-12-11T15:10:38.873Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-29dbd--e-mail-triggers-validation-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 645,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:58.064Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-29dbd--e-mail-triggers-validation-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -942,18 +1513,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 488,
+                      "duration": 442,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:37.607Z",
+                      "startTime": "2026-12-11T15:10:39.367Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-1dd12-is-rejected-on-registration-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 681,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:58.713Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-1dd12-is-rejected-on-registration-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -982,18 +1582,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 366,
+                      "duration": 349,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:38.101Z",
+                      "startTime": "2026-12-11T15:10:39.811Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-fd15a-e-redirects-guests-to-login-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 625,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:10:59.396Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-fd15a-e-redirects-guests-to-login-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1022,18 +1651,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1737,
+                      "duration": 1508,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:38.469Z",
+                      "startTime": "2026-12-11T15:10:40.162Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-20496-erify-→-book-→-pay-→-cancel-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:00.023Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-20496-erify-→-book-→-pay-→-cancel-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1062,18 +1720,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 771,
+                      "duration": 814,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:40.209Z",
+                      "startTime": "2026-12-11T15:10:41.674Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-21343-ser-cannot-open-admin-panel-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1110,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:02.067Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-21343-ser-cannot-open-admin-panel-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1102,18 +1789,47 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1905,
+                      "duration": 1573,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T13:26:40.983Z",
+                      "startTime": "2026-12-11T15:10:42.492Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
                           "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-becd3-s-KPIs-charts-and-audit-log-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1849,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T15:11:03.179Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/02_auth_booking-Auth-booki-becd3-s-KPIs-charts-and-audit-log-webkit/test-finished-1.png"
                         }
                       ]
                     }
@@ -1154,12 +1870,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 854,
+                  "duration": 806,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T13:26:42.897Z",
+                  "startTime": "2026-12-11T15:10:44.074Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1176,25 +1892,83 @@
               "timeout": 45000,
               "annotations": [],
               "expectedStatus": "passed",
-              "projectId": "mobile-chrome",
-              "projectName": "mobile-chrome",
+              "projectId": "webkit",
+              "projectName": "webkit",
               "results": [
                 {
                   "workerIndex": 3,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 1564,
+                  "duration": 1334,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T13:26:54.875Z",
+                  "startTime": "2026-12-11T15:11:05.034Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/03_responsive-WEB-07-catal-9a4cd-orizontal-scroll-responsive-webkit/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chrome",
+              "projectName": "mobile-chrome",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:11:10.352Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "screenshot",
                       "contentType": "image/png",
                       "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/03_responsive-WEB-07-catal-9a4cd-orizontal-scroll-responsive-mobile-chrome/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "tablet-safari",
+              "projectName": "tablet-safari",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1380,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:11:13.741Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/03_responsive-WEB-07-catal-9a4cd-orizontal-scroll-responsive-tablet-safari/test-finished-1.png"
                     }
                   ]
                 }
@@ -1223,12 +1997,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 3538,
+                  "duration": 3540,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T13:26:43.753Z",
+                  "startTime": "2026-12-11T15:10:44.882Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1240,6 +2014,55 @@
                 }
               ],
               "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "viewport is set explicitly; one engine is enough",
+                  "location": {
+                    "file": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs/03_responsive.spec.ts",
+                    "line": 15,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 363,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:11:06.370Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "viewport is set explicitly; one engine is enough",
+                      "location": {
+                        "file": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs/03_responsive.spec.ts",
+                        "line": 15,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/03_responsive-WEB-23-signe-38a34-ader-fits-at-375px-BUG-005--webkit/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
             }
           ],
           "id": "99ba0b3bc398dd551b4f-85f0e8e54453df189e2c",
@@ -1263,12 +2086,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 3508,
+                  "duration": 3354,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T13:26:47.294Z",
+                  "startTime": "2026-12-11T15:10:48.424Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1280,6 +2103,55 @@
                 }
               ],
               "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "viewport is set explicitly; one engine is enough",
+                  "location": {
+                    "file": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs/03_responsive.spec.ts",
+                    "line": 15,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:11:06.735Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "viewport is set explicitly; one engine is enough",
+                      "location": {
+                        "file": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs/03_responsive.spec.ts",
+                        "line": 15,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/03_responsive-WEB-23-signe-9acbf-ader-fits-at-768px-BUG-005--webkit/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
             }
           ],
           "id": "99ba0b3bc398dd551b4f-ad5868313787ef7e5830",
@@ -1303,12 +2175,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 3723,
+                  "duration": 3626,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T13:26:50.808Z",
+                  "startTime": "2026-12-11T15:10:51.780Z",
                   "annotations": [],
                   "attachments": [
                     {
@@ -1320,6 +2192,55 @@
                 }
               ],
               "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "viewport is set explicitly; one engine is enough",
+                  "location": {
+                    "file": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs/03_responsive.spec.ts",
+                    "line": 15,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 370,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T15:11:07.082Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "viewport is set explicitly; one engine is enough",
+                      "location": {
+                        "file": "/Users/farizamels/Desktop/QonaqHub_Exam/tests/ui/specs/03_responsive.spec.ts",
+                        "line": 15,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/farizamels/Desktop/QonaqHub_Exam/reports/playwright/artifacts/03_responsive-WEB-23-signe-55fa3-der-fits-at-1024px-BUG-005--webkit/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
             }
           ],
           "id": "99ba0b3bc398dd551b4f-25c053d1bb2050f629f1",
@@ -1332,10 +2253,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T13:26:31.536Z",
-    "duration": 25135.513,
-    "expected": 27,
-    "skipped": 0,
+    "startTime": "2026-12-11T15:10:33.608Z",
+    "duration": 41887.889,
+    "expected": 51,
+    "skipped": 3,
     "unexpected": 0,
     "flaky": 0
   }

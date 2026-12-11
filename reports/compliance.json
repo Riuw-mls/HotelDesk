@@ -139,7 +139,7 @@
   {
    "n": 10,
    "title": "Web-қосымшаларды тестілеу",
-   "status": "Орындалды (Playwright firefox, webkit: Not Run — қозғалтқыш жүктелмеді)",
+   "status": "Орындалды (Playwright firefox: Not Run — қозғалтқыш іске қосылмады, reports/playwright/firefox_not_run.txt)",
    "files": [
     "reports/playwright/results.json",
     "reports/playwright/html/index.html"
@@ -229,7 +229,7 @@
   {
    "n": 16,
    "title": "«Веб-қосымшаны функционалдық, интерфейстік және автоматтандырылған тестілеу» (10-дәріс)",
-   "status": "Орындалды (Playwright firefox, webkit: Not Run — қозғалтқыш жүктелмеді)",
+   "status": "Орындалды (Playwright firefox: Not Run — қозғалтқыш іске қосылмады, reports/playwright/firefox_not_run.txt)",
    "files": [
     "reports/manual/manual_checklist.json",
     "reports/playwright/results.json"
@@ -259,7 +259,7 @@
   {
    "n": 18,
    "title": "Прокси-серверді браузерге баптау және Docker арқылы қосу (12-дәріс)",
-   "status": "Орындалды (Safari/WebKit жүйелік прокси арқылы: Requires Manual Action; Chromium 8080 және 8090 — орындалды)",
+   "status": "Орындалды (Chromium→8080, Chromium→8090, WebKit→8090 орындалды; Safari қосымшасы жүйелік прокси арқылы — Requires Manual Action)",
    "files": [
     "reports/security/zap_proxy_check.json",
     "security/PROXY_SETUP_KK.md"

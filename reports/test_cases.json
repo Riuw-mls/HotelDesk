@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:34:32",
+ "generated_at": "2026-12-11T20:12:25",
  "cases": [
   {
    "id": "TC-001",
@@ -1252,7 +1252,7 @@
    "data": "—",
    "steps": "1. Каталог ашу",
    "expected": "Көлденең айналдыру жоқ",
-   "actual": "Күтілгендей (2 орындау, 2026-12-11 18:26) · 03_responsive.spec.ts",
+   "actual": "Күтілгендей (4 орындау, 2026-12-11 20:11) · 03_responsive.spec.ts",
    "priority": "Medium",
    "severity": "Minor",
    "status": "Passed",
@@ -1500,6 +1500,6 @@
   "security.xml": "2026-12-11 18:06",
   "system.xml": "2026-12-11 18:06",
   "unit.xml": "2026-12-11 18:06",
-  "junit.xml": "2026-12-11 18:26"
+  "junit.xml": "2026-12-11 20:11"
  }
 }

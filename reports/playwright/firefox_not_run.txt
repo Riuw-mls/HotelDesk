@@ -1,0 +1,16 @@
+Playwright firefox — Not Run (engine cannot launch in this environment)
+Date: 2026-12-11. Engine: firefox-1586 (Nightly.app), downloaded via `npx playwright install firefox`.
+macOS: Darwin 27.2.0, Apple M1 Pro.
+
+Every firefox test fails BEFORE any test code runs, in browserType.launch:
+  <launching> .../firefox-1586/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/.../T/pl...
+  [err] *** You are running in headless mode.
+  [err] Could not find profile folder.
+  <process did exit: exitCode=1>
+Same error when the binary is started directly with an existing empty -profile folder (outside Playwright).
+Quarantine attribute absent (only com.apple.provenance). Chromium and WebKit launch normally on the same machine.
+
+Conclusion: environment/engine incompatibility (Firefox Nightly build vs this macOS or the agent's command sandbox),
+not a QonaqHub defect. The 25 "failed" firefox results of the first full run are launch errors, so firefox is reported
+as Not Run. To retry in a normal terminal:
+  cd tests/ui && npx playwright install --force firefox && npx playwright test --project=firefox

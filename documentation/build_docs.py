@@ -403,9 +403,11 @@ def res_playwright(rep: Report) -> list[str]:
         rep.p(
             "Not Run: "
             + ", ".join(not_run)
-            + " — Firefox/WebKit қозғалтқыштары `npx playwright install firefox webkit` "
-            "арқылы жүктелуде болды (желі жылдамдығы төмен, 90 минутта ~82 МБ), сондықтан бұл жобалар іске қосылмады. "
-            "Жүктелгеннен кейін: cd tests/ui && npx playwright test (барлық 5 жоба). Нәтиже ойдан шығарылмаған."
+            + " — Firefox қозғалтқышы (firefox-1586) бұл ортада іске қосылмады: тест коды басталмай тұрып "
+            "browserType.launch «Could not find profile folder» қатесімен аяқталады (бинарды тікелей іске қосқанда да). "
+            "Бұл QonaqHub ақауы емес, сондықтан нәтиже «failed» емес, Not Run деп көрсетілді. Дәлел: "
+            "reports/playwright/firefox_not_run.txt. Қайталау: npx playwright install --force firefox && "
+            "npx playwright test --project=firefox."
         )
     demo = R / "playwright/headed_demo"
     if demo.exists():
@@ -713,14 +715,16 @@ def compliance() -> list[dict]:
         if t["n"] == 18:
             pbc = load("security/proxy_browser_check.json") or {}
             engines = json.dumps(pbc, ensure_ascii=False)
-            if "webkit" not in engines:
+            if "webkit" in engines:
+                status += " (Chromium→8080, Chromium→8090, WebKit→8090 орындалды; Safari қосымшасы жүйелік прокси арқылы — Requires Manual Action)"
+            else:
                 status += " (Safari/WebKit жүйелік прокси арқылы: Requires Manual Action; Chromium 8080 және 8090 — орындалды)"
         if t["n"] in (10, 16):
             pw = load("playwright/results.json") or {}
             projects = set(re.findall(r'"projectName": "([^"]+)"', json.dumps(pw)))
             missing = [p for p in ("firefox", "webkit") if p not in projects]
             if missing:
-                status += f" (Playwright {', '.join(missing)}: Not Run — қозғалтқыш жүктелмеді)"
+                status += f" (Playwright {', '.join(missing)}: Not Run — қозғалтқыш іске қосылмады, reports/playwright/firefox_not_run.txt)"
         rows.append(
             {
                 "n": t["n"],

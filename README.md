@@ -67,13 +67,13 @@ python documentation/build_excel.py && python documentation/build_charts.py && p
 ## Нәтижелердің шынайылығы
 Барлық сандар (тест саны, coverage, уақыт, p95, RPS, осалдықтар) `reports/` ішіндегі нақты файлдардан алынады.
 Орындалмаған тексеру — **Not Run**, пайдаланушы әрекетін қажет ететін қадам — **Requires Manual Action** (мысалы, GitHub-қа push: `documentation/GITHUB_SETUP_KK.md`).
-Нақты табылған ақаулар: `reports/real_defects_log.md` — BUG-001…BUG-007 (өнім ақаулары) және TS-001…TS-003 (тест/инфрақұрылым ақаулары); барлығы түзетілді, әрқайсысына «дейін» дәлелі сақталған.
+Нақты табылған ақаулар: `reports/real_defects_log.md` — BUG-001…BUG-007 (өнім ақаулары) және TS-001…TS-004 (тест/инфрақұрылым ақаулары); барлығы түзетілді, әрқайсысына «дейін» дәлелі сақталған.
 
 Ашық қалған ескертулер (қолмен тестілеу, түзетілмеген): MAN-01…MAN-04 (`reports/manual/manual_checklist.json`).
 
 Орындалмаған / қолмен әрекет қажет:
-- Playwright firefox, webkit, tablet-safari — **Not Run**, егер қозғалтқыштар жүктелмесе (`cd tests/ui && npx playwright install firefox webkit && npx playwright test`).
+- Playwright: chromium, webkit, mobile-chrome, tablet-safari — 51 өтті, 0 құлады (3 skipped — әдейі). firefox — **Not Run**: қозғалтқыш бұл ортада іске қосылмады (`reports/playwright/firefox_not_run.txt`).
 - GitHub Actions, PR — **Requires Manual Action** (`documentation/GITHUB_SETUP_KK.md`).
-- Safari жүйелік прокси арқылы ZAP — **Requires Manual Action** (`security/PROXY_SETUP_KK.md`).
+- ZAP прокси: Chromium→8080, Chromium→8090 және WebKit (Safari қозғалтқышы)→8090 орындалды; Safari қосымшасы жүйелік прокси арқылы — **Requires Manual Action** (`security/PROXY_SETUP_KK.md`).
 - Құпия деректерді іздеу: `python security/scan_secrets.py` → `reports/security/secrets_scan.json`.
 - Word құжаттарының мазмұнын толтыру: `/Applications/LibreOffice.app/Contents/Resources/python documentation/update_toc.py documentation/practices/*.docx documentation/*.docx`.
