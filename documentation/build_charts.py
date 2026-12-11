@@ -51,7 +51,37 @@ def label_bars(ax, bars, fmt="{:.0f}"):
         )
 
 
+def debug_chart() -> None:
+    d = load("debugging/debugging_results.json")
+    if not d:
+        return
+    names = sorted({k.rsplit("_", 1)[0] for k in d if k.endswith(("_buggy", "_fixed"))})
+    fig, ax = plt.subplots(figsize=(9, 4))
+    xs = range(len(names))
+    for off, kind, color, lab in (
+        (-0.2, "buggy", RED, "Түзетуге дейін (buggy)"),
+        (0.2, "fixed", TEAL, "Түзетуден кейін (fixed)"),
+    ):
+        vals = [d.get(f"{n}_{kind}", {}).get("exit_code", 0) for n in names]
+        bars = ax.bar([x + off for x in xs], [v + 0.04 for v in vals], width=0.38, color=color, label=lab)
+        for b, n in zip(bars, names, strict=True):
+            out = (d.get(f"{n}_{kind}", {}).get("stdout") or "").strip().splitlines()
+            ax.annotate(
+                out[-1][:10] if out else "",
+                (b.get_x() + b.get_width() / 2, b.get_height()),
+                ha="center",
+                va="bottom",
+                fontsize=7,
+            )
+    ax.set_xticks(list(xs), [n.replace("_error", "").replace("_", " ") for n in names])
+    ax.set_yticks([0, 1], ["0 (OK)", "1 (қате)"])
+    ax.legend(fontsize=8)
+    style(ax, "Debugging: процестің exit code-ы және соңғы шығыс жолы (нақты іске қосу)", "", "exit code")
+    save(fig, "debugging_before_after.png")
+
+
 def main() -> None:
+    debug_chart()
     t = load("test_results.json")
     if t:
         s = {k: v for k, v in t["suites"].items() if k != "all_with_coverage"}

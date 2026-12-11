@@ -253,7 +253,7 @@ D: dict[int, dict] = {
             ),
         ],
         "commands": ["python debugging/run_debugging_demo.py", "python -m pdb debugging/buggy/e3_logical_error.py"],
-        "charts": [],
+        "charts": ["charts/debugging_before_after.png"],
         "shots": ["debugging/*.png"],
     },
     8: {
