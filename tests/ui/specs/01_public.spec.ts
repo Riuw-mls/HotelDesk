@@ -41,8 +41,11 @@ test.describe("Public pages, search, filters, sorting", () => {
   test("WEB-13 filters: 5 stars + pool", async ({ page }) => {
     await page.goto("/hotels");
     await page.getByTestId("filter-stars-5").click();
-    await page.getByTestId("filter-pool").check();
-    await expect(page).toHaveURL(/stars=5/);
+    // TS-002: the checkbox is controlled by the URL, React Router 7 updates it in a transition, so
+    // locator.check() (which verifies the state synchronously) failed although the final state was correct.
+    await page.getByTestId("filter-pool").click();
+    await expect(page.getByTestId("filter-pool")).toBeChecked();
+    await expect(page).toHaveURL(/stars=5.*pool=true|pool=true.*stars=5/);
     const count = await page.getByTestId("hotel-card").count();
     expect(count).toBeGreaterThan(0);
     for (const stars of await page.locator(".stars").allTextContents()) expect(stars.startsWith("★★★★★")).toBeTruthy();

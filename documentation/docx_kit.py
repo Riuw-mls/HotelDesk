@@ -87,6 +87,8 @@ class Report:
             hs.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
             for a in ("w:ascii", "w:hAnsi", "w:cs"):
                 hs.element.rPr.rFonts.set(qn(a), FONT)
+            for a in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):  # theme fonts override w:ascii
+                hs.element.rPr.rFonts.attrib.pop(qn(a), None)
             hs.paragraph_format.space_before = Pt(12)
             hs.paragraph_format.space_after = Pt(6)
             hs.paragraph_format.line_spacing = 1.5
@@ -116,22 +118,19 @@ class Report:
         self.p("МАЗМҰНЫ", align="center", bold=True, indent=False)
         para = self.doc.add_paragraph()
         _field(para, 'TOC \\o "1-2" \\h \\z \\u')
-        self.p(
-            "(Мазмұнды жаңарту үшін Word-та: тінтуірдің оң батырмасы → «Обновить поле».)",
-            size=11,
-            italic=True,
-            indent=False,
-        )
         self.page_break()
 
     def h1(self, text: str) -> None:
-        self.doc.add_heading(text, level=1)
+        for r in self.doc.add_heading(text, level=1).runs:
+            _set_font(r, FONT, bold=True, color="000000")
 
     def h2(self, text: str) -> None:
-        self.doc.add_heading(text, level=2)
+        for r in self.doc.add_heading(text, level=2).runs:
+            _set_font(r, FONT, bold=True, color="000000")
 
     def h3(self, text: str) -> None:
-        self.doc.add_heading(text, level=3)
+        for r in self.doc.add_heading(text, level=3).runs:
+            _set_font(r, FONT, bold=True, color="000000")
 
     def p(
         self,

@@ -1,6 +1,6 @@
 {
  "uid": "qonaqhub",
- "title": "QonaqHub \u2014 API monitoring",
+ "title": "QonaqHub — API monitoring",
  "schemaVersion": 39,
  "refresh": "5s",
  "time": {
@@ -95,7 +95,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum(rate(qonaqhub_http_requests_total{status=~\"5..\"}[1m])) / clamp_min(sum(rate(qonaqhub_http_requests_total[1m])),1e-9)",
+     "expr": "(sum(rate(qonaqhub_http_requests_total{status=~\"5..\"}[1m])) or vector(0)) / clamp_min(sum(rate(qonaqhub_http_requests_total[1m])),1e-9)",
      "legendFormat": "5xx",
      "datasource": {
       "type": "prometheus",
@@ -134,7 +134,8 @@
       "uid": "qonaqhub-prom"
      }
     }
-   ]
+   ],
+   "description": "process_* metrics are exported by prometheus_client only on Linux (/proc). Shows \"No data\" when the backend runs natively on macOS; available for the Docker backend (docker compose --profile full)."
   },
   {
    "id": 5,
@@ -280,7 +281,8 @@
       "uid": "qonaqhub-prom"
      }
     }
-   ]
+   ],
+   "description": "process_* metrics are exported by prometheus_client only on Linux (/proc). Shows \"No data\" when the backend runs natively on macOS; available for the Docker backend (docker compose --profile full)."
   }
  ],
  "tags": [

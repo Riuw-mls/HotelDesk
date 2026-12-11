@@ -19,8 +19,9 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:5175",
     screenshot: "on",
-    video: "retain-on-failure",
-    trace: "retain-on-failure",
+    // PW_VIDEO=on / PW_TRACE=on record artifacts for every test (used for the headed demo run)
+    video: (process.env.PW_VIDEO as "on" | undefined) ?? "retain-on-failure",
+    trace: (process.env.PW_TRACE as "on" | undefined) ?? "retain-on-failure",
     locale: "kk-KZ",
   },
   projects: [

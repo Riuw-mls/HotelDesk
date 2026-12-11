@@ -369,7 +369,7 @@
    "tests": [
     "perf:k6_load2min_50"
    ],
-   "status": "Not Run"
+   "status": "Passed"
   },
   {
    "id": "NFR-02",
@@ -384,7 +384,7 @@
     "perf:k6_stress",
     "tests/integration/test_resilience.py::test_pool_exhaustion_is_reported_as_503"
    ],
-   "status": "Not Run"
+   "status": "Passed"
   },
   {
    "id": "NFR-03",

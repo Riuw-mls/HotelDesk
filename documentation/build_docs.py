@@ -604,7 +604,13 @@ def practice(t: dict, rep: Report | None = None, standalone: bool = True) -> Rep
     if not drawn:
         rep.p("Бұл тапсырма үшін график әлі жасалмаған (Not Run).")
     rep.h2("11. Нақты скриншоттар")
-    shots = shots_for(d.get("shots", []) + t.get("screenshots", []))
+    drawn_charts = {(SHOTS / ch).resolve() for ch in d.get("charts", [])}
+    # section 11 = real screenshots; charts/diagrams are already in section 10
+    shots = [
+        s
+        for s in shots_for(d.get("shots", []) + t.get("screenshots", []))
+        if s.resolve() not in drawn_charts and "charts" not in s.parts and "diagrams" not in s.parts
+    ]
     for s in shots:
         rep.image(s, f"Скриншот: {s.relative_to(SHOTS)}", width_cm=15)
     if not shots:

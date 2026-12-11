@@ -621,7 +621,7 @@ D: dict[int, dict] = {
             "python security/run_zap.py proxy-down",
         ],
         "charts": ["diagrams/proxy_scheme.png"],
-        "shots": ["zap/*.png", "proxy/*.png"],
+        "shots": ["proxy/*.png"],
     },
     19: {
         "process": [
