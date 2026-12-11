@@ -197,7 +197,24 @@ class Report:
                 para = cells[i].paragraphs[0]
                 para.paragraph_format.line_spacing = 1.0
                 _set_font(para.add_run("" if v is None else str(v)), size=size)
+        if not widths:  # proportional to content length, so long text columns get the room
+            lens = [
+                min(max([len(str(c))] + [len("" if r[i] is None else str(r[i])) for r in rows if i < len(r)]), 60)
+                for i, c in enumerate(cols)
+            ]
+            lens = [max(n, 4) for n in lens]
+            total = sum(lens)
+            widths = [max(1.4, 16.5 * n / total) for n in lens]
+        t.autofit = False
         if widths:
+            for i, w in enumerate(widths):  # tblGrid widths: LibreOffice/Word use these for layout
+                t.columns[i].width = Cm(w)
+            tblw = t._tbl.tblPr.find(qn("w:tblW"))
+            if tblw is None:
+                tblw = OxmlElement("w:tblW")
+                t._tbl.tblPr.append(tblw)
+            tblw.set(qn("w:type"), "dxa")
+            tblw.set(qn("w:w"), str(int(sum(widths) * 567)))
             for row in t.rows:
                 for i, w in enumerate(widths):
                     row.cells[i].width = Cm(w)
@@ -211,7 +228,15 @@ class Report:
         para = self.doc.add_paragraph()
         para.alignment = WD_ALIGN_PARAGRAPH.CENTER
         para.paragraph_format.keep_with_next = True
-        para.add_run().add_picture(str(path), width=Cm(width_cm))
+        from PIL import Image  # local import: only needed for picture sizing
+
+        with Image.open(path) as im:
+            ratio = im.height / im.width
+        max_h = 18.0  # cm: keeps the picture and its caption on one A4 page
+        if width_cm * ratio > max_h:
+            para.add_run().add_picture(str(path), height=Cm(max_h))
+        else:
+            para.add_run().add_picture(str(path), width=Cm(width_cm))
         self.p(f"Сурет {self.fig} – {caption}", align="center", indent=False, size=14)
         return True
 

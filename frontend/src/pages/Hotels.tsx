@@ -23,11 +23,16 @@ export default function Hotels() {
 
   const qs = params.toString();
   useEffect(() => {
+    // BUG-007: ignore (and abort) the response of an outdated query, otherwise a slower earlier
+    // response could overwrite the list for the current filters/sort.
+    let current = true;
+    const ctrl = new AbortController();
     setLoading(true);
-    api<HotelPage>(`/api/hotels?${qs}`)
-      .then((d) => { setData(d); setError(""); })
-      .catch((e: Error) => setError(e.message === "NETWORK" ? t("error_network") : e.message))
-      .finally(() => setLoading(false));
+    api<HotelPage>(`/api/hotels?${qs}`, { signal: ctrl.signal })
+      .then((d) => { if (current) { setData(d); setError(""); } })
+      .catch((e: Error) => { if (current) setError(e.message === "NETWORK" ? t("error_network") : e.message); })
+      .finally(() => { if (current) setLoading(false); });
+    return () => { current = false; ctrl.abort(); };
   }, [qs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (key: string, value: string | null) => {

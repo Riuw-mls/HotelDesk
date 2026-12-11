@@ -363,7 +363,7 @@ TASKS: list[dict] = [
             {"path": "debugging/logging_demo.py", "explain": "logging арқылы ақауды табу."},
         ],
         "run": ["debugging"],
-        "screenshots": [],
+        "screenshots": ["debugging/*.png"],
         "reports": [
             {"label": "Debugging нәтижелері (txt)", "path": "reports/debugging/debugging_results.txt"},
             {"label": "Logging файлы", "path": "reports/debugging/logging_demo.log"},
@@ -807,7 +807,7 @@ TASKS: list[dict] = [
         "tools": ["Chrome DevTools (Elements, Network, Console)", "Playwright", "Чек-листтер"],
         "steps": [
             "1-кезең: функциялар — тіркелу, кіру, іздеу, қарау, брондау.",
-            "2-кезең: WEB-01…WEB-23 тест-кейстер.",
+            "2-кезең: WEB-01…WEB-24 тест-кейстер.",
             "3-кезең: қолмен тестілеу чек-листі + DevTools Network скриншоттары.",
             "4-кезең: Playwright тесттері.",
             "5-кезең: Bug Report.",

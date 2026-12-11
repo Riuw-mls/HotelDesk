@@ -1,0 +1,15 @@
+BUG-007 — /hotels: устаревший ответ API перезаписывает отсортированный список (race condition)
+Обнаружено: 2026-12-11, полный прогон Playwright, WEB-14 (chromium) — 1 failed; --repeat-each=5: 4 failed / 1 passed;
+с expect.poll(10 c) вместо sleep — 10/10 failed (список так и не становится отсортированным).
+Скриншот: screenshots/ui/bug007_before_fix.png
+
+Воспроизведение (tests/ui, Playwright-скрипт, лог запросов /api/hotels на http://localhost:5173):
+ прогон 2:  REQ page_size=50 (x2, React StrictMode) → REQ page_size=50&sort=price_asc
+            DONE page_size=50 → DONE ...sort=price_asc (303ms) → DONE page_size=50 (304ms)  ← пришёл последним
+            цены на экране: 30000, 23000, 41000, 33000, 22000, 13000  (выбрано «Арзаннан қымбатқа»)
+ прогон 3:  то же самое
+ прогон 1:  ответы пришли в порядке запросов → 9000, 12000, 13000 … (корректно)
+API сам сортирует верно: GET /api/hotels?sort=price_asc → 9000, 12000, 13000, 14000 …
+
+Причина: frontend/src/pages/Hotels.tsx — useEffect([qs]) вызывает api() и делает setData() без отмены/проверки
+актуальности; ответ на старый qs, пришедший позже, перезаписывает данные для нового qs.

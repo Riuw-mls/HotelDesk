@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:15:50",
+ "generated_at": "2026-12-11T18:28:57",
  "cases": [
   {
    "id": "TC-001",
@@ -1252,10 +1252,10 @@
    "data": "—",
    "steps": "1. Каталог ашу",
    "expected": "Көлденең айналдыру жоқ",
-   "actual": "Not Run — тест әлі орындалмаған",
+   "actual": "Күтілгендей (2 орындау, 2026-12-11 18:26) · 03_responsive.spec.ts",
    "priority": "Medium",
    "severity": "Minor",
-   "status": "Not Run",
+   "status": "Passed",
    "automation": "Automated",
    "tool": "Playwright",
    "technique": "Responsive",
@@ -1499,6 +1499,7 @@
   "regression.xml": "2026-12-11 18:07",
   "security.xml": "2026-12-11 18:06",
   "system.xml": "2026-12-11 18:06",
-  "unit.xml": "2026-12-11 18:06"
+  "unit.xml": "2026-12-11 18:06",
+  "junit.xml": "2026-12-11 18:26"
  }
 }

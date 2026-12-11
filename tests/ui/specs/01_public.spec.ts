@@ -56,8 +56,30 @@ test.describe("Public pages, search, filters, sorting", () => {
     await page.goto("/hotels?page_size=50");
     await page.getByTestId("sort-select").selectOption("price_asc");
     await expect(page).toHaveURL(/sort=price_asc/);
-    await page.waitForTimeout(400);
-    const prices = (await page.getByTestId("hotel-price").evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-price")))));
+    // poll until the DOM is sorted (no fixed sleep); BUG-007 made this fail even after 10 s
+    const readPrices = () =>
+      page.getByTestId("hotel-price").evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-price"))));
+    await expect
+      .poll(async () => {
+        const prices = await readPrices();
+        return prices.length > 1 && prices.every((p, i) => i === 0 || prices[i - 1] <= p);
+      }, { timeout: 10_000 })
+      .toBe(true);
+  });
+
+  test("WEB-24 slower outdated response does not overwrite the sorted list (BUG-007)", async ({ page }) => {
+    // Delay every unsorted /api/hotels response so it arrives AFTER the price_asc one (worst-case network order)
+    await page.route(/\/api\/hotels\?(?!.*sort=)/, async (route) => {
+      const response = await route.fetch();
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.fulfill({ response }).catch(() => undefined); // aborted by the page after the fix
+    });
+    await page.goto("/hotels?page_size=50");
+    await page.getByTestId("sort-select").selectOption("price_asc");
+    await expect(page).toHaveURL(/sort=price_asc/);
+    await page.waitForTimeout(2500); // let the delayed stale response arrive
+    const prices = await page.getByTestId("hotel-price").evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-price"))));
+    expect(prices.length).toBeGreaterThan(1);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
   });
 

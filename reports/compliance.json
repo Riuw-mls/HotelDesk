@@ -1,0 +1,290 @@
+{
+ "generated_at": "2026-12-11",
+ "rows": [
+  {
+   "n": 1,
+   "title": "Бағдарламалық қосымшаның сапасын талдау және тестілеу талаптарын анықтау",
+   "status": "Орындалды",
+   "files": [
+    "reports/rtm.json",
+    "documentation/Test_Cases.xlsx"
+   ],
+   "present": [
+    "reports/rtm.json",
+    "documentation/Test_Cases.xlsx"
+   ],
+   "report": "documentation/practices/Practice_01.docx",
+   "qa_center": "http://localhost:5174/tasks/1"
+  },
+  {
+   "n": 2,
+   "title": "Тестілеу стратегиясы және Software Testing Life Cycle (STLC)",
+   "status": "Орындалды",
+   "files": [
+    "documentation/Test_Plan.docx",
+    "reports/test_results.json"
+   ],
+   "present": [
+    "documentation/Test_Plan.docx",
+    "reports/test_results.json"
+   ],
+   "report": "documentation/practices/Practice_02.docx",
+   "qa_center": "http://localhost:5174/tasks/2"
+  },
+  {
+   "n": 3,
+   "title": "Тестілеу деңгейлері: Unit, Integration, System және Acceptance Testing",
+   "status": "Орындалды",
+   "files": [
+    "reports/pytest/integration.xml",
+    "reports/pytest/system.xml"
+   ],
+   "present": [
+    "reports/pytest/integration.xml",
+    "reports/pytest/system.xml"
+   ],
+   "report": "documentation/practices/Practice_03.docx",
+   "qa_center": "http://localhost:5174/tasks/3"
+  },
+  {
+   "n": 4,
+   "title": "Black-box және White-box тестілеу әдістері",
+   "status": "Орындалды",
+   "files": [
+    "reports/coverage/coverage.json",
+    "tests/unit/test_blackbox.py"
+   ],
+   "present": [
+    "reports/coverage/coverage.json",
+    "tests/unit/test_blackbox.py"
+   ],
+   "report": "documentation/practices/Practice_04.docx",
+   "qa_center": "http://localhost:5174/tasks/4"
+  },
+  {
+   "n": 5,
+   "title": "Test Case және Test Scenario жобалау",
+   "status": "Орындалды",
+   "files": [
+    "documentation/Test_Cases.xlsx",
+    "reports/defects.json"
+   ],
+   "present": [
+    "documentation/Test_Cases.xlsx",
+    "reports/defects.json"
+   ],
+   "report": "documentation/practices/Practice_05.docx",
+   "qa_center": "http://localhost:5174/tasks/5"
+  },
+  {
+   "n": 6,
+   "title": "Unit Testing және автоматтандырылған тестілеу",
+   "status": "Орындалды",
+   "files": [
+    "reports/pytest/unit.xml",
+    "reports/coverage/html/index.html"
+   ],
+   "present": [
+    "reports/pytest/unit.xml",
+    "reports/coverage/html/index.html"
+   ],
+   "report": "documentation/practices/Practice_06.docx",
+   "qa_center": "http://localhost:5174/tasks/6"
+  },
+  {
+   "n": 7,
+   "title": "Debugging – бағдарламалық қателерді анықтау және түзету",
+   "status": "Орындалды",
+   "files": [
+    "reports/debugging/debugging_results.json",
+    "debugging/fixed"
+   ],
+   "present": [
+    "reports/debugging/debugging_results.json",
+    "debugging/fixed"
+   ],
+   "report": "documentation/practices/Practice_07.docx",
+   "qa_center": "http://localhost:5174/tasks/7"
+  },
+  {
+   "n": 8,
+   "title": "Static Code Analysis және Code Review",
+   "status": "Орындалды",
+   "files": [
+    "reports/static/summary.json",
+    ".github/pull_request_template.md"
+   ],
+   "present": [
+    "reports/static/summary.json",
+    ".github/pull_request_template.md"
+   ],
+   "report": "documentation/practices/Practice_08.docx",
+   "qa_center": "http://localhost:5174/tasks/8"
+  },
+  {
+   "n": 9,
+   "title": "REST API тестілеу",
+   "status": "Орындалды",
+   "files": [
+    "reports/postman/api.json",
+    "reports/pytest/api.xml"
+   ],
+   "present": [
+    "reports/postman/api.json",
+    "reports/pytest/api.xml"
+   ],
+   "report": "documentation/practices/Practice_09.docx",
+   "qa_center": "http://localhost:5174/tasks/9"
+  },
+  {
+   "n": 10,
+   "title": "Web-қосымшаларды тестілеу",
+   "status": "Орындалды (Playwright firefox, webkit: Not Run — қозғалтқыш жүктелмеді)",
+   "files": [
+    "reports/playwright/results.json",
+    "reports/playwright/html/index.html"
+   ],
+   "present": [
+    "reports/playwright/results.json",
+    "reports/playwright/html/index.html"
+   ],
+   "report": "documentation/practices/Practice_10.docx",
+   "qa_center": "http://localhost:5174/tasks/10"
+  },
+  {
+   "n": 11,
+   "title": "Performance және Load Testing",
+   "status": "Орындалды",
+   "files": [
+    "reports/performance/summary.json",
+    "reports/performance/analysis.json"
+   ],
+   "present": [
+    "reports/performance/summary.json",
+    "reports/performance/analysis.json"
+   ],
+   "report": "documentation/practices/Practice_11.docx",
+   "qa_center": "http://localhost:5174/tasks/11"
+  },
+  {
+   "n": 12,
+   "title": "Security Testing және OWASP Top 10",
+   "status": "Орындалды",
+   "files": [
+    "reports/security/summary.json",
+    "reports/pytest/security.xml"
+   ],
+   "present": [
+    "reports/security/summary.json",
+    "reports/pytest/security.xml"
+   ],
+   "report": "documentation/practices/Practice_12.docx",
+   "qa_center": "http://localhost:5174/tasks/12"
+  },
+  {
+   "n": 13,
+   "title": "Regression Testing және Test Automation",
+   "status": "Орындалды",
+   "files": [
+    "reports/regression/summary.json",
+    "reports/regression/flaky_detection.json"
+   ],
+   "present": [
+    "reports/regression/summary.json",
+    "reports/regression/flaky_detection.json"
+   ],
+   "report": "documentation/practices/Practice_13.docx",
+   "qa_center": "http://localhost:5174/tasks/13"
+  },
+  {
+   "n": 14,
+   "title": "CI/CD және Continuous Testing",
+   "status": "Орындалды (GitHub Actions: Requires Manual Action)",
+   "files": [
+    "reports/ci/summary.json",
+    ".github/workflows/ci.yml"
+   ],
+   "present": [
+    "reports/ci/summary.json",
+    ".github/workflows/ci.yml"
+   ],
+   "report": "documentation/practices/Practice_14.docx",
+   "qa_center": "http://localhost:5174/tasks/14"
+  },
+  {
+   "n": 15,
+   "title": "Интеграциялық және API тестілеу (9-дәрісте берілген тапсырма)",
+   "status": "Орындалды",
+   "files": [
+    "reports/postman/chain.json",
+    "reports/postman/db_integrity.json"
+   ],
+   "present": [
+    "reports/postman/chain.json",
+    "reports/postman/db_integrity.json"
+   ],
+   "report": "documentation/practices/Practice_15.docx",
+   "qa_center": "http://localhost:5174/tasks/15"
+  },
+  {
+   "n": 16,
+   "title": "«Веб-қосымшаны функционалдық, интерфейстік және автоматтандырылған тестілеу» (10-дәріс)",
+   "status": "Орындалды (Playwright firefox, webkit: Not Run — қозғалтқыш жүктелмеді)",
+   "files": [
+    "reports/manual/manual_checklist.json",
+    "reports/playwright/results.json"
+   ],
+   "present": [
+    "reports/manual/manual_checklist.json",
+    "reports/playwright/results.json"
+   ],
+   "report": "documentation/practices/Practice_16.docx",
+   "qa_center": "http://localhost:5174/tasks/16"
+  },
+  {
+   "n": 17,
+   "title": "«Веб-қосымшаның өнімділігін JMeter және k6 көмегімен тестілеу» (11-дәріс)",
+   "status": "Орындалды",
+   "files": [
+    "reports/performance/summary.json",
+    "reports/performance/performance_results.xlsx"
+   ],
+   "present": [
+    "reports/performance/summary.json",
+    "reports/performance/performance_results.xlsx"
+   ],
+   "report": "documentation/practices/Practice_17.docx",
+   "qa_center": "http://localhost:5174/tasks/17"
+  },
+  {
+   "n": 18,
+   "title": "Прокси-серверді браузерге баптау және Docker арқылы қосу (12-дәріс)",
+   "status": "Орындалды (Safari/WebKit жүйелік прокси арқылы: Requires Manual Action; Chromium 8080 және 8090 — орындалды)",
+   "files": [
+    "reports/security/zap_proxy_check.json",
+    "security/PROXY_SETUP_KK.md"
+   ],
+   "present": [
+    "reports/security/zap_proxy_check.json",
+    "security/PROXY_SETUP_KK.md"
+   ],
+   "report": "documentation/practices/Practice_18.docx",
+   "qa_center": "http://localhost:5174/tasks/18"
+  },
+  {
+   "n": 19,
+   "title": "OWASP ZAP арқылы web-сайтты қауіпсіздікке тексеру және GitHub Actions арқылы автоматты қауіпсіздік тексеру",
+   "status": "Орындалды (GitHub Actions: Requires Manual Action)",
+   "files": [
+    "reports/security/zap_baseline.json",
+    ".github/workflows/security.yml"
+   ],
+   "present": [
+    "reports/security/zap_baseline.json",
+    ".github/workflows/security.yml"
+   ],
+   "report": "documentation/practices/Practice_19.docx",
+   "qa_center": "http://localhost:5174/tasks/19"
+  }
+ ]
+}

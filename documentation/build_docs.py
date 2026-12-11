@@ -239,6 +239,7 @@ def res_security(rep: Report) -> list[str]:
             "OWASP ZAP ескертулері (нақты сканерлеу)",
             ["Скан", "Ескерту", "Тәуекел", "CWE", "Даналар"],
             [[k, a["name"], a["risk"], a["cweid"], a["count"]] for k, a in alerts],
+            [2.6, 8.4, 2.4, 1.4, 1.6],
             size=10,
         )
         hi = sum(1 for _, a in alerts if a["riskcode"] == "3")
@@ -254,7 +255,10 @@ def res_security(rep: Report) -> list[str]:
     st = (load("static/summary.json") or {}).get("after") or (load("static/summary.json") or {}).get("before")
     if st:
         out.append(
-            f"Bandit: {st['bandit']['issues']} ескерту ({st['bandit']['by_severity']}); pip-audit: {st.get('pip_audit', {}).get('vulnerabilities', NR)} осалдық."
+            f"Bandit: {st['bandit']['issues']} ескерту"
+            + (f" ({st['bandit']['by_severity']})" if st["bandit"]["by_severity"] else "")
+            + "; "
+            + f"pip-audit: {st.get('pip_audit', {}).get('vulnerabilities', NR)} осалдық."
         )
         if st.get("pip_audit", {}).get("items"):
             rep.table(
@@ -387,11 +391,29 @@ def res_playwright(rep: Report) -> list[str]:
 
     for s in pw.get("suites", []):
         walk(s)
+    configured = ["chromium", "firefox", "webkit", "mobile-chrome", "tablet-safari"]
+    not_run = [p for p in configured if p not in rows]
     rep.table(
         "Playwright: жобалар бойынша",
         ["Жоба", "Өтті", "Құлады", "Өткізілді"],
-        [[k, v["passed"], v["failed"], v["skipped"]] for k, v in rows.items()],
+        [[k, v["passed"], v["failed"], v["skipped"]] for k, v in rows.items()]
+        + [[p, "Not Run", "Not Run", "Not Run"] for p in not_run],
     )
+    if not_run:
+        rep.p(
+            "Not Run: "
+            + ", ".join(not_run)
+            + " — Firefox/WebKit қозғалтқыштары `npx playwright install firefox webkit` "
+            "арқылы жүктелуде болды (желі жылдамдығы төмен, 90 минутта ~82 МБ), сондықтан бұл жобалар іске қосылмады. "
+            "Жүктелгеннен кейін: cd tests/ui && npx playwright test (барлық 5 жоба). Нәтиже ойдан шығарылмаған."
+        )
+    demo = R / "playwright/headed_demo"
+    if demo.exists():
+        rep.p(
+            "Headed режимі: WEB-19 chromium-да --headed арқылы көрінетін браузерде орындалды (өтті); "
+            "видео мен трасса reports/playwright/headed_demo/ қалтасында (WEB-19_headed_video.webm, WEB-19_trace.zip). "
+            "Headless режимі — жоғарыдағы толық прогон."
+        )
     rep.table(
         "Playwright: тесттер (chromium)",
         ["Тест", "Жоба", "Нәтиже", "Уақыт, с"],
@@ -520,6 +542,7 @@ def res_manual(rep: Report) -> list[str]:
         "Қолмен тестілеу (чек-лист) нәтижелері",
         ["Аймақ", "Тексеру", "Нәтиже", "Ескерту"],
         [[i["area"], i["item"], i["result"], i.get("note", "")] for i in m["items"]],
+        [3.0, 5.0, 2.4, 6.6],
         size=10,
     )
     return [
@@ -618,7 +641,8 @@ def practice(t: dict, rep: Report | None = None, standalone: bool = True) -> Rep
         if s.resolve() not in drawn_charts and "charts" not in s.parts and "diagrams" not in s.parts
     ]
     for s in shots:
-        rep.image(s, f"Скриншот: {s.relative_to(SHOTS)}", width_cm=15)
+        label = "Сақталған нақты консоль шығысының бейнесі" if "debugging" in s.parts else "Скриншот"
+        rep.image(s, f"{label}: {s.relative_to(SHOTS)}", width_cm=15)
     if not shots:
         rep.p("Скриншоттар: Not Run (сәйкес тексеру әлі орындалмаған немесе скриншот жасалмаған).")
     rep.h2("12. Нәтижелерді талдау")
@@ -686,8 +710,17 @@ def compliance() -> list[dict]:
         status = "Орындалды" if len(have) == len(files) else "Ішінара" if have else NR
         if t["n"] in (14, 19):
             status += " (GitHub Actions: Requires Manual Action)"
-        if t["n"] == 18 and not (R / "security/proxy_browser_check.json").exists():
-            status += " (браузер скриншоттары: Requires Manual Action)"
+        if t["n"] == 18:
+            pbc = load("security/proxy_browser_check.json") or {}
+            engines = json.dumps(pbc, ensure_ascii=False)
+            if "webkit" not in engines:
+                status += " (Safari/WebKit жүйелік прокси арқылы: Requires Manual Action; Chromium 8080 және 8090 — орындалды)"
+        if t["n"] in (10, 16):
+            pw = load("playwright/results.json") or {}
+            projects = set(re.findall(r'"projectName": "([^"]+)"', json.dumps(pw)))
+            missing = [p for p in ("firefox", "webkit") if p not in projects]
+            if missing:
+                status += f" (Playwright {', '.join(missing)}: Not Run — қозғалтқыш жүктелмеді)"
         rows.append(
             {
                 "n": t["n"],

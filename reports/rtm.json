@@ -440,7 +440,7 @@
    "tests": [
     "WEB-07"
    ],
-   "status": "Not Run"
+   "status": "Passed"
   },
   {
    "id": "NFR-07",

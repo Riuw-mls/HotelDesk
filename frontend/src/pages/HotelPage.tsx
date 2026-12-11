@@ -20,8 +20,12 @@ export default function HotelPage() {
   const guests = Number(params.get("guests") ?? 2);
 
   useEffect(() => {
-    api<HotelDetail>(`/api/hotels/${id}?check_in=${checkIn}&check_out=${checkOut}`)
-      .then(setHotel).catch((e: Error & { status?: number }) => setError(e.status === 404 ? t("not_found") : t("error_network")));
+    let current = true; // BUG-007 pattern: drop responses for outdated dates
+    const ctrl = new AbortController();
+    api<HotelDetail>(`/api/hotels/${id}?check_in=${checkIn}&check_out=${checkOut}`, { signal: ctrl.signal })
+      .then((h) => { if (current) setHotel(h); })
+      .catch((e: Error & { status?: number }) => { if (current) setError(e.status === 404 ? t("not_found") : t("error_network")); });
+    return () => { current = false; ctrl.abort(); };
   }, [id, checkIn, checkOut]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (user) api<HotelCard[]>("/api/favorites").then((f) => setFav(f.some((h) => String(h.id) === id))).catch(() => undefined);

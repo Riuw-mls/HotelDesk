@@ -1,0 +1,201 @@
+<testsuites id="" name="" tests="27" failures="0" skipped="0" errors="0" time="25.135513">
+<testsuite name="01_public.spec.ts" timestamp="2026-12-11T13:26:34.368Z" hostname="chromium" tests="13" failures="0" skipped="0" time="16.708" errors="0">
+<testcase name="Public pages, search, filters, sorting › WEB-01 home page loads with destinations, featured hotels and offers @responsive" classname="01_public.spec.ts" time="2.238">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-fec62-otels-and-offers-responsive-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-05 search by city and dates shows matching hotels" classname="01_public.spec.ts" time="1.977">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-cad23-dates-shows-matching-hotels-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-11 search form validates check-out before check-in" classname="01_public.spec.ts" time="1.699">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-c50fc-s-check-out-before-check-in-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-12 BVA: 31 nights is rejected by the search form" classname="01_public.spec.ts" time="1.808">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-9e7bf-rejected-by-the-search-form-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-13 filters: 5 stars + pool" classname="01_public.spec.ts" time="1">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-84715-WEB-13-filters-5-stars-pool-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-14 sort by price ascending" classname="01_public.spec.ts" time="0.848">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-8ae7b--14-sort-by-price-ascending-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-24 slower outdated response does not overwrite the sorted list (BUG-007)" classname="01_public.spec.ts" time="3.395">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-6d104-te-the-sorted-list-BUG-007--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-06 no results shows a friendly message" classname="01_public.spec.ts" time="0.494">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-bfc8c-ts-shows-a-friendly-message-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-15 hotel page shows rooms, rules, reviews and availability" classname="01_public.spec.ts" time="0.652">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-483d7-es-reviews-and-availability-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-16 language switch kk → ru → en" classname="01_public.spec.ts" time="0.789">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-461bb-anguage-switch-kk-→-ru-→-en-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-17 unknown route shows 404 page" classname="01_public.spec.ts" time="0.339">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-982d9-nknown-route-shows-404-page-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-10 network error is handled gracefully" classname="01_public.spec.ts" time="0.511">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-8bc4d-error-is-handled-gracefully-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Public pages, search, filters, sorting › WEB-08 keyboard navigation reaches the search button" classname="01_public.spec.ts" time="0.958">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-52b0d-n-reaches-the-search-button-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="02_auth_booking.spec.ts" timestamp="2026-12-11T13:26:34.368Z" hostname="chromium" tests="8" failures="0" skipped="0" time="7.758" errors="0">
+<testcase name="Auth, booking, account, admin › WEB-02 login with valid data opens the account" classname="02_auth_booking.spec.ts" time="1.428">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-349e4-alid-data-opens-the-account-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-03 wrong password is rejected" classname="02_auth_booking.spec.ts" time="0.589">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-1be37--wrong-password-is-rejected-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-04 empty e-mail triggers validation" classname="02_auth_booking.spec.ts" time="0.474">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-29dbd--e-mail-triggers-validation-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-18 weak password is rejected on registration" classname="02_auth_booking.spec.ts" time="0.488">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-1dd12-is-rejected-on-registration-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-09 protected page redirects guests to login" classname="02_auth_booking.spec.ts" time="0.366">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-fd15a-e-redirects-guests-to-login-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-19 full booking: register → verify → book → pay → cancel" classname="02_auth_booking.spec.ts" time="1.737">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-20496-erify-→-book-→-pay-→-cancel-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-20 regular user cannot open admin panel" classname="02_auth_booking.spec.ts" time="0.771">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-21343-ser-cannot-open-admin-panel-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auth, booking, account, admin › WEB-21 admin dashboard shows KPIs, charts and audit log" classname="02_auth_booking.spec.ts" time="1.905">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/02_auth_booking-Auth-booki-becd3-s-KPIs-charts-and-audit-log-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="03_responsive.spec.ts" timestamp="2026-12-11T13:26:34.368Z" hostname="chromium" tests="4" failures="0" skipped="0" time="11.623" errors="0">
+<testcase name="WEB-07 catalog adapts to mobile/tablet without horizontal scroll @responsive" classname="03_responsive.spec.ts" time="0.854">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/03_responsive-WEB-07-catal-9a4cd-orizontal-scroll-responsive-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="WEB-23 signed-in admin header fits at 375px (BUG-005)" classname="03_responsive.spec.ts" time="3.538">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/03_responsive-WEB-23-signe-38a34-ader-fits-at-375px-BUG-005--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="WEB-23 signed-in admin header fits at 768px (BUG-005)" classname="03_responsive.spec.ts" time="3.508">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/03_responsive-WEB-23-signe-9acbf-ader-fits-at-768px-BUG-005--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="WEB-23 signed-in admin header fits at 1024px (BUG-005)" classname="03_responsive.spec.ts" time="3.723">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/03_responsive-WEB-23-signe-55fa3-der-fits-at-1024px-BUG-005--chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="01_public.spec.ts" timestamp="2026-12-11T13:26:34.368Z" hostname="mobile-chrome" tests="1" failures="0" skipped="0" time="2.217" errors="0">
+<testcase name="Public pages, search, filters, sorting › WEB-01 home page loads with destinations, featured hotels and offers @responsive" classname="01_public.spec.ts" time="2.217">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/01_public-Public-pages-sea-fec62-otels-and-offers-responsive-mobile-chrome/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="03_responsive.spec.ts" timestamp="2026-12-11T13:26:34.368Z" hostname="mobile-chrome" tests="1" failures="0" skipped="0" time="1.564" errors="0">
+<testcase name="WEB-07 catalog adapts to mobile/tablet without horizontal scroll @responsive" classname="03_responsive.spec.ts" time="1.564">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/03_responsive-WEB-07-catal-9a4cd-orizontal-scroll-responsive-mobile-chrome/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

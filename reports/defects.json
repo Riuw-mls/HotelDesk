@@ -121,6 +121,36 @@
    "evidence": "Fixed"
   },
   {
+   "id": "TS-003",
+   "kind": "real",
+   "title": "`.github/workflows/security.yml` не парсится: строка 66, «mapping values are not allowed» — GitHub Actions отклонил бы весь Security workflow",
+   "module": "Финальная проверка: YAML-валидация workflow (PyYAML)",
+   "severity": "Major",
+   "priority": "P1",
+   "status": "Fixed",
+   "steps": "Финальная проверка: YAML-валидация workflow (PyYAML)",
+   "expected": "Сұрау сәтті өңделеді",
+   "actual": "`.github/workflows/security.yml` не парсится: строка 66, «mapping values are not allowed» — GitHub Actions отклонил бы весь Security workflow",
+   "cause": "В имени шага `Start QonaqHub (docker compose: db + backend)` двоеточие с пробелом без кавычек",
+   "fix": "Имя шага взято в кавычки; оба workflow валидируются (ci: 8 jobs, security: 4 jobs)",
+   "evidence": "Fixed"
+  },
+  {
+   "id": "BUG-007",
+   "kind": "real",
+   "title": "/hotels: при выборе «дешевле → дороже» список остаётся несортированным (30 000 → 23 000 → 41 000), хотя API отдаёт 9 000 → 12 000 → 13 000. Лог сети: ответ на с",
+   "module": "Полный прогон Playwright (chromium): WEB-14 1 failed; --repeat-each=5 → 4 failed; с expect.poll 10 с → 10/10 failed",
+   "severity": "Major",
+   "priority": "P1",
+   "status": "Fixed",
+   "steps": "Полный прогон Playwright (chromium): WEB-14 1 failed; --repeat-each=5 → 4 failed; с expect.poll 10 с → 10/10 failed",
+   "expected": "Сұрау сәтті өңделеді",
+   "actual": "/hotels: при выборе «дешевле → дороже» список остаётся несортированным (30 000 → 23 000 → 41 000), хотя API отдаёт 9 000 → 12 000 → 13 000. Лог сети: ответ на старый запрос (без sort) приходит позже ответа price_asc (2 из 3 прогонов)",
+   "cause": "Race condition: `useEffect([qs])` в Hotels.tsx (и HotelPage.tsx) делает setData без отмены — устаревший ответ перезаписывает актуальный",
+   "fix": "AbortController + флаг актуальности в обоих эффектах; регрессионный тест WEB-24 (page.route задерживает несортированный ответ на 1,5 с): до исправления 1 failed, после — WEB-14 + WEB-24 ×5 = 10/10 passed; доказательства: reports/bug007_before_fix.txt, screenshots/ui/bug007_before_fix.png",
+   "evidence": "Fixed"
+  },
+  {
    "id": "SEC-01",
    "kind": "real",
    "title": "ZAP: Cross-Origin-Resource-Policy Header Missing or Invalid",
