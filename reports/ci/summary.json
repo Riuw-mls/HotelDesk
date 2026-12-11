@@ -91,6 +91,57 @@
           "seconds": 8.8
         }
       ]
+    },
+    {
+      "tag": "current",
+      "branch": "main",
+      "commit": "f53e120",
+      "commit_message": "Debugging chart, README status summary",
+      "started_at": "2026-12-11T18:32:41",
+      "result": "success",
+      "duration_seconds": 101.2,
+      "stages": [
+        {
+          "stage": "Build",
+          "status": "passed",
+          "seconds": 3.9
+        },
+        {
+          "stage": "Static Analysis",
+          "status": "passed",
+          "seconds": 17.6
+        },
+        {
+          "stage": "Testing",
+          "status": "passed",
+          "seconds": 31.4
+        },
+        {
+          "stage": "UI Testing",
+          "status": "passed",
+          "seconds": 22.1
+        },
+        {
+          "stage": "Security",
+          "status": "passed",
+          "seconds": 15.3
+        },
+        {
+          "stage": "Quality Gate",
+          "status": "passed",
+          "seconds": 0.0
+        },
+        {
+          "stage": "Docker Build",
+          "status": "passed",
+          "seconds": 2.4
+        },
+        {
+          "stage": "Deploy (test env)",
+          "status": "passed",
+          "seconds": 8.5
+        }
+      ]
     }
   ],
   "github_actions": {

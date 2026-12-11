@@ -1,0 +1,152 @@
+{
+  "tag": "current",
+  "branch": "main",
+  "commit": "f53e120",
+  "commit_message": "Debugging chart, README status summary",
+  "started_at": "2026-12-11T18:32:41",
+  "stages": [
+    {
+      "stage": "Build",
+      "status": "passed",
+      "seconds": 3.9,
+      "steps": [
+        {
+          "name": "compileall",
+          "exit_code": 0,
+          "log_tail": ""
+        },
+        {
+          "name": "frontend tsc + vite build",
+          "exit_code": 0,
+          "log_tail": "\n> qonaqhub-frontend@1.0.0 build\n> tsc -b && vite build\n\nvite v7.3.8 building client environment for production...\ntransforming...\n✓ 669 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.64 kB │ gzip:   0.41 kB\ndist/assets/index-DGxwfASm.css   13.65 kB │ gzip:   3.78 kB\ndist/assets/index-DRrdIO1f.js   806.67 kB │ gzip: 239.45 kB\n✓ built in 1.79s\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+        }
+      ]
+    },
+    {
+      "stage": "Static Analysis",
+      "status": "passed",
+      "seconds": 17.6,
+      "steps": [
+        {
+          "name": "ruff check",
+          "exit_code": 0,
+          "log_tail": "All checks passed!\n"
+        },
+        {
+          "name": "mypy --strict",
+          "exit_code": 0,
+          "log_tail": "Success: no issues found in 24 source files\n"
+        },
+        {
+          "name": "pylint --fail-under=9.0",
+          "exit_code": 0,
+          "log_tail": "\n--------------------------------------------------------------------\nYour code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)\n\n"
+        }
+      ]
+    },
+    {
+      "stage": "Testing",
+      "status": "passed",
+      "seconds": 31.4,
+      "steps": [
+        {
+          "name": "pytest unit",
+          "exit_code": 0,
+          "log_tail": "........................................................................ [ 55%]\n.........................................................                [100%]\n129 passed in 1.94s\n"
+        },
+        {
+          "name": "pytest integration",
+          "exit_code": 0,
+          "log_tail": "......................                                                   [100%]\n22 passed in 4.55s\n"
+        },
+        {
+          "name": "pytest api",
+          "exit_code": 0,
+          "log_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 3.81s\n"
+        },
+        {
+          "name": "pytest system+acceptance+regression",
+          "exit_code": 0,
+          "log_tail": "..........................                                               [100%]\n26 passed in 3.30s\n"
+        },
+        {
+          "name": "coverage gate ≥ 80%",
+          "exit_code": 0,
+          "log_tail": "........................................................................ [ 25%]\n........................................................................ [ 50%]\n........................................................................ [ 76%]\n...................................................................      [100%]\n================================ tests coverage ================================\n_______________ coverage: platform darwin, python 3.15.2-final-0 _______________\n\nCoverage JSON written to file /Users/farizamels/Desktop/QonaqHub_Exam/reports/ci/current_coverage.json\nRequired test coverage of 80% reached. Total coverage: 92.77%\n283 passed in 8.81s\n"
+        }
+      ]
+    },
+    {
+      "stage": "UI Testing",
+      "status": "passed",
+      "seconds": 22.1,
+      "steps": [
+        {
+          "name": "playwright chromium",
+          "exit_code": 0,
+          "log_tail": " INFO:     Application startup complete.\n[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)\n[WebServer] 2026-12-11 18:33:39,046 INFO qonaqhub.audit audit action=auth.login user=2 entity=user:2\n[WebServer] 2026-12-11 18:33:39,592 INFO qonaqhub.audit audit action=auth.login_failed user=2 entity=:\n[WebServer] 2026-12-11 18:33:41,482 INFO qonaqhub.audit audit action=user.register user=182 entity=user:182\n[WebServer] 2026-12-11 18:33:41,500 INFO qonaqhub.audit audit action=auth.login user=182 entity=user:182\n[WebServer] 2026-12-11 18:33:41,588 INFO qonaqhub.audit audit action=user.verify_email user=182 entity=user:182\n[WebServer] 2026-12-11 18:33:42,104 INFO qonaqhub.audit audit action=booking.create user=182 entity=booking:449\n[WebServer] 2026-12-11 18:33:42,217 INFO qonaqhub.audit audit action=payment.succeeded user=182 entity=booking:449\n[WebServer] 2026-12-11 18:33:42,431 INFO qonaqhub.audit audit action=booking.cancel user=182 entity=booking:449\n[WebServer] 2026-12-11 18:33:42,972 INFO qonaqhub.audit audit action=auth.login user=2 entity=user:2\n[WebServer] 2026-12-11 18:33:43,822 INFO qonaqhub.audit audit action=auth.login user=1 entity=user:1\n[WebServer] 2026-12-11 18:33:46,256 INFO qonaqhub.audit audit action=auth.login user=1 entity=user:1\n[WebServer] 2026-12-11 18:33:49,520 INFO qonaqhub.audit audit action=auth.login user=1 entity=user:1\n[WebServer] 2026-12-11 18:33:53,006 INFO qonaqhub.audit audit action=auth.login user=1 entity=user:1\n"
+        }
+      ]
+    },
+    {
+      "stage": "Security",
+      "status": "passed",
+      "seconds": 15.3,
+      "steps": [
+        {
+          "name": "bandit -ll (no medium/high)",
+          "exit_code": 0,
+          "log_tail": ""
+        },
+        {
+          "name": "pip-audit requirements.txt",
+          "exit_code": 0,
+          "log_tail": "No known vulnerabilities found\n"
+        }
+      ]
+    },
+    {
+      "stage": "Quality Gate",
+      "status": "passed",
+      "seconds": 0.0,
+      "steps": [
+        {
+          "name": "all previous stages green, coverage ≥ 80 %, no Medium/High SAST, no known CVE",
+          "exit_code": 0,
+          "log_tail": ""
+        }
+      ]
+    },
+    {
+      "stage": "Docker Build",
+      "status": "passed",
+      "seconds": 2.4,
+      "steps": [
+        {
+          "name": "docker build",
+          "exit_code": 0,
+          "log_tail": "sha256:a8252fa6e5df9e7ffc183b7da28142763f3e955d0a569b1f862414d7f531dc56\n"
+        }
+      ]
+    },
+    {
+      "stage": "Deploy (test env)",
+      "status": "passed",
+      "seconds": 8.5,
+      "steps": [
+        {
+          "name": "compose up backend (test env :8001)",
+          "exit_code": 0,
+          "log_tail": "ocal /usr/local\n#7 CACHED\n\n#8 [runtime 4/6] COPY seed_data ./seed_data\n#8 CACHED\n\n#9 [base 2/2] WORKDIR /app\n#9 CACHED\n\n#10 [deps 2/2] RUN pip install --upgrade pip && pip install -r requirements.txt\n#10 CACHED\n\n#11 [deps 1/2] COPY requirements.txt .\n#11 CACHED\n\n#12 [runtime 5/6] COPY alembic.ini .\n#12 CACHED\n\n#13 [runtime 2/6] COPY backend ./backend\n#13 CACHED\n\n#14 [runtime 3/6] COPY migrations ./migrations\n#14 CACHED\n\n#15 [runtime 6/6] RUN useradd --create-home --uid 10001 qonaq && chown -R qonaq /app\n#15 CACHED\n\n#16 exporting to image\n#16 exporting layers done\n#16 exporting manifest sha256:0a54f228a1ac6db89bdc998c847ae5dc56ede2997469511566bebe904651d40a done\n#16 exporting config sha256:515273288a0ae308be30fdfd63a44348c3cefc8637b1b246c65155bd89126e22 done\n#16 exporting attestation manifest sha256:4a1e93604f8c53b58191e800e0099bd9649ddcab6c3972387332bf13feb224f4 done\n#16 exporting manifest list sha256:946ebace25d52219d498823d3ba5a939dbdd5c46066470d1a18f0e6a59b81c3a 0.0s done\n#16 naming to docker.io/library/qonaqhub-backend:latest done\n#16 unpacking to docker.io/library/qonaqhub-backend:latest done\n#16 DONE 0.1s\n\n#17 resolving provenance for metadata file\n#17 DONE 0.0s\n Image qonaqhub-backend Building \n Image qonaqhub-backend Built \n Container qonaqhub-db Running \n Container qonaqhub-backend Recreate \n Container qonaqhub-backend Recreated \n Container qonaqhub-db Waiting \n Container qonaqhub-db Healthy \n Container qonaqhub-backend Starting \n Container qonaqhub-backend Started \n"
+        },
+        {
+          "name": "smoke GET /api/health",
+          "exit_code": 0,
+          "log_tail": "{\"status\":\"ok\",\"database\":\"ok\"}"
+        }
+      ]
+    }
+  ],
+  "result": "success",
+  "duration_seconds": 101.2
+}
