@@ -1048,7 +1048,11 @@ def build_extra(comp: list[dict]) -> None:
                                 f"coverage {tr.get('coverage_percent', NR)} %",
                             ],
                             ["Usability", "Playwright, қолмен чек-лист, 3 тіл", "Practice 10/16"],
-                            ["Compatibility", "Chromium/Firefox/WebKit, OpenAPI", "Practice 10"],
+                            [
+                                "Compatibility",
+                                "Playwright: Chromium, WebKit, Pixel 7, iPad; OpenAPI",
+                                "51 өтті; Firefox — Not Run (қозғалтқыш іске қосылмады)",
+                            ],
                             ["Portability", "Docker, docker-compose, CI", "Practice 14"],
                         ],
                     )
@@ -1083,6 +1087,9 @@ def build_extra(comp: list[dict]) -> None:
         ],
     )
     defense_docs()
+    import build_theory  # theory answers are built together with the other documents
+
+    build_theory.main()
     print("extra docs done")
 
 

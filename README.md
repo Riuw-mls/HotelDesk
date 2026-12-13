@@ -50,6 +50,12 @@ reports/           НАҚТЫ нәтижелер (JUnit XML, JSON, HTML) — QA 
 screenshots/       нақты скриншоттар, графиктер, диаграммалар
 ```
 
+## Емтиханға дайындық құжаттары
+
+- `documentation/Theory_Answers.docx` — **теориялық сұрақтарға жауаптар**: 15 дәріс тақырыбы, «Емтихан сұрақтары» құжатындағы барлық сұрақтар (113 жауап), QonaqHub-тан нақты мысалдармен. Генератор: `documentation/build_theory.py` (мазмұны `theory_kk_1..3.py`).
+- `documentation/practices/Practice_01…19.docx` — 19 зертханалық жұмыс есебі.
+- `documentation/Exam_Defense.docx`, `documentation/Cheat_Sheet.docx` — қорғауға арналған нұсқаулық және шпаргалка.
+
 ## Негізгі командалар
 ```bash
 python RUN_ALL_TESTS.py                        # pytest барлық жиын + coverage → reports/

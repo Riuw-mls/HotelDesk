@@ -205,6 +205,28 @@ class Report:
             lens = [max(n, 4) for n in lens]
             total = sum(lens)
             widths = [max(1.4, 16.5 * n / total) for n in lens]
+
+            # never narrower than the longest single word of the column (avoids words split across lines)
+            def word_cm(word: str) -> float:  # Times New Roman: capitals and "_" are wider than lowercase
+                return (
+                    sum(0.27 if (ch.isupper() or ch in "_%@") else 0.23 if ord(ch) > 127 else 0.2 for ch in word)
+                    * size
+                    / 11
+                )
+
+            floor = []
+            for i, c in enumerate(cols):
+                words = [w for x in [c, *[r[i] for r in rows if i < len(r)]] for w in str(x or "").split()]
+                floor.append(min(6.0, 0.4 + max((word_cm(w) for w in words), default=0.0)))
+            widths = [max(w, f) for w, f in zip(widths, floor, strict=True)]
+            extra = sum(widths) - 16.5
+            if extra > 0:  # take the overflow from columns that are wider than their floor
+                slack = [w - f for w, f in zip(widths, floor, strict=True)]
+                total_slack = sum(slack)
+                if total_slack >= extra:
+                    widths = [w - extra * sl / total_slack for w, sl in zip(widths, slack, strict=True)]
+                else:  # words cannot all fit: scale every column down proportionally
+                    widths = [w * 16.5 / sum(widths) for w in widths]
         t.autofit = False
         if widths:
             for i, w in enumerate(widths):  # tblGrid widths: LibreOffice/Word use these for layout

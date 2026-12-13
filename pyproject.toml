@@ -60,7 +60,7 @@ ignore = ["PLR2004", "RUF001", "RUF002", "RUF003"]
 # * report/diagram generators and QA tooling scripts: sys.path bootstrapping before imports, small table-building
 #   lambdas and many layout parameters for matplotlib/docx are idiomatic there; they are not shipped product code.
 "{documentation/*.py,postman/*.py,performance/*.py,security/*.py,qa_center/server/*.py,ci_local.py,RUN_ALL_TESTS.py}" = ["E402", "E731", "PLW0108", "PLC0415", "PLR0913", "PLR0917", "N806", "RUF005", "S310"]
-"{qa_center/content/*.py,documentation/task_details_kk.py,documentation/build_docs.py,documentation/build_excel.py,postman/build_collections.py,performance/analyze_performance.py,documentation/build_diagrams.py,documentation/build_charts.py,postman/*.py,security/run_zap.py,performance/run_performance.py}" = ["E501"]
+"{qa_center/content/*.py,documentation/task_details_kk.py,documentation/theory_kk_*.py,documentation/build_docs.py,documentation/build_excel.py,postman/build_collections.py,performance/analyze_performance.py,documentation/build_diagrams.py,documentation/build_charts.py,postman/*.py,security/run_zap.py,performance/run_performance.py}" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
