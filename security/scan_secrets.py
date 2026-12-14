@@ -29,6 +29,9 @@ PATTERNS = {
 DEMO = ["QonaqAdmin2026!", "QonaqUser2026!", "LoadTest2026!", "qonaq_local_dev"]
 
 
+SELF_REPORT = "reports/security/secrets_scan.json"
+
+
 def git(*a: str) -> str:
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=False).stdout
 
@@ -38,6 +41,7 @@ def main() -> int:
         f
         for f in git("ls-files").splitlines()
         if not f.endswith((".png", ".jpg", ".zip", ".webm", ".docx", ".xlsx", ".pdf"))
+        and f != SELF_REPORT  # the scanner's own output quotes truncated matches
     ]
     findings, demo_hits = [], {}
     for f in files:
@@ -53,7 +57,7 @@ def main() -> int:
         for d in DEMO:
             if d in text:
                 demo_hits.setdefault(d, []).append(f)
-    history = git("log", "--all", "-p", "--no-color")
+    history = git("log", "--all", "-p", "--no-color", "--", ".", f":!{SELF_REPORT}")
     hist_matches = sorted({(name, m.group(0)) for name, pat in PATTERNS.items() for m in re.finditer(pat, history)})
     placeholder = re.compile(r"change-me|not-used|ci-only|replace-with|example", re.I)
     hist_findings = [{"rule": n, "value": v, "placeholder": bool(placeholder.search(v))} for n, v in hist_matches]
@@ -75,7 +79,7 @@ def main() -> int:
         ),
         "result": "PASS" if not findings and not real_hist and not env_tracked and not env_in_history else "FAIL",
     }
-    out = ROOT / "reports/security/secrets_scan.json"
+    out = ROOT / SELF_REPORT
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1))
     print(json.dumps({k: v for k, v in result.items() if k != "findings"}, ensure_ascii=False, indent=1))
     for f in findings:
