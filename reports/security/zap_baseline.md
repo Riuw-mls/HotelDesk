@@ -37,11 +37,11 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Name | Risk Level | Number of Instances |
 | --- | --- | --- |
 | Cross-Origin-Resource-Policy Header Missing or Invalid | Low | 2 |
-| Sec-Fetch-Dest Header is Missing | Informational | 4 |
-| Sec-Fetch-Mode Header is Missing | Informational | 4 |
-| Sec-Fetch-Site Header is Missing | Informational | 4 |
-| Sec-Fetch-User Header is Missing | Informational | 4 |
-| Storable and Cacheable Content | Informational | 5 |
+| Sec-Fetch-Dest Header is Missing | Informational | 5 |
+| Sec-Fetch-Mode Header is Missing | Informational | 5 |
+| Sec-Fetch-Site Header is Missing | Informational | 5 |
+| Sec-Fetch-User Header is Missing | Informational | 5 |
+| Storable and Cacheable Content | Informational | Systemic |
 
 
 
@@ -122,6 +122,13 @@ Specifies how and where the data would be used. For instance, if the value is au
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://host.docker.internal:8000/api/hotels
+  * Node Name: `http://host.docker.internal:8000/api/hotels`
+  * Method: `GET`
+  * Parameter: `Sec-Fetch-Dest`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://host.docker.internal:8000/robots.txt
   * Node Name: `http://host.docker.internal:8000/robots.txt`
   * Method: `GET`
@@ -138,7 +145,7 @@ Specifies how and where the data would be used. For instance, if the value is au
   * Other Info: ``
 
 
-Instances: 4
+Instances: 5
 
 ### Solution
 
@@ -181,6 +188,13 @@ Allows to differentiate between requests for navigating between HTML pages and r
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://host.docker.internal:8000/api/hotels
+  * Node Name: `http://host.docker.internal:8000/api/hotels`
+  * Method: `GET`
+  * Parameter: `Sec-Fetch-Mode`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://host.docker.internal:8000/robots.txt
   * Node Name: `http://host.docker.internal:8000/robots.txt`
   * Method: `GET`
@@ -197,7 +211,7 @@ Allows to differentiate between requests for navigating between HTML pages and r
   * Other Info: ``
 
 
-Instances: 4
+Instances: 5
 
 ### Solution
 
@@ -240,6 +254,13 @@ Specifies the relationship between request initiator's origin and target's origi
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://host.docker.internal:8000/api/hotels
+  * Node Name: `http://host.docker.internal:8000/api/hotels`
+  * Method: `GET`
+  * Parameter: `Sec-Fetch-Site`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://host.docker.internal:8000/robots.txt
   * Node Name: `http://host.docker.internal:8000/robots.txt`
   * Method: `GET`
@@ -256,7 +277,7 @@ Specifies the relationship between request initiator's origin and target's origi
   * Other Info: ``
 
 
-Instances: 4
+Instances: 5
 
 ### Solution
 
@@ -299,6 +320,13 @@ Specifies if a navigation request was initiated by a user.
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://host.docker.internal:8000/api/hotels
+  * Node Name: `http://host.docker.internal:8000/api/hotels`
+  * Method: `GET`
+  * Parameter: `Sec-Fetch-User`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://host.docker.internal:8000/robots.txt
   * Node Name: `http://host.docker.internal:8000/robots.txt`
   * Method: `GET`
@@ -315,7 +343,7 @@ Specifies if a navigation request was initiated by a user.
   * Other Info: ``
 
 
-Instances: 4
+Instances: 5
 
 ### Solution
 
@@ -344,13 +372,6 @@ Ensure that Sec-Fetch-User header is included in user initiated requests.
 
 The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where "shared" caching servers such as "proxy" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.
 
-* URL: http://host.docker.internal:8000/
-  * Node Name: `http://host.docker.internal:8000/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: ``
-  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 * URL: http://host.docker.internal:8000/api
   * Node Name: `http://host.docker.internal:8000/api`
   * Method: `GET`
@@ -365,23 +386,9 @@ The response contents are storable by caching components such as proxy servers, 
   * Attack: ``
   * Evidence: ``
   * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
-* URL: http://host.docker.internal:8000/robots.txt
-  * Node Name: `http://host.docker.internal:8000/robots.txt`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: ``
-  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
-* URL: http://host.docker.internal:8000/sitemap.xml
-  * Node Name: `http://host.docker.internal:8000/sitemap.xml`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: ``
-  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 
+Instances: Systemic
 
-Instances: 5
 
 ### Solution
 

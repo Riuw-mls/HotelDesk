@@ -50,7 +50,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Sec-Fetch-Mode Header is Missing | Informational | 3 |
 | Sec-Fetch-Site Header is Missing | Informational | 3 |
 | Sec-Fetch-User Header is Missing | Informational | 3 |
-| Storable and Cacheable Content | Informational | 4 |
+| Storable and Cacheable Content | Informational | 3 |
 
 
 
@@ -657,13 +657,6 @@ The response contents are storable by caching components such as proxy servers, 
   * Attack: ``
   * Evidence: ``
   * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
-* URL: http://host.docker.internal:8000/robots.txt
-  * Node Name: `http://host.docker.internal:8000/robots.txt`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: ``
-  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 * URL: http://host.docker.internal:8000/sitemap.xml
   * Node Name: `http://host.docker.internal:8000/sitemap.xml`
   * Method: `GET`
@@ -673,7 +666,7 @@ The response contents are storable by caching components such as proxy servers, 
   * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 
 
-Instances: 4
+Instances: 3
 
 ### Solution
 

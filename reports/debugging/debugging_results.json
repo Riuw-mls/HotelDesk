@@ -75,6 +75,6 @@
     "cmd": "python logging_demo.py",
     "exit_code": 0,
     "stdout": "",
-    "stderr": "2026-12-11 17:01:29,896 INFO    qonaqhub.pricing:18 Booking request check_in=2027-03-10 check_out=2027-03-12 price=25000\n2026-12-11 17:01:29,896 DEBUG   qonaqhub.pricing:20 calculate_nights returned 3 (expected 2)\n2026-12-11 17:01:29,896 WARNING qonaqhub.pricing:22 Nights mismatch: business rule says check-out day is not a night\n2026-12-11 17:01:29,896 ERROR   qonaqhub.pricing:24 Total 75000 differs from expected 50000 -> logical defect in calculate_nights()\n"
+    "stderr": "2026-12-14 13:54:43,116 INFO    qonaqhub.pricing:21 Booking request check_in=2027-03-10 check_out=2027-03-12 price=25000\n2026-12-14 13:54:43,116 DEBUG   qonaqhub.pricing:23 calculate_nights returned 3 (expected 2)\n2026-12-14 13:54:43,116 WARNING qonaqhub.pricing:25 Nights mismatch: business rule says check-out day is not a night\n2026-12-14 13:54:43,116 ERROR   qonaqhub.pricing:27 Total 75000 differs from expected 50000 -> logical defect in calculate_nights()\n"
   }
 }

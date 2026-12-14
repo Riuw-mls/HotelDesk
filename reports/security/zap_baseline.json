@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.0",
-	"@generated": "Fri, 11 Dec 2026 12:57:27",
-	"created": "2026-12-11T12:57:27.440405966Z",
+	"@generated": "Mon, 14 Dec 2026 10:20:06",
+	"created": "2026-12-14T10:20:06.296490922Z",
 	"insights":[
 		{
 			"level": "Info",
@@ -71,7 +71,7 @@
 					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
 					"instances":[ 
 						{
-							"id": "6",
+							"id": "5",
 							"uri": "http://host.docker.internal:8000/",
 							"nodeName": "http:\/\/host.docker.internal:8000\/",
 							"method": "GET",
@@ -98,7 +98,7 @@
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "11"
+					"sourceid": "13"
 				},
 				{
 					"pluginid": "90005",
@@ -111,7 +111,7 @@
 					"desc": "<p>Specifies how and where the data would be used. For instance, if the value is audio, then the requested resource must be audio data and not any other type of resource.</p>",
 					"instances":[ 
 						{
-							"id": "21",
+							"id": "23",
 							"uri": "http://host.docker.internal:8000/",
 							"nodeName": "http:\/\/host.docker.internal:8000\/",
 							"method": "GET",
@@ -121,7 +121,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "27",
+							"id": "36",
 							"uri": "http://host.docker.internal:8000/api",
 							"nodeName": "http:\/\/host.docker.internal:8000\/api",
 							"method": "GET",
@@ -131,7 +131,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "13",
+							"id": "26",
+							"uri": "http://host.docker.internal:8000/api/hotels",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/hotels",
+							"method": "GET",
+							"param": "Sec-Fetch-Dest",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
 							"uri": "http://host.docker.internal:8000/robots.txt",
 							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
 							"method": "GET",
@@ -141,7 +151,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "25",
+							"id": "30",
 							"uri": "http://host.docker.internal:8000/sitemap.xml",
 							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
 							"method": "GET",
@@ -151,14 +161,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-Dest header is included in request headers.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "4"
+					"sourceid": "13"
 				},
 				{
 					"pluginid": "90005",
@@ -171,7 +181,7 @@
 					"desc": "<p>Allows to differentiate between requests for navigating between HTML pages and requests for loading resources like images, audio etc.</p>",
 					"instances":[ 
 						{
-							"id": "18",
+							"id": "16",
 							"uri": "http://host.docker.internal:8000/",
 							"nodeName": "http:\/\/host.docker.internal:8000\/",
 							"method": "GET",
@@ -181,7 +191,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "24",
+							"id": "20",
 							"uri": "http://host.docker.internal:8000/api",
 							"nodeName": "http:\/\/host.docker.internal:8000\/api",
 							"method": "GET",
@@ -191,7 +201,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "12",
+							"id": "19",
+							"uri": "http://host.docker.internal:8000/api/hotels",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/hotels",
+							"method": "GET",
+							"param": "Sec-Fetch-Mode",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
 							"uri": "http://host.docker.internal:8000/robots.txt",
 							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
 							"method": "GET",
@@ -201,7 +221,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "20",
+							"id": "21",
 							"uri": "http://host.docker.internal:8000/sitemap.xml",
 							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
 							"method": "GET",
@@ -211,14 +231,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-Mode header is included in request headers.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Mode</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "4"
+					"sourceid": "13"
 				},
 				{
 					"pluginid": "90005",
@@ -231,7 +251,7 @@
 					"desc": "<p>Specifies the relationship between request initiator's origin and target's origin.</p>",
 					"instances":[ 
 						{
-							"id": "15",
+							"id": "13",
 							"uri": "http://host.docker.internal:8000/",
 							"nodeName": "http:\/\/host.docker.internal:8000\/",
 							"method": "GET",
@@ -241,7 +261,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "19",
+							"id": "14",
 							"uri": "http://host.docker.internal:8000/api",
 							"nodeName": "http:\/\/host.docker.internal:8000\/api",
 							"method": "GET",
@@ -251,7 +271,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "11",
+							"id": "17",
+							"uri": "http://host.docker.internal:8000/api/hotels",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/hotels",
+							"method": "GET",
+							"param": "Sec-Fetch-Site",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
 							"uri": "http://host.docker.internal:8000/robots.txt",
 							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
 							"method": "GET",
@@ -261,7 +291,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "16",
+							"id": "11",
 							"uri": "http://host.docker.internal:8000/sitemap.xml",
 							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
 							"method": "GET",
@@ -271,7 +301,7 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-Site header is included in request headers.</p>",
 					"otherinfo": "",
@@ -291,7 +321,7 @@
 					"desc": "<p>Specifies if a navigation request was initiated by a user.</p>",
 					"instances":[ 
 						{
-							"id": "26",
+							"id": "27",
 							"uri": "http://host.docker.internal:8000/",
 							"nodeName": "http:\/\/host.docker.internal:8000\/",
 							"method": "GET",
@@ -301,7 +331,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "30",
+							"id": "38",
 							"uri": "http://host.docker.internal:8000/api",
 							"nodeName": "http:\/\/host.docker.internal:8000\/api",
 							"method": "GET",
@@ -311,7 +341,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "14",
+							"id": "32",
+							"uri": "http://host.docker.internal:8000/api/hotels",
+							"nodeName": "http:\/\/host.docker.internal:8000\/api\/hotels",
+							"method": "GET",
+							"param": "Sec-Fetch-User",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
 							"uri": "http://host.docker.internal:8000/robots.txt",
 							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
 							"method": "GET",
@@ -321,7 +361,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "29",
+							"id": "31",
 							"uri": "http://host.docker.internal:8000/sitemap.xml",
 							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
 							"method": "GET",
@@ -331,14 +371,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": false,
 					"solution": "<p>Ensure that Sec-Fetch-User header is included in user initiated requests.</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-User</p>",
 					"cweid": "352",
 					"wascid": "9",
-					"sourceid": "4"
+					"sourceid": "13"
 				},
 				{
 					"pluginid": "10049",
@@ -352,16 +392,6 @@
 					"instances":[ 
 						{
 							"id": "0",
-							"uri": "http://host.docker.internal:8000/",
-							"nodeName": "http:\/\/host.docker.internal:8000\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
-						},
-						{
-							"id": "2",
 							"uri": "http://host.docker.internal:8000/api",
 							"nodeName": "http:\/\/host.docker.internal:8000\/api",
 							"method": "GET",
@@ -371,7 +401,7 @@
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						},
 						{
-							"id": "5",
+							"id": "7",
 							"uri": "http://host.docker.internal:8000/api/hotels",
 							"nodeName": "http:\/\/host.docker.internal:8000\/api\/hotels",
 							"method": "GET",
@@ -379,36 +409,16 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
-						},
-						{
-							"id": "4",
-							"uri": "http://host.docker.internal:8000/robots.txt",
-							"nodeName": "http:\/\/host.docker.internal:8000\/robots.txt",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
-						},
-						{
-							"id": "1",
-							"uri": "http://host.docker.internal:8000/sitemap.xml",
-							"nodeName": "http:\/\/host.docker.internal:8000\/sitemap.xml",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
 						}
 					],
-					"count": "5",
-					"systemic": false,
+					"count": "2",
+					"systemic": true,
 					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
 					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "4"
+					"sourceid": "11"
 				}
 			]
 		}
